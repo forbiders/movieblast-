@@ -1,0 +1,242 @@
+== org/conscrypt/KeyGeneratorImpl.java:103
+   100: }
+   101: }
+   102: 
+>> 103: public static final class HmacSHA256 extends KeyGeneratorImpl {
+   104: public HmacSHA256() {
+   105: super("HmacSHA256", 256);
+   106: }
+
+== org/conscrypt/KeyGeneratorImpl.java:104
+   101: }
+   102: 
+   103: public static final class HmacSHA256 extends KeyGeneratorImpl {
+>> 104: public HmacSHA256() {
+   105: super("HmacSHA256", 256);
+   106: }
+   107: }
+
+== org/conscrypt/KeyGeneratorImpl.java:105
+   102: 
+   103: public static final class HmacSHA256 extends KeyGeneratorImpl {
+   104: public HmacSHA256() {
+>> 105: super("HmacSHA256", 256);
+   106: }
+   107: }
+   108: 
+
+== org/conscrypt/OpenSSLProvider.java:147
+   144: put("Alg.Alias.KeyGenerator.1.3.6.1.5.5.8.1.2", "HmacSHA1");
+   145: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA1", "HmacSHA1", "Alg.Alias.KeyGenerator.HMAC/SHA1", "HmacSHA1"), str4, "KeyGeneratorImpl$HmacSHA224", this, "KeyGenerator.HmacSHA224");
+   146: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.8", "HmacSHA224");
+>> 147: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA224", "HmacSHA224", "Alg.Alias.KeyGenerator.HMAC/SHA224", "HmacSHA224"), str4, "KeyGeneratorImpl$HmacSHA256", this, "KeyGenerator.HmacSHA256");
+   148: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.9", "HmacSHA256");
+   149: put("Alg.Alias.KeyGenerator.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   150: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA256", "HmacSHA256", "Alg.Alias.KeyGenerator.HMAC/SHA256", "HmacSHA256"), str4, "KeyGeneratorImpl$HmacSHA384", this, "KeyGenerator.HmacSHA384");
+
+== org/conscrypt/OpenSSLProvider.java:148
+   145: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA1", "HmacSHA1", "Alg.Alias.KeyGenerator.HMAC/SHA1", "HmacSHA1"), str4, "KeyGeneratorImpl$HmacSHA224", this, "KeyGenerator.HmacSHA224");
+   146: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.8", "HmacSHA224");
+   147: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA224", "HmacSHA224", "Alg.Alias.KeyGenerator.HMAC/SHA224", "HmacSHA224"), str4, "KeyGeneratorImpl$HmacSHA256", this, "KeyGenerator.HmacSHA256");
+>> 148: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.9", "HmacSHA256");
+   149: put("Alg.Alias.KeyGenerator.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   150: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA256", "HmacSHA256", "Alg.Alias.KeyGenerator.HMAC/SHA256", "HmacSHA256"), str4, "KeyGeneratorImpl$HmacSHA384", this, "KeyGenerator.HmacSHA384");
+   151: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.10", "HmacSHA384");
+
+== org/conscrypt/OpenSSLProvider.java:149
+   146: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.8", "HmacSHA224");
+   147: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA224", "HmacSHA224", "Alg.Alias.KeyGenerator.HMAC/SHA224", "HmacSHA224"), str4, "KeyGeneratorImpl$HmacSHA256", this, "KeyGenerator.HmacSHA256");
+   148: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.9", "HmacSHA256");
+>> 149: put("Alg.Alias.KeyGenerator.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   150: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA256", "HmacSHA256", "Alg.Alias.KeyGenerator.HMAC/SHA256", "HmacSHA256"), str4, "KeyGeneratorImpl$HmacSHA384", this, "KeyGenerator.HmacSHA384");
+   151: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.10", "HmacSHA384");
+   152: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA384", "HmacSHA384", "Alg.Alias.KeyGenerator.HMAC/SHA384", "HmacSHA384"), str4, "KeyGeneratorImpl$HmacSHA512", this, "KeyGenerator.HmacSHA512");
+
+== org/conscrypt/OpenSSLProvider.java:150
+   147: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA224", "HmacSHA224", "Alg.Alias.KeyGenerator.HMAC/SHA224", "HmacSHA224"), str4, "KeyGeneratorImpl$HmacSHA256", this, "KeyGenerator.HmacSHA256");
+   148: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.9", "HmacSHA256");
+   149: put("Alg.Alias.KeyGenerator.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+>> 150: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA256", "HmacSHA256", "Alg.Alias.KeyGenerator.HMAC/SHA256", "HmacSHA256"), str4, "KeyGeneratorImpl$HmacSHA384", this, "KeyGenerator.HmacSHA384");
+   151: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.10", "HmacSHA384");
+   152: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA384", "HmacSHA384", "Alg.Alias.KeyGenerator.HMAC/SHA384", "HmacSHA384"), str4, "KeyGeneratorImpl$HmacSHA512", this, "KeyGenerator.HmacSHA512");
+   153: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.11", "HmacSHA512");
+
+== org/conscrypt/OpenSSLProvider.java:275
+   272: put("Alg.Alias.Cipher.AES_128/CBC/PKCS7Padding", "AES_128/CBC/PKCS5Padding");
+   273: put("Alg.Alias.Cipher.PBEWithHmacSHA1AndAES_128", "AES_128/CBC/PKCS5PADDING");
+   274: put("Alg.Alias.Cipher.PBEWithHmacSHA224AndAES_128", "AES_128/CBC/PKCS5PADDING");
+>> 275: put("Alg.Alias.Cipher.PBEWithHmacSHA256AndAES_128", "AES_128/CBC/PKCS5PADDING");
+   276: put("Alg.Alias.Cipher.PBEWithHmacSHA384AndAES_128", "AES_128/CBC/PKCS5PADDING");
+   277: put("Alg.Alias.Cipher.PBEWithHmacSHA512AndAES_128", "AES_128/CBC/PKCS5PADDING");
+   278: putSymmetricCipherImplClass("AES_256/ECB/NoPadding", "OpenSSLEvpCipherAES$AES_256$ECB$NoPadding");
+
+== org/conscrypt/OpenSSLProvider.java:286
+   283: put("Alg.Alias.Cipher.AES_256/CBC/PKCS7Padding", "AES_256/CBC/PKCS5Padding");
+   284: put("Alg.Alias.Cipher.PBEWithHmacSHA1AndAES_256", "AES_256/CBC/PKCS5PADDING");
+   285: put("Alg.Alias.Cipher.PBEWithHmacSHA224AndAES_256", "AES_256/CBC/PKCS5PADDING");
+>> 286: put("Alg.Alias.Cipher.PBEWithHmacSHA256AndAES_256", "AES_256/CBC/PKCS5PADDING");
+   287: put("Alg.Alias.Cipher.PBEWithHmacSHA384AndAES_256", "AES_256/CBC/PKCS5PADDING");
+   288: put("Alg.Alias.Cipher.PBEWithHmacSHA512AndAES_256", "AES_256/CBC/PKCS5PADDING");
+   289: putSymmetricCipherImplClass("DESEDE/CBC/NoPadding", "OpenSSLEvpCipherDESEDE$CBC$NoPadding");
+
+== org/conscrypt/OpenSSLProvider.java:324
+   321: put("Alg.Alias.Mac.HMAC-SHA224", "HmacSHA224");
+   322: put("Alg.Alias.Mac.HMAC/SHA224", "HmacSHA224");
+   323: put("Alg.Alias.Mac.PBEWITHHMACSHA224", "HmacSHA224");
+>> 324: putMacImplClass("HmacSHA256", "OpenSSLMac$HmacSHA256");
+   325: put("Alg.Alias.Mac.1.2.840.113549.2.9", "HmacSHA256");
+   326: put("Alg.Alias.Mac.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   327: put("Alg.Alias.Mac.HMAC-SHA256", "HmacSHA256");
+
+== org/conscrypt/OpenSSLProvider.java:325
+   322: put("Alg.Alias.Mac.HMAC/SHA224", "HmacSHA224");
+   323: put("Alg.Alias.Mac.PBEWITHHMACSHA224", "HmacSHA224");
+   324: putMacImplClass("HmacSHA256", "OpenSSLMac$HmacSHA256");
+>> 325: put("Alg.Alias.Mac.1.2.840.113549.2.9", "HmacSHA256");
+   326: put("Alg.Alias.Mac.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   327: put("Alg.Alias.Mac.HMAC-SHA256", "HmacSHA256");
+   328: put("Alg.Alias.Mac.HMAC/SHA256", "HmacSHA256");
+
+== org/conscrypt/OpenSSLProvider.java:326
+   323: put("Alg.Alias.Mac.PBEWITHHMACSHA224", "HmacSHA224");
+   324: putMacImplClass("HmacSHA256", "OpenSSLMac$HmacSHA256");
+   325: put("Alg.Alias.Mac.1.2.840.113549.2.9", "HmacSHA256");
+>> 326: put("Alg.Alias.Mac.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   327: put("Alg.Alias.Mac.HMAC-SHA256", "HmacSHA256");
+   328: put("Alg.Alias.Mac.HMAC/SHA256", "HmacSHA256");
+   329: put("Alg.Alias.Mac.PBEWITHHMACSHA256", "HmacSHA256");
+
+== org/conscrypt/OpenSSLProvider.java:327
+   324: putMacImplClass("HmacSHA256", "OpenSSLMac$HmacSHA256");
+   325: put("Alg.Alias.Mac.1.2.840.113549.2.9", "HmacSHA256");
+   326: put("Alg.Alias.Mac.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+>> 327: put("Alg.Alias.Mac.HMAC-SHA256", "HmacSHA256");
+   328: put("Alg.Alias.Mac.HMAC/SHA256", "HmacSHA256");
+   329: put("Alg.Alias.Mac.PBEWITHHMACSHA256", "HmacSHA256");
+   330: putMacImplClass("HmacSHA384", "OpenSSLMac$HmacSHA384");
+
+== org/conscrypt/OpenSSLProvider.java:328
+   325: put("Alg.Alias.Mac.1.2.840.113549.2.9", "HmacSHA256");
+   326: put("Alg.Alias.Mac.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   327: put("Alg.Alias.Mac.HMAC-SHA256", "HmacSHA256");
+>> 328: put("Alg.Alias.Mac.HMAC/SHA256", "HmacSHA256");
+   329: put("Alg.Alias.Mac.PBEWITHHMACSHA256", "HmacSHA256");
+   330: putMacImplClass("HmacSHA384", "OpenSSLMac$HmacSHA384");
+   331: put("Alg.Alias.Mac.1.2.840.113549.2.10", "HmacSHA384");
+
+== org/conscrypt/OpenSSLProvider.java:329
+   326: put("Alg.Alias.Mac.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   327: put("Alg.Alias.Mac.HMAC-SHA256", "HmacSHA256");
+   328: put("Alg.Alias.Mac.HMAC/SHA256", "HmacSHA256");
+>> 329: put("Alg.Alias.Mac.PBEWITHHMACSHA256", "HmacSHA256");
+   330: putMacImplClass("HmacSHA384", "OpenSSLMac$HmacSHA384");
+   331: put("Alg.Alias.Mac.1.2.840.113549.2.10", "HmacSHA384");
+   332: put("Alg.Alias.Mac.HMAC-SHA384", "HmacSHA384");
+
+== org/conscrypt/OpenSSLMac.java:40
+   37: }
+   38: }
+   39: 
+>> 40: public static final class HmacSHA256 extends OpenSSLMac {
+   41: public HmacSHA256() throws NoSuchAlgorithmException {
+   42: super(EvpMdRef.SHA256.EVP_MD, EvpMdRef.SHA256.SIZE_BYTES);
+   43: }
+
+== org/conscrypt/OpenSSLMac.java:41
+   38: }
+   39: 
+   40: public static final class HmacSHA256 extends OpenSSLMac {
+>> 41: public HmacSHA256() throws NoSuchAlgorithmException {
+   42: super(EvpMdRef.SHA256.EVP_MD, EvpMdRef.SHA256.SIZE_BYTES);
+   43: }
+   44: }
+
+== x5/d.java:30
+   27: String valueOf = String.valueOf(System.currentTimeMillis() / 1000);
+   28: String b10 = b();
+   29: Charset charset = StandardCharsets.UTF_8;
+>> 30: SecretKeySpec secretKeySpec = new SecretKeySpec(b10.getBytes(charset), "HmacSHA256");
+   31: Mac mac = Mac.getInstance("HmacSHA256");
+   32: mac.init(secretKeySpec);
+   33: byte[] doFinal = mac.doFinal((path + valueOf).getBytes(charset));
+
+== x5/d.java:31
+   28: String b10 = b();
+   29: Charset charset = StandardCharsets.UTF_8;
+   30: SecretKeySpec secretKeySpec = new SecretKeySpec(b10.getBytes(charset), "HmacSHA256");
+>> 31: Mac mac = Mac.getInstance("HmacSHA256");
+   32: mac.init(secretKeySpec);
+   33: byte[] doFinal = mac.doFinal((path + valueOf).getBytes(charset));
+   34: if (Build.VERSION.SDK_INT >= 26) {
+
+== com/movieblast/saw/reward/PremiumActivity.java:122
+   119: }
+   120: String str4 = str2 + DomExceptionUtils.SEPARATOR + j10;
+   121: String str5 = SC.b(com.movieblast.saw.reward.a.f57583c) + SC.b(com.movieblast.saw.reward.a.f57584d) + SC.b(com.movieblast.saw.reward.a.e);
+>> 122: Mac mac = Mac.getInstance("HmacSHA256");
+   123: Charset charset = StandardCharsets.UTF_8;
+   124: mac.init(new SecretKeySpec(str5.getBytes(charset), "HmacSHA256"));
+   125: byte[] doFinal = mac.doFinal(str4.getBytes(charset));
+
+== com/movieblast/saw/reward/PremiumActivity.java:124
+   121: String str5 = SC.b(com.movieblast.saw.reward.a.f57583c) + SC.b(com.movieblast.saw.reward.a.f57584d) + SC.b(com.movieblast.saw.reward.a.e);
+   122: Mac mac = Mac.getInstance("HmacSHA256");
+   123: Charset charset = StandardCharsets.UTF_8;
+>> 124: mac.init(new SecretKeySpec(str5.getBytes(charset), "HmacSHA256"));
+   125: byte[] doFinal = mac.doFinal(str4.getBytes(charset));
+   126: String replace = str3.replace('-', '+').replace('_', '/');
+   127: int length = (4 - (replace.length() % 4)) % 4;
+
+== com/mbridge/msdk/thrid/okio/HashingSink.java:38
+   35: }
+   36: 
+   37: public static HashingSink hmacSha256(Sink sink, ByteString byteString) {
+>> 38: return new HashingSink(sink, byteString, "HmacSHA256");
+   39: }
+   40: 
+   41: public static HashingSink hmacSha512(Sink sink, ByteString byteString) {
+
+== com/mbridge/msdk/thrid/okio/ByteString.java:248
+   245: }
+   246: 
+   247: public ByteString hmacSha256(ByteString byteString) {
+>> 248: return hmac("HmacSHA256", byteString);
+   249: }
+   250: 
+   251: public ByteString hmacSha512(ByteString byteString) {
+
+== com/mbridge/msdk/thrid/okio/Buffer.java:429
+   426: }
+   427: 
+   428: public final ByteString hmacSha256(ByteString byteString) {
+>> 429: return hmac("HmacSHA256", byteString);
+   430: }
+   431: 
+   432: public final ByteString hmacSha512(ByteString byteString) {
+
+== com/mbridge/msdk/thrid/okio/HashingSource.java:33
+   30: }
+   31: 
+   32: public static HashingSource hmacSha256(Source source, ByteString byteString) {
+>> 33: return new HashingSource(source, byteString, "HmacSHA256");
+   34: }
+   35: 
+   36: public static HashingSource md5(Source source) {
+
+== com/appsflyer/internal/AFb1jSDK.java:73
+   70: 
+   71: public static String valueOf(String str, String str2) {
+   72: try {
+>> 73: Mac mac = Mac.getInstance("HmacSHA256");
+   74: mac.init(new SecretKeySpec(str2.getBytes(Charset.defaultCharset()), "HmacSHA256"));
+   75: return valueOf(mac.doFinal(str.getBytes(Charset.defaultCharset()))).toLowerCase(Locale.getDefault());
+   76: } catch (InvalidKeyException | NoSuchAlgorithmException e) {
+
+== com/appsflyer/internal/AFb1jSDK.java:74
+   71: public static String valueOf(String str, String str2) {
+   72: try {
+   73: Mac mac = Mac.getInstance("HmacSHA256");
+>> 74: mac.init(new SecretKeySpec(str2.getBytes(Charset.defaultCharset()), "HmacSHA256"));
+   75: return valueOf(mac.doFinal(str.getBytes(Charset.defaultCharset()))).toLowerCase(Locale.getDefault());
+   76: } catch (InvalidKeyException | NoSuchAlgorithmException e) {
+   77: AFLogger.afErrorLog(e.getMessage(), e, true);

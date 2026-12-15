@@ -1,0 +1,158 @@
+== x5/d.java:31
+   28: String b10 = b();
+   29: Charset charset = StandardCharsets.UTF_8;
+   30: SecretKeySpec secretKeySpec = new SecretKeySpec(b10.getBytes(charset), "HmacSHA256");
+>> 31: Mac mac = Mac.getInstance("HmacSHA256");
+   32: mac.init(secretKeySpec);
+   33: byte[] doFinal = mac.doFinal((path + valueOf).getBytes(charset));
+   34: if (Build.VERSION.SDK_INT >= 26) {
+
+== com/movieblast/saw/reward/PremiumActivity.java:122
+   119: }
+   120: String str4 = str2 + DomExceptionUtils.SEPARATOR + j10;
+   121: String str5 = SC.b(com.movieblast.saw.reward.a.f57583c) + SC.b(com.movieblast.saw.reward.a.f57584d) + SC.b(com.movieblast.saw.reward.a.e);
+>> 122: Mac mac = Mac.getInstance("HmacSHA256");
+   123: Charset charset = StandardCharsets.UTF_8;
+   124: mac.init(new SecretKeySpec(str5.getBytes(charset), "HmacSHA256"));
+   125: byte[] doFinal = mac.doFinal(str4.getBytes(charset));
+
+== com/mbridge/msdk/thrid/okio/HashingSink.java:88
+   85: private HashingSink(Sink sink, ByteString byteString, String str) {
+   86: super(sink);
+   87: try {
+>> 88: Mac mac = Mac.getInstance(str);
+   89: this.mac = mac;
+   90: mac.init(new SecretKeySpec(byteString.toByteArray(), str));
+   91: this.messageDigest = null;
+
+== com/mbridge/msdk/thrid/okio/ByteString.java:130
+   127: 
+   128: private ByteString hmac(String str, ByteString byteString) {
+   129: try {
+>> 130: Mac mac = Mac.getInstance(str);
+   131: mac.init(new SecretKeySpec(byteString.toByteArray(), str));
+   132: return of(mac.doFinal(this.data));
+   133: } catch (InvalidKeyException e) {
+
+== com/mbridge/msdk/thrid/okio/Buffer.java:259
+   256: 
+   257: private ByteString hmac(String str, ByteString byteString) {
+   258: try {
+>> 259: Mac mac = Mac.getInstance(str);
+   260: mac.init(new SecretKeySpec(byteString.toByteArray(), str));
+   261: Segment segment = this.head;
+   262: if (segment != null) {
+
+== com/mbridge/msdk/thrid/okio/HashingSource.java:83
+   80: private HashingSource(Source source, ByteString byteString, String str) {
+   81: super(source);
+   82: try {
+>> 83: Mac mac = Mac.getInstance(str);
+   84: this.mac = mac;
+   85: mac.init(new SecretKeySpec(byteString.toByteArray(), str));
+   86: this.messageDigest = null;
+
+== com/google/android/gms/internal/pal/zzye.java:11
+   8: public final class zzye implements zzyh {
+   9: @Override // com.google.android.gms.internal.pal.zzyh
+   10: public final /* bridge */ /* synthetic */ Object zza(String str, Provider provider) throws GeneralSecurityException {
+>> 11: return provider == null ? Mac.getInstance(str) : Mac.getInstance(str, provider);
+   12: }
+   13: }
+
+== com/google/android/gms/internal/pal/zznx.java:53
+   50: }
+   51: 
+   52: public final int zza() throws GeneralSecurityException {
+>> 53: return Mac.getInstance(this.zza).getMacLength();
+   54: }
+   55: 
+   56: public final byte[] zzb(byte[] bArr, byte[] bArr2, String str, byte[] bArr3, String str2, byte[] bArr4, int i2) throws GeneralSecurityException {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzlw.java:16
+   13: }
+   14: 
+   15: public final int zza() throws GeneralSecurityException {
+>> 16: return Mac.getInstance(this.zza).getMacLength();
+   17: }
+   18: 
+   19: @Override // com.google.android.gms.internal.p002firebaseauthapi.zzmd
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzsf.java:31
+   28: if (zza2 == null) {
+   29: throw new GeneralSecurityException("Conscrypt not available");
+   30: }
+>> 31: Mac.getInstance("AESCMAC", zza2);
+   32: return new zzsf(zzsaVar.zzd().zza(zzbu.zza()), zza2);
+   33: }
+   34: 
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzsf.java:38
+   35: @Override // com.google.android.gms.internal.p002firebaseauthapi.zzsc
+   36: public final byte[] zza(byte[] bArr, int i2) throws GeneralSecurityException {
+   37: if (i2 <= 16) {
+>> 38: Mac mac = Mac.getInstance("AESCMAC", this.zzc);
+   39: mac.init(this.zzb);
+   40: byte[] doFinal = mac.doFinal(bArr);
+   41: return i2 == doFinal.length ? doFinal : Arrays.copyOf(doFinal, i2);
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzze.java:11
+   8: public final class zzze implements zzzb<Mac> {
+   9: @Override // com.google.android.gms.internal.p002firebaseauthapi.zzzb
+   10: public final /* synthetic */ Mac zza(String str, Provider provider) throws GeneralSecurityException {
+>> 11: return provider == null ? Mac.getInstance(str) : Mac.getInstance(str, provider);
+   12: }
+   13: }
+
+== com/google/android/gms/internal/ads/zzgve.java:11
+   8: public final class zzgve implements zzgvh {
+   9: @Override // com.google.android.gms.internal.ads.zzgvh
+   10: public final /* bridge */ /* synthetic */ Object zza(String str, Provider provider) throws GeneralSecurityException {
+>> 11: return provider == null ? Mac.getInstance(str) : Mac.getInstance(str, provider);
+   12: }
+   13: }
+
+== com/ironsource/adqualitysdk/sdk/i/C0473.java:165
+   162: public final byte[] m320(byte[] bArr, byte[] bArr2, byte[] bArr3) {
+   163: try {
+   164: String str = f566;
+>> 165: Mac mac = Mac.getInstance(str);
+   166: mac.init(new SecretKeySpec(bArr2, str));
+   167: byte[] doFinal = mac.doFinal(bArr);
+   168: byte[] bArr4 = new byte[bArr3.length + 1];
+
+== com/ironsource/adqualitysdk/sdk/i/C0473.java:171
+   168: byte[] bArr4 = new byte[bArr3.length + 1];
+   169: System.arraycopy(bArr3, 0, bArr4, 0, bArr3.length);
+   170: bArr4[bArr3.length] = 1;
+>> 171: Mac mac2 = Mac.getInstance(str);
+   172: mac2.init(new SecretKeySpec(doFinal, str));
+   173: return mac2.doFinal(bArr4);
+   174: } catch (GeneralSecurityException e) {
+
+== com/ironsource/adqualitysdk/sdk/i/AbstractC0549.java:382
+   379: String jSONObject2 = jSONObject.toString();
+   380: String str2 = AbstractC0815.f1990;
+   381: try {
+>> 382: Mac mac = Mac.getInstance("HmacSHA1");
+   383: mac.init(new SecretKeySpec(AbstractC0815.f1989.getBytes(StringFog.decrypt("etNfQsM=\n", "L4cZb/v7w2U=\n")), mac.getAlgorithm()));
+   384: str = AbstractC0875.m619(mac.doFinal(jSONObject2.replaceAll(" ", "").replaceAll("\n", "").getBytes(StringFog.decrypt("IEABnJw=\n", "dRRHsaR09ao=\n"))));
+   385: } catch (Exception e) {
+
+== com/appsflyer/internal/AFb1jSDK.java:73
+   70: 
+   71: public static String valueOf(String str, String str2) {
+   72: try {
+>> 73: Mac mac = Mac.getInstance("HmacSHA256");
+   74: mac.init(new SecretKeySpec(str2.getBytes(Charset.defaultCharset()), "HmacSHA256"));
+   75: return valueOf(mac.doFinal(str.getBytes(Charset.defaultCharset()))).toLowerCase(Locale.getDefault());
+   76: } catch (InvalidKeyException | NoSuchAlgorithmException e) {
+
+== wr/a.java:27
+   24: public a(String str) {
+   25: this.f80590c = str;
+   26: try {
+>> 27: Mac mac = Mac.getInstance(str);
+   28: this.f80588a = mac;
+   29: this.f80589b = mac.getMacLength();
+   30: } catch (NoSuchAlgorithmException e) {

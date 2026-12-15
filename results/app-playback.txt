@@ -1,0 +1,1100 @@
+app_files=246 cross_x5d_hits=71
+
+== [x5.d caller] a6/o2.java:108
+   105: String C = bVar4.e().get(0).q().get(i2).C();
+   106: if (!C.startsWith(ProxyConfig.MATCH_HTTP)) {
+   107: String concat = DtbConstants.HTTPS.concat(C);
+>> 108: C = (i0Var.f6756o.b().f1() == null || !android.support.v4.media.session.i.s(i0Var.f6756o, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   109: }
+   110: if (i0Var.f6756o.b().f1() != null && android.support.v4.media.session.i.s(i0Var.f6756o, "linkcheck")) {
+   111: a7.i.p(C);
+
+== [x5.d caller] a6/o2.java:131
+   128: h7.e eVar3 = i0Var.f6756o;
+   129: if (!startsWith) {
+   130: String concat2 = DtbConstants.HTTPS.concat(C2);
+>> 131: C2 = (eVar3.b().f1() == null || !android.support.v4.media.session.i.s(eVar3, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   132: }
+   133: if (eVar3.b().f1() != null && android.support.v4.media.session.i.s(eVar3, "linkcheck")) {
+   134: a7.i.p(C2);
+
+== [x5.d caller] b6/a.java:112
+   109: String i11 = aVar3.i();
+   110: if (!i11.startsWith(ProxyConfig.MATCH_HTTP)) {
+   111: String concat = DtbConstants.HTTPS.concat(i11);
+>> 112: i11 = (b1Var.f72833l.b().f1() == null || !android.support.v4.media.session.i.s(b1Var.f72833l, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   113: }
+   114: String str = i11;
+   115: if (b1Var.f72833l.b().f1() != null && android.support.v4.media.session.i.s(b1Var.f72833l, "linkcheck")) {
+
+== [x5.d caller] com/applovin/impl/qv.java:65
+   62: String i10 = media.y0().get(i2).i();
+   63: if (!i10.startsWith(ProxyConfig.MATCH_HTTP)) {
+   64: String concat = DtbConstants.HTTPS.concat(i10);
+>> 65: i10 = (eVar.b().f1() == null || !android.support.v4.media.session.i.s(eVar, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   66: }
+   67: String str = i10;
+   68: if (eVar.b().f1() != null && android.support.v4.media.session.i.s(eVar, "linkcheck")) {
+
+== [x5.d caller] com/movieblast/ui/downloadmanager/core/model/DownloadEngine.java:478
+   475: return;
+   476: }
+   477: String baseUrl = getBaseUrl(downloadInfo.url);
+>> 478: String a10 = BaseActivity.f57620y ? x5.d.a(baseUrl) : NativeUtils.checkSecureEnvi(baseUrl);
+   479: if (a10 != null) {
+   480: downloadInfo.url = a10;
+   481: ln.a.f69653c.b(new androidx.media3.exoplayer.offline.e(8, this, downloadInfo));
+
+== [x5.d caller] com/movieblast/ui/downloadmanager/core/model/DownloadEngine.java:512
+   509: return;
+   510: }
+   511: String baseUrl = getBaseUrl(downloadInfo.url);
+>> 512: String a10 = BaseActivity.f57620y ? x5.d.a(baseUrl) : NativeUtils.checkSecureEnvi(baseUrl);
+   513: if (a10 != null) {
+   514: downloadInfo.url = a10;
+   515: ln.a.f69653c.b(new androidx.media3.exoplayer.audio.f(16, this, downloadInfo));
+
+== [x5.d caller] com/movieblast/ui/moviedetails/MovieDetailsActivity.java:817
+   814: String i13 = media2.y0().get(i10).i();
+   815: if (!i13.startsWith(ProxyConfig.MATCH_HTTP)) {
+   816: String concat = DtbConstants.HTTPS.concat(i13);
+>> 817: i13 = (movieDetailsActivity.f57887l.b().f1() == null || !android.support.v4.media.session.i.s(movieDetailsActivity.f57887l, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   818: }
+   819: movieDetailsActivity.T(media2, i13);
+   820: return;
+
+== [x5.d caller] com/movieblast/ui/moviedetails/MovieDetailsActivity.java:826
+   823: String i14 = media2.y0().get(i10).i();
+   824: if (!i14.startsWith(ProxyConfig.MATCH_HTTP)) {
+   825: String concat2 = DtbConstants.HTTPS.concat(i14);
+>> 826: i14 = (movieDetailsActivity.f57887l.b().f1() == null || !android.support.v4.media.session.i.s(movieDetailsActivity.f57887l, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   827: }
+   828: if (movieDetailsActivity.f57887l.b().f1() != null && android.support.v4.media.session.i.s(movieDetailsActivity.f57887l, "linkcheck")) {
+   829: a7.i.p(i14);
+
+== [x5.d caller] com/movieblast/ui/moviedetails/MovieDetailsActivity.java:837
+   834: String i15 = media2.y0().get(i10).i();
+   835: if (!i15.startsWith(ProxyConfig.MATCH_HTTP)) {
+   836: String concat3 = DtbConstants.HTTPS.concat(i15);
+>> 837: i15 = (movieDetailsActivity.f57887l.b().f1() == null || !android.support.v4.media.session.i.s(movieDetailsActivity.f57887l, "hmac")) ? NativeUtils.checkSecureEnvi(concat3) : x5.d.a(concat3);
+   838: }
+   839: if (movieDetailsActivity.f57887l.b().f1() != null && android.support.v4.media.session.i.s(movieDetailsActivity.f57887l, "linkcheck")) {
+   840: a7.i.p(i15);
+
+== [x5.d caller] com/movieblast/ui/moviedetails/MovieDetailsActivity.java:873
+   870: String i11 = media.y0().get(0).i();
+   871: if (!i11.startsWith(ProxyConfig.MATCH_HTTP)) {
+   872: String concat = DtbConstants.HTTPS.concat(i11);
+>> 873: i11 = (this.f57887l.b().f1() == null || !i.s(this.f57887l, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   874: }
+   875: T(media, i11);
+   876: return;
+
+== [x5.d caller] com/movieblast/ui/moviedetails/MovieDetailsActivity.java:882
+   879: String i12 = media.y0().get(0).i();
+   880: if (!i12.startsWith(ProxyConfig.MATCH_HTTP)) {
+   881: String concat2 = DtbConstants.HTTPS.concat(i12);
+>> 882: i12 = (this.f57887l.b().f1() == null || !i.s(this.f57887l, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   883: }
+   884: if (this.f57887l.b().f1() != null && i.s(this.f57887l, "linkcheck")) {
+   885: a7.i.p(i12);
+
+== [x5.d caller] com/movieblast/ui/moviedetails/MovieDetailsActivity.java:893
+   890: String i13 = media.y0().get(0).i();
+   891: if (!i13.startsWith(ProxyConfig.MATCH_HTTP)) {
+   892: String concat3 = DtbConstants.HTTPS.concat(i13);
+>> 893: i13 = (this.f57887l.b().f1() == null || !i.s(this.f57887l, "hmac")) ? NativeUtils.checkSecureEnvi(concat3) : x5.d.a(concat3);
+   894: }
+   895: if (this.f57887l.b().f1() != null && i.s(this.f57887l, "linkcheck")) {
+   896: a7.i.p(i13);
+
+== [x5.d caller] com/movieblast/ui/player/activities/EasyPlexMainPlayer.java:797
+   794: } else {
+   795: String concat = DtbConstants.HTTPS.concat(str3);
+   796: easyPlexMainPlayer = this;
+>> 797: str3 = (easyPlexMainPlayer.n.b().f1() == null || !android.support.v4.media.session.i.s(easyPlexMainPlayer.n, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   798: }
+   799: String str4 = str3;
+   800: if (easyPlexMainPlayer.n.b().f1() != null && android.support.v4.media.session.i.s(easyPlexMainPlayer.n, "linkcheck")) {
+
+== [x5.d caller] com/movieblast/ui/player/activities/EasyPlexMainPlayer.java:867
+   864: String str3 = C;
+   865: if (!str3.startsWith(ProxyConfig.MATCH_HTTP)) {
+   866: String concat = DtbConstants.HTTPS.concat(str3);
+>> 867: str3 = (easyPlexMainPlayer2.n.b().f1() == null || !android.support.v4.media.session.i.s(easyPlexMainPlayer2.n, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   868: }
+   869: String str4 = str3;
+   870: if (easyPlexMainPlayer2.n.b().f1() != null && android.support.v4.media.session.i.s(easyPlexMainPlayer2.n, "linkcheck")) {
+
+== [x5.d caller] com/movieblast/ui/player/activities/EasyPlexMainPlayer.java:936
+   933: } else {
+   934: String concat = DtbConstants.HTTPS.concat(C);
+   935: easyPlexMainPlayer = this;
+>> 936: checkSecureEnvi = (easyPlexMainPlayer.n.b().f1() == null || !android.support.v4.media.session.i.s(easyPlexMainPlayer.n, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   937: }
+   938: if (easyPlexMainPlayer.n.b().f1() != null && android.support.v4.media.session.i.s(easyPlexMainPlayer.n, "linkcheck")) {
+   939: a7.i.p(checkSecureEnvi);
+
+== [x5.d caller] com/movieblast/ui/seriedetails/EpisodeDetailsActivity.java:210
+   207: String J2 = latestEpisodes.J();
+   208: if (!J2.startsWith(ProxyConfig.MATCH_HTTP)) {
+   209: String concat = DtbConstants.HTTPS.concat(J2);
+>> 210: J2 = (this.f58261j.b().f1() == null || !i.s(this.f58261j, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   211: }
+   212: if (this.f58261j.b().f1() != null && i.s(this.f58261j, "linkcheck")) {
+   213: a7.i.p(J2);
+
+== [x5.d caller] com/movieblast/ui/seriedetails/EpisodeDetailsActivity.java:243
+   240: String J3 = latestEpisodes.J();
+   241: if (!J3.startsWith(ProxyConfig.MATCH_HTTP)) {
+   242: String concat2 = DtbConstants.HTTPS.concat(J3);
+>> 243: J3 = (this.f58261j.b().f1() == null || !i.s(this.f58261j, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   244: }
+   245: if (this.f58261j.b().f1() != null && i.s(this.f58261j, "linkcheck")) {
+   246: a7.i.p(J3);
+
+== [x5.d caller] com/movieblast/ui/seriedetails/EpisodeDetailsActivity.java:267
+   264: String J4 = latestEpisodes.J();
+   265: if (!J4.startsWith(ProxyConfig.MATCH_HTTP)) {
+   266: String concat3 = DtbConstants.HTTPS.concat(J4);
+>> 267: J4 = (this.f58261j.b().f1() == null || !i.s(this.f58261j, "hmac")) ? NativeUtils.checkSecureEnvi(concat3) : x5.d.a(concat3);
+   268: }
+   269: String str2 = J4;
+   270: if (this.f58261j.b().f1() != null && i.s(this.f58261j, "linkcheck")) {
+
+== [x5.d caller] com/movieblast/ui/seriedetails/SerieDetailsActivity.java:230
+   227: String C = bVar.e().get(0).q().get(0).C();
+   228: if (!C.startsWith(ProxyConfig.MATCH_HTTP)) {
+   229: String concat = DtbConstants.HTTPS.concat(C);
+>> 230: C = (serieDetailsActivity.f58280p.b().f1() == null || !i.s(serieDetailsActivity.f58280p, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   231: }
+   232: String str4 = C;
+   233: if (serieDetailsActivity.f58280p.b().f1() != null && i.s(serieDetailsActivity.f58280p, "linkcheck")) {
+
+== [x5.d caller] c7/l1.java:96
+   93: String C = media.h0().get(0).a().get(0).q().get(i2).C();
+   94: if (!C.startsWith(ProxyConfig.MATCH_HTTP)) {
+   95: String concat = DtbConstants.HTTPS.concat(C);
+>> 96: C = (n2Var.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   97: }
+   98: aVar.h(media.h0().get(0).a().get(0), castSession, C, media);
+   99: break;
+
+== [x5.d caller] c7/l1.java:104
+   101: String C2 = media.h0().get(0).a().get(0).q().get(i2).C();
+   102: if (!C2.startsWith(ProxyConfig.MATCH_HTTP)) {
+   103: String concat2 = DtbConstants.HTTPS.concat(C2);
+>> 104: C2 = (n2Var.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   105: }
+   106: String str = C2;
+   107: if (n2Var.f6908u.b().f1() != null && android.support.v4.media.session.i.s(n2Var.f6908u, "linkcheck")) {
+
+== [x5.d caller] c7/l1.java:130
+   127: String C3 = media.h0().get(0).a().get(0).q().get(i2).C();
+   128: if (!C3.startsWith(ProxyConfig.MATCH_HTTP)) {
+   129: String concat3 = DtbConstants.HTTPS.concat(C3);
+>> 130: C3 = (n2Var.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat3) : x5.d.a(concat3);
+   131: }
+   132: final String str2 = C3;
+   133: if (n2Var.f6908u.b().f1() != null && android.support.v4.media.session.i.s(n2Var.f6908u, "linkcheck")) {
+
+== [x5.d caller] c7/l1.java:212
+   209: String C4 = bVar2.e().get(0).q().get(i2).C();
+   210: if (!C4.startsWith(ProxyConfig.MATCH_HTTP)) {
+   211: String concat4 = DtbConstants.HTTPS.concat(C4);
+>> 212: C4 = (mVar.f75739t.b().f1() == null || !android.support.v4.media.session.i.s(mVar.f75739t, "hmac")) ? NativeUtils.checkSecureEnvi(concat4) : x5.d.a(concat4);
+   213: }
+   214: if (mVar.f75739t.b().f1() != null && android.support.v4.media.session.i.s(mVar.f75739t, "linkcheck")) {
+   215: a7.i.p(C4);
+
+== [x5.d caller] c7/l1.java:235
+   232: h7.e eVar = mVar.f75739t;
+   233: if (!startsWith) {
+   234: String concat5 = DtbConstants.HTTPS.concat(C5);
+>> 235: C5 = (eVar.b().f1() == null || !android.support.v4.media.session.i.s(eVar, "hmac")) ? NativeUtils.checkSecureEnvi(concat5) : x5.d.a(concat5);
+   236: }
+   237: String str3 = C5;
+   238: if (eVar.b().f1() != null && android.support.v4.media.session.i.s(eVar, "linkcheck")) {
+
+== [x5.d caller] c7/t4.java:109
+   106: String C2 = bVar3.e().get(0).q().get(i11).C();
+   107: if (!C2.startsWith(ProxyConfig.MATCH_HTTP)) {
+   108: String concat = DtbConstants.HTTPS.concat(C2);
+>> 109: C2 = (w4Var3.f7188r.b().f1() == null || !android.support.v4.media.session.i.s(w4Var3.f7188r, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   110: }
+   111: w4.a.b(aVar2, latestEpisodes2, i12, C2);
+   112: return;
+
+== [x5.d caller] c7/t4.java:117
+   114: String C3 = bVar3.e().get(0).q().get(i11).C();
+   115: if (!C3.startsWith(ProxyConfig.MATCH_HTTP)) {
+   116: String concat2 = DtbConstants.HTTPS.concat(C3);
+>> 117: C3 = (w4Var3.f7188r.b().f1() == null || !android.support.v4.media.session.i.s(w4Var3.f7188r, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   118: }
+   119: if (w4Var3.f7188r.b().f1() != null && android.support.v4.media.session.i.s(w4Var3.f7188r, "linkcheck")) {
+   120: a7.i.p(C3);
+
+== [x5.d caller] c7/t4.java:151
+   148: String C = bVar2.e().get(0).q().get(0).C();
+   149: if (!C.startsWith(ProxyConfig.MATCH_HTTP)) {
+   150: String concat = DtbConstants.HTTPS.concat(C);
+>> 151: C = (w4Var.f7188r.b().f1() == null || !android.support.v4.media.session.i.s(w4Var.f7188r, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   152: }
+   153: if (w4Var.f7188r.b().f1() != null && android.support.v4.media.session.i.s(w4Var.f7188r, "linkcheck")) {
+   154: a7.i.p(C);
+
+== [x5.d caller] c7/r0.java:57
+   54: String C = bVar2.e().get(0).q().get(0).C();
+   55: if (!C.startsWith(ProxyConfig.MATCH_HTTP)) {
+   56: String concat = DtbConstants.HTTPS.concat(C);
+>> 57: C = (i0Var.f6756o.b().f1() == null || !android.support.v4.media.session.i.s(i0Var.f6756o, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   58: }
+   59: if (i0Var.f6756o.b().f1() != null && android.support.v4.media.session.i.s(i0Var.f6756o, "linkcheck")) {
+   60: a7.i.p(C);
+
+== [x5.d caller] c7/r0.java:78
+   75: String C2 = bVar2.e().get(0).q().get(0).C();
+   76: if (!C2.startsWith(ProxyConfig.MATCH_HTTP)) {
+   77: String concat2 = DtbConstants.HTTPS.concat(C2);
+>> 78: C2 = (i0Var.f6756o.b().f1() == null || !android.support.v4.media.session.i.s(i0Var.f6756o, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   79: }
+   80: String str = C2;
+   81: if (i0Var.f6756o.b().f1() != null && android.support.v4.media.session.i.s(i0Var.f6756o, "linkcheck")) {
+
+== [x5.d caller] c7/i0.java:291
+   288: String J2 = latestEpisodes.J();
+   289: if (!J2.startsWith(ProxyConfig.MATCH_HTTP)) {
+   290: String concat = DtbConstants.HTTPS.concat(J2);
+>> 291: J2 = (eVar.b().f1() == null || !android.support.v4.media.session.i.s(eVar, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   292: }
+   293: CastSession i11 = a7.h.i(context);
+   294: String str = "S0" + latestEpisodes.N() + ExifInterface.LONGITUDE_EAST + latestEpisodes.B() + " : " + latestEpisodes.A();
+
+== [x5.d caller] c7/x0.java:69
+   66: String J = latestEpisodes.J();
+   67: if (!J.startsWith(ProxyConfig.MATCH_HTTP)) {
+   68: String concat = DtbConstants.HTTPS.concat(J);
+>> 69: J = (i0Var.f6756o.b().f1() == null || !android.support.v4.media.session.i.s(i0Var.f6756o, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   70: }
+   71: if (i0Var.f6756o.b().f1() != null && android.support.v4.media.session.i.s(i0Var.f6756o, "linkcheck")) {
+   72: a7.i.p(J);
+
+== [x5.d caller] c7/w0.java:55
+   52: String C = bVar2.e().get(0).q().get(i2).C();
+   53: if (!C.startsWith(ProxyConfig.MATCH_HTTP)) {
+   54: String concat = DtbConstants.HTTPS.concat(C);
+>> 55: C = (i0Var2.f6756o.b().f1() == null || !android.support.v4.media.session.i.s(i0Var2.f6756o, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   56: }
+   57: if (i0Var2.f6756o.b().f1() != null && android.support.v4.media.session.i.s(i0Var2.f6756o, "linkcheck")) {
+   58: a7.i.p(C);
+
+== [x5.d caller] c7/n2.java:1488
+   1485: String i12 = media2.y0().get(i11).i();
+   1486: if (!i12.startsWith(ProxyConfig.MATCH_HTTP)) {
+   1487: String concat = DtbConstants.HTTPS.concat(i12);
+>> 1488: i12 = (n2Var2.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var2.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   1489: }
+   1490: aVar.g(media2, castSession, i12);
+   1491: } else if (n2Var2.f6908u.b().Y1() == 1) {
+
+== [x5.d caller] c7/n2.java:1505
+   1502: String i13 = media2.y0().get(i11).i();
+   1503: if (!i13.startsWith(ProxyConfig.MATCH_HTTP)) {
+   1504: String concat2 = DtbConstants.HTTPS.concat(i13);
+>> 1505: i13 = (n2Var2.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var2.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   1506: }
+   1507: String str = i13;
+   1508: if (n2Var2.f6908u.b().f1() != null && android.support.v4.media.session.i.s(n2Var2.f6908u, "linkcheck")) {
+
+== [x5.d caller] c7/n2.java:1524
+   1521: String i14 = media2.y0().get(i11).i();
+   1522: if (!i14.startsWith(ProxyConfig.MATCH_HTTP)) {
+   1523: String concat3 = DtbConstants.HTTPS.concat(i14);
+>> 1524: i14 = (n2Var2.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var2.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat3) : x5.d.a(concat3);
+   1525: }
+   1526: if (n2Var2.f6908u.b().f1() != null && android.support.v4.media.session.i.s(n2Var2.f6908u, "linkcheck")) {
+   1527: a7.i.p(i14);
+
+== [x5.d caller] c7/n2.java:1561
+   1558: String i11 = media.y0().get(0).i();
+   1559: if (!i11.startsWith(ProxyConfig.MATCH_HTTP)) {
+   1560: String concat = DtbConstants.HTTPS.concat(i11);
+>> 1561: i11 = (n2Var.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   1562: }
+   1563: g(media, i2, i11);
+   1564: return;
+
+== [x5.d caller] c7/n2.java:1570
+   1567: String i12 = media.y0().get(0).i();
+   1568: if (!i12.startsWith(ProxyConfig.MATCH_HTTP)) {
+   1569: String concat2 = DtbConstants.HTTPS.concat(i12);
+>> 1570: i12 = (n2Var.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   1571: }
+   1572: if (n2Var.f6908u.b().f1() != null && android.support.v4.media.session.i.s(n2Var.f6908u, "linkcheck")) {
+   1573: a7.i.p(i12);
+
+== [x5.d caller] c7/n2.java:1591
+   1588: String i13 = media.y0().get(0).i();
+   1589: if (!i13.startsWith(ProxyConfig.MATCH_HTTP)) {
+   1590: String concat3 = DtbConstants.HTTPS.concat(i13);
+>> 1591: i13 = (n2Var.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat3) : x5.d.a(concat3);
+   1592: }
+   1593: String str = i13;
+   1594: if (n2Var.f6908u.b().f1() != null && android.support.v4.media.session.i.s(n2Var.f6908u, "linkcheck")) {
+
+== [x5.d caller] c7/n2.java:1670
+   1667: String str = C;
+   1668: if (!str.startsWith(ProxyConfig.MATCH_HTTP)) {
+   1669: String concat = DtbConstants.HTTPS.concat(str);
+>> 1670: str = (n2Var.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   1671: }
+   1672: String str2 = str;
+   1673: if (n2Var.f6908u.b().f1() != null && android.support.v4.media.session.i.s(n2Var.f6908u, "linkcheck")) {
+
+== [x5.d caller] c7/n2.java:1754
+   1751: checkSecureEnvi = str;
+   1752: } else {
+   1753: String concat = DtbConstants.HTTPS.concat(str);
+>> 1754: checkSecureEnvi = (n2Var.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   1755: }
+   1756: h(media.h0().get(0).a().get(0), i2, checkSecureEnvi, media);
+   1757: return;
+
+== [x5.d caller] c7/n2.java:1762
+   1759: if (n2Var.f6908u.b().Y1() != 1) {
+   1760: if (!str.startsWith(ProxyConfig.MATCH_HTTP)) {
+   1761: String concat2 = DtbConstants.HTTPS.concat(str);
+>> 1762: str = (n2Var.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   1763: }
+   1764: String str2 = str;
+   1765: if (n2Var.f6908u.b().f1() != null && android.support.v4.media.session.i.s(n2Var.f6908u, "linkcheck")) {
+
+== [x5.d caller] c7/n2.java:1787
+   1784: LinearLayout linearLayout4 = (LinearLayout) dialog.findViewById(R.id.webCast);
+   1785: if (!str.startsWith(ProxyConfig.MATCH_HTTP)) {
+   1786: String concat3 = DtbConstants.HTTPS.concat(str);
+>> 1787: str = (n2Var.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat3) : x5.d.a(concat3);
+   1788: }
+   1789: final String str3 = str;
+   1790: if (n2Var.f6908u.b().f1() != null && android.support.v4.media.session.i.s(n2Var.f6908u, "linkcheck")) {
+
+== [x5.d caller] c7/o.java:150
+   147: String C2 = media.h0().get(0).a().get(0).q().get(i2).C();
+   148: if (!C2.startsWith(ProxyConfig.MATCH_HTTP)) {
+   149: String concat = DtbConstants.HTTPS.concat(C2);
+>> 150: C2 = (n2Var.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   151: }
+   152: aVar2.h(media.h0().get(0).a().get(0), castSession, C2, media);
+   153: break;
+
+== [x5.d caller] c7/o.java:160
+   157: checkSecureEnvi = C3;
+   158: } else {
+   159: String concat2 = DtbConstants.HTTPS.concat(C3);
+>> 160: checkSecureEnvi = (n2Var.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   161: }
+   162: if (n2Var.f6908u.b().f1() != null && android.support.v4.media.session.i.s(n2Var.f6908u, "linkcheck")) {
+   163: a7.i.p(checkSecureEnvi);
+
+== [x5.d caller] c7/o.java:187
+   184: checkSecureEnvi2 = C4;
+   185: } else {
+   186: String concat3 = DtbConstants.HTTPS.concat(C4);
+>> 187: checkSecureEnvi2 = (n2Var.f6908u.b().f1() == null || !android.support.v4.media.session.i.s(n2Var.f6908u, "hmac")) ? NativeUtils.checkSecureEnvi(concat3) : x5.d.a(concat3);
+   188: }
+   189: if (n2Var.f6908u.b().f1() != null && android.support.v4.media.session.i.s(n2Var.f6908u, "linkcheck")) {
+   190: a7.i.p(checkSecureEnvi2);
+
+== [x5.d caller] c7/g1.java:202
+   199: String i2 = aVar3.i();
+   200: if (!i2.startsWith(ProxyConfig.MATCH_HTTP)) {
+   201: String concat = DtbConstants.HTTPS.concat(i2);
+>> 202: i2 = (o1Var.f73022l.b().f1() == null || !android.support.v4.media.session.i.s(o1Var.f73022l, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   203: }
+   204: String str2 = i2;
+   205: if (o1Var.f73022l.b().f1() != null && android.support.v4.media.session.i.s(o1Var.f73022l, "linkcheck")) {
+
+== [x5.d caller] p7/y1.java:258
+   255: checkSecureEnvi = C;
+   256: } else {
+   257: String concat = DtbConstants.HTTPS.concat(C);
+>> 258: checkSecureEnvi = (eVar.b().f1() == null || !android.support.v4.media.session.i.s(eVar, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   259: }
+   260: if (eVar.b().f1() != null && android.support.v4.media.session.i.s(eVar, "linkcheck")) {
+   261: a7.i.p(checkSecureEnvi);
+
+== [x5.d caller] p7/c1.java:327
+   324: String i10 = media.y0().get(0).i();
+   325: if (!i10.startsWith(ProxyConfig.MATCH_HTTP)) {
+   326: String concat = DtbConstants.HTTPS.concat(i10);
+>> 327: i10 = (eVar.b().f1() == null || !android.support.v4.media.session.i.s(eVar, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   328: }
+   329: if (eVar.b().f1() != null && android.support.v4.media.session.i.s(eVar, "linkcheck")) {
+   330: a7.i.p(i10);
+
+== [x5.d caller] p7/z0.java:139
+   136: String C2 = aVar3.q().get(i11).C();
+   137: if (!C2.startsWith(ProxyConfig.MATCH_HTTP)) {
+   138: String concat = DtbConstants.HTTPS.concat(C2);
+>> 139: C2 = (z0Var2.f73212q.b().f1() == null || !android.support.v4.media.session.i.s(z0Var2.f73212q, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   140: }
+   141: if (z0Var2.f73212q.b().f1() != null && android.support.v4.media.session.i.s(z0Var2.f73212q, "linkcheck")) {
+   142: a7.i.p(C2);
+
+== [x5.d caller] p7/z0.java:183
+   180: String C2 = aVar.q().get(0).C();
+   181: if (!C2.startsWith(ProxyConfig.MATCH_HTTP)) {
+   182: String concat = DtbConstants.HTTPS.concat(C2);
+>> 183: C2 = (eVar.b().f1() == null || !android.support.v4.media.session.i.s(eVar, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   184: }
+   185: if (eVar.b().f1() != null && android.support.v4.media.session.i.s(eVar, "linkcheck")) {
+   186: a7.i.p(C2);
+
+== [x5.d caller] m8/n.java:102
+   99: checkSecureEnvi = C;
+   100: } else {
+   101: String concat = DtbConstants.HTTPS.concat(C);
+>> 102: checkSecureEnvi = (eVar.b().f1() == null || !android.support.v4.media.session.i.s(eVar, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   103: }
+   104: if (eVar.b().f1() != null && android.support.v4.media.session.i.s(eVar, "linkcheck")) {
+   105: a7.i.p(checkSecureEnvi);
+
+== [x5.d caller] l8/p1.java:119
+   116: String C = bVar3.e().get(0).q().get(i10).C();
+   117: if (!C.startsWith(ProxyConfig.MATCH_HTTP)) {
+   118: String concat = DtbConstants.HTTPS.concat(C);
+>> 119: C = (serieDetailsActivity2.f58280p.b().f1() == null || !android.support.v4.media.session.i.s(serieDetailsActivity2.f58280p, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   120: }
+   121: p1Var.b(bVar3, C);
+   122: return;
+
+== [x5.d caller] l8/p1.java:143
+   140: String C2 = bVar3.e().get(0).q().get(i10).C();
+   141: if (!C2.startsWith(ProxyConfig.MATCH_HTTP)) {
+   142: String concat2 = DtbConstants.HTTPS.concat(C2);
+>> 143: C2 = (serieDetailsActivity2.f58280p.b().f1() == null || !android.support.v4.media.session.i.s(serieDetailsActivity2.f58280p, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   144: }
+   145: if (serieDetailsActivity2.f58280p.b().f1() != null && android.support.v4.media.session.i.s(serieDetailsActivity2.f58280p, "linkcheck")) {
+   146: a7.i.p(C2);
+
+== [x5.d caller] l8/k.java:1228
+   1225: String C = aVar.q().get(0).C();
+   1226: if (!C.startsWith(ProxyConfig.MATCH_HTTP)) {
+   1227: String concat = DtbConstants.HTTPS.concat(C);
+>> 1228: C = (kVar.A.b().f1() == null || !android.support.v4.media.session.i.s(kVar.A, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   1229: }
+   1230: d(aVar, c2, C);
+   1231: return;
+
+== [x5.d caller] l8/k.java:1237
+   1234: String C2 = aVar.q().get(0).C();
+   1235: if (!C2.startsWith(ProxyConfig.MATCH_HTTP)) {
+   1236: String concat2 = DtbConstants.HTTPS.concat(C2);
+>> 1237: C2 = (kVar.A.b().f1() == null || !android.support.v4.media.session.i.s(kVar.A, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   1238: }
+   1239: if (kVar.A.b().f1() != null && android.support.v4.media.session.i.s(kVar.A, "linkcheck")) {
+   1240: a7.i.p(C2);
+
+== [x5.d caller] l8/k.java:1260
+   1257: checkSecureEnvi = C3;
+   1258: } else {
+   1259: String concat3 = DtbConstants.HTTPS.concat(C3);
+>> 1260: checkSecureEnvi = (kVar.A.b().f1() == null || !android.support.v4.media.session.i.s(kVar.A, "hmac")) ? NativeUtils.checkSecureEnvi(concat3) : x5.d.a(concat3);
+   1261: }
+   1262: if (kVar.A.b().f1() != null && android.support.v4.media.session.i.s(kVar.A, "linkcheck")) {
+   1263: a7.i.p(checkSecureEnvi);
+
+== [x5.d caller] l8/m.java:68
+   65: String C = aVar.q().get(i2).C();
+   66: if (!C.startsWith(ProxyConfig.MATCH_HTTP)) {
+   67: String concat = DtbConstants.HTTPS.concat(C);
+>> 68: C = (kVar.A.b().f1() == null || !android.support.v4.media.session.i.s(kVar.A, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   69: }
+   70: bVar.d(aVar, castSession, C);
+   71: break;
+
+== [x5.d caller] l8/m.java:80
+   77: String C2 = aVar.q().get(i2).C();
+   78: if (!C2.startsWith(ProxyConfig.MATCH_HTTP)) {
+   79: String concat2 = DtbConstants.HTTPS.concat(C2);
+>> 80: C2 = (eVar.b().f1() == null || !android.support.v4.media.session.i.s(eVar, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   81: }
+   82: if (eVar.b().f1() != null && android.support.v4.media.session.i.s(eVar, "linkcheck")) {
+   83: a7.i.p(C2);
+
+== [x5.d caller] l8/m.java:101
+   98: String C3 = aVar.q().get(i2).C();
+   99: if (!C3.startsWith(ProxyConfig.MATCH_HTTP)) {
+   100: String concat3 = DtbConstants.HTTPS.concat(C3);
+>> 101: C3 = (eVar.b().f1() == null || !android.support.v4.media.session.i.s(eVar, "hmac")) ? NativeUtils.checkSecureEnvi(concat3) : x5.d.a(concat3);
+   102: }
+   103: if (eVar.b().f1() != null && android.support.v4.media.session.i.s(eVar, "linkcheck")) {
+   104: a7.i.p(C3);
+
+== [x5.d caller] l8/a.java:62
+   59: String C = ((h5.b) list.get(i2)).C();
+   60: if (!C.startsWith(ProxyConfig.MATCH_HTTP)) {
+   61: String concat = DtbConstants.HTTPS.concat(C);
+>> 62: C = (eVar.b().f1() == null || !android.support.v4.media.session.i.s(eVar, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   63: }
+   64: if (eVar.b().f1() != null && android.support.v4.media.session.i.s(eVar, "linkcheck")) {
+   65: a7.i.p(C);
+
+== [x5.d caller] l8/a.java:92
+   89: String C2 = ((h5.b) list.get(i2)).C();
+   90: if (!C2.startsWith(ProxyConfig.MATCH_HTTP)) {
+   91: String concat2 = DtbConstants.HTTPS.concat(C2);
+>> 92: C2 = (eVar.b().f1() == null || !android.support.v4.media.session.i.s(eVar, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   93: }
+   94: if (eVar.b().f1() != null && android.support.v4.media.session.i.s(eVar, "linkcheck")) {
+   95: a7.i.p(C2);
+
+== [x5.d caller] l8/a.java:141
+   138: String C3 = bVar5.e().get(0).q().get(i2).C();
+   139: if (!C3.startsWith(ProxyConfig.MATCH_HTTP)) {
+   140: String concat3 = DtbConstants.HTTPS.concat(C3);
+>> 141: C3 = (mVar.f75739t.b().f1() == null || !android.support.v4.media.session.i.s(mVar.f75739t, "hmac")) ? NativeUtils.checkSecureEnvi(concat3) : x5.d.a(concat3);
+   142: }
+   143: if (mVar.f75739t.b().f1() != null && android.support.v4.media.session.i.s(mVar.f75739t, "linkcheck")) {
+   144: a7.i.p(C3);
+
+== [x5.d caller] l8/a.java:164
+   161: h7.e eVar2 = mVar.f75739t;
+   162: if (!startsWith) {
+   163: String concat4 = DtbConstants.HTTPS.concat(C4);
+>> 164: C4 = (eVar2.b().f1() == null || !android.support.v4.media.session.i.s(eVar2, "hmac")) ? NativeUtils.checkSecureEnvi(concat4) : x5.d.a(concat4);
+   165: }
+   166: String str3 = C4;
+   167: if (eVar2.b().f1() != null && android.support.v4.media.session.i.s(eVar2, "linkcheck")) {
+
+== [x5.d caller] o8/b.java:33
+   30: import s8.m;
+   31: import s8.t;
+   32: import t8.c;
+>> 33: import x5.d;
+   34: 
+   35: /* loaded from: classes7.dex */
+   36: public final /* synthetic */ class b implements DialogInterface.OnClickListener {
+
+== [x5.d caller] s8/m.java:654
+   651: String i11 = media2.y0().get(0).i();
+   652: if (!i11.startsWith(ProxyConfig.MATCH_HTTP)) {
+   653: String concat = DtbConstants.HTTPS.concat(i11);
+>> 654: i11 = (mVar.f75739t.b().f1() == null || !android.support.v4.media.session.i.s(mVar.f75739t, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   655: }
+   656: if (mVar.f75739t.b().f1() != null && android.support.v4.media.session.i.s(mVar.f75739t, "linkcheck")) {
+   657: a7.i.p(i11);
+
+== [x5.d caller] s8/m.java:675
+   672: String i12 = media2.y0().get(0).i();
+   673: if (!i12.startsWith(ProxyConfig.MATCH_HTTP)) {
+   674: String concat2 = DtbConstants.HTTPS.concat(i12);
+>> 675: i12 = (mVar.f75739t.b().f1() == null || !android.support.v4.media.session.i.s(mVar.f75739t, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   676: }
+   677: String str3 = i12;
+   678: if (mVar.f75739t.b().f1() != null && android.support.v4.media.session.i.s(mVar.f75739t, "linkcheck")) {
+
+== [x5.d caller] s8/m.java:824
+   821: String C2 = bVar2.e().get(0).q().get(0).C();
+   822: if (!C2.startsWith(ProxyConfig.MATCH_HTTP)) {
+   823: String concat = DtbConstants.HTTPS.concat(C2);
+>> 824: C2 = (eVar.b().f1() == null || !android.support.v4.media.session.i.s(eVar, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   825: }
+   826: if (eVar.b().f1() != null && android.support.v4.media.session.i.s(eVar, "linkcheck")) {
+   827: a7.i.p(C2);
+
+== [x5.d caller] s8/m.java:845
+   842: String C3 = bVar2.e().get(0).q().get(0).C();
+   843: if (!C3.startsWith(ProxyConfig.MATCH_HTTP)) {
+   844: String concat2 = DtbConstants.HTTPS.concat(C3);
+>> 845: C3 = (eVar.b().f1() == null || !android.support.v4.media.session.i.s(eVar, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   846: }
+   847: String str2 = C3;
+   848: if (eVar.b().f1() != null && android.support.v4.media.session.i.s(eVar, "linkcheck")) {
+
+== [x5.d caller] s8/m.java:944
+   941: String C = bVar2.e().get(0).q().get(0).C();
+   942: if (!C.startsWith(ProxyConfig.MATCH_HTTP)) {
+   943: String concat = DtbConstants.HTTPS.concat(C);
+>> 944: C = (mVar.f75739t.b().f1() == null || !android.support.v4.media.session.i.s(mVar.f75739t, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   945: }
+   946: if (mVar.f75739t.b().f1() != null && android.support.v4.media.session.i.s(mVar.f75739t, "linkcheck")) {
+   947: a7.i.p(C);
+
+== [x5.d caller] b7/u0.java:106
+   103: String i14 = aVar3.i();
+   104: if (!i14.startsWith(ProxyConfig.MATCH_HTTP)) {
+   105: String concat = DtbConstants.HTTPS.concat(i14);
+>> 106: i14 = (hVar.f67996q.b().f1() == null || !android.support.v4.media.session.i.s(hVar.f67996q, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   107: }
+   108: if (hVar.f67996q.b().f1() != null && android.support.v4.media.session.i.s(hVar.f67996q, "linkcheck")) {
+   109: a7.i.p(i14);
+
+== [x5.d caller] b7/u0.java:136
+   133: String i15 = aVar3.i();
+   134: if (!i15.startsWith(ProxyConfig.MATCH_HTTP)) {
+   135: String concat2 = DtbConstants.HTTPS.concat(i15);
+>> 136: i15 = (hVar.f67996q.b().f1() == null || !android.support.v4.media.session.i.s(hVar.f67996q, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   137: }
+   138: String str2 = i15;
+   139: if (hVar.f67996q.b().f1() != null && android.support.v4.media.session.i.s(hVar.f67996q, "linkcheck")) {
+
+== com/movieblast/R.java
+-- :10142
+   10139: public static final int dialog_download_options = 0x7f0d00cc;
+   10140: public static final int dialog_downloads_list = 0x7f0d00cd;
+   10141: public static final int dialog_edit_bookmark = 0x7f0d00ce;
+>> 10142: public static final int dialog_email_verify_notice = 0x7f0d00cf;
+   10143: public static final int dialog_error = 0x7f0d00d0;
+   10144: public static final int dialog_error_login = 0x7f0d00d1;
+   10145: public static final int dialog_error_payment = 0x7f0d00d2;
+-- :11275
+   11272: public static final int error_template = 0x7f13024d;
+   11273: public static final int error_unsupported_audio = 0x7f13024e;
+   11274: public static final int error_unsupported_video = 0x7f13024f;
+>> 11275: public static final int error_verify_checksum = 0x7f130250;
+   11276: public static final int exit_the_app = 0x7f130251;
+   11277: public static final int exo_controls_cc_disabled_description = 0x7f130252;
+   11278: public static final int exo_controls_cc_enabled_description = 0x7f130253;
+-- :14649
+   14646: public static final int tt_error_union_sdk_too_old = 0x7f130f68;
+   14647: public static final int tt_error_unknow = 0x7f130f69;
+   14648: public static final int tt_error_update_version = 0x7f130f6a;
+>> 14649: public static final int tt_error_verify_reward = 0x7f130f6b;
+   14650: public static final int tt_feedback_experience_text = 0x7f130f6c;
+   14651: public static final int tt_feedback_submit_text = 0x7f130f6d;
+   14652: public static final int tt_feedback_thank_text = 0x7f130f6e;
+-- :14781
+   14778: public static final int v7_preference_on = 0x7f130fef;
+   14779: public static final int valid_until = 0x7f130ff0;
+   14780: public static final int verified = 0x7f130ff1;
+>> 14781: public static final int verify = 0x7f130ff2;
+   14782: public static final int verify_account = 0x7f130ff3;
+   14783: public static final int verify_email_address = 0x7f130ff4;
+   14784: public static final int version = 0x7f130ff5;
+
+== com/movieblast/saw/reward/PremiumActivity.java
+-- :173
+   170: @Override // androidx.activity.ComponentActivity, android.app.Activity
+   171: public final void onBackPressed() {
+   172: if (this.f57578l) {
+>> 173: Toast.makeText(this, "Please wait, verifying reward...", 0).show();
+   174: } else {
+   175: super.onBackPressed();
+   176: }
+
+== com/movieblast/ui/home/HomeFragment.java
+-- :814
+   811: 
+   812: public final void q() {
+   813: Dialog dialog = new Dialog(requireActivity());
+>> 814: WindowManager.LayoutParams g2 = j0.g(b3.d(dialog, 1, R.layout.dialog_email_verify_notice, false), 0);
+   815: k0.o(dialog, g2);
+   816: g2.gravity = 80;
+   817: g2.width = -1;
+
+== com/movieblast/ui/downloadmanager/ui/browser/BrowserActivity.java
+-- :259
+   256: String replace = matcher.group(2).replace("; wv", "");
+   257: aVar3.f57731i = matcher.group(1) + replace + matcher.group(3);
+   258: aVar3.f57732j = matcher.group(1) + "X11; Linux x86_64" + matcher.group(3).replace(" Mobile ", " ");
+>> 259: settings.setUserAgentString(replace);
+   260: } else {
+   261: Log.e("a", "Couldn't parse the user agent: " + userAgentString);
+   262: aVar3.f57731i = settings.getUserAgentString();
+-- :309
+   306: boolean z12 = aVar3.k;
+   307: aVar3.k = z12;
+   308: WebSettings settings4 = webView.getSettings();
+>> 309: settings4.setUserAgentString(z12 ? aVar3.f57732j : aVar3.f57731i);
+   310: settings4.setUseWideViewPort(z12);
+   311: settings4.setLoadWithOverviewMode(z12);
+   312: if (bundle != null) {
+-- :374
+   371: boolean isChecked = menuItem.isChecked();
+   372: aVar2.k = isChecked;
+   373: WebSettings settings = webView2.getSettings();
+>> 374: settings.setUserAgentString(isChecked ? aVar2.f57732j : aVar2.f57731i);
+   375: settings.setUseWideViewPort(isChecked);
+   376: settings.setLoadWithOverviewMode(isChecked);
+   377: this.f57719c.reload();
+
+== com/movieblast/ui/downloadmanager/core/model/DownloadEngine.java
+-- :287
+   284: z2 = true;
+   285: }
+   286: if (z12) {
+>> 287: if (verifyChecksumSync(downloadInfo)) {
+   288: downloadInfo.statusCode = 200;
+   289: downloadInfo.statusMsg = null;
+   290: } else {
+-- :292
+   289: downloadInfo.statusMsg = null;
+   290: } else {
+   291: downloadInfo.statusCode = StatusCode.STATUS_CHECKSUM_ERROR;
+>> 292: downloadInfo.statusMsg = this.appContext.getString(R.string.error_verify_checksum);
+   293: }
+   294: }
+   295: if (z2) {
+-- :442
+   439: if (TextUtils.isEmpty(downloadInfo.checksum)) {
+   440: return;
+   441: }
+>> 442: verifyChecksum(uuid);
+   443: }
+   444: 
+   445: /* JADX INFO: Access modifiers changed from: private */
+-- :473
+   470: downloadThread.requestPause();
+   471: return;
+   472: }
+>> 473: if (!downloadInfo.url.contains("?verify=")) {
+   474: runDownload(downloadInfo);
+   475: return;
+   476: }
+-- :478
+   475: return;
+   476: }
+   477: String baseUrl = getBaseUrl(downloadInfo.url);
+>> 478: String a10 = BaseActivity.f57620y ? x5.d.a(baseUrl) : NativeUtils.checkSecureEnvi(baseUrl);
+   479: if (a10 != null) {
+   480: downloadInfo.url = a10;
+   481: ln.a.f69653c.b(new androidx.media3.exoplayer.offline.e(8, this, downloadInfo));
+-- :507
+   504: /* JADX INFO: Access modifiers changed from: private */
+   505: public void lambda$resumeIfError$6(DownloadInfo downloadInfo) throws Exception {
+   506: if (StatusCode.isStatusError(downloadInfo.statusCode)) {
+>> 507: if (!downloadInfo.url.contains("?verify=")) {
+   508: runDownload(downloadInfo);
+   509: return;
+   510: }
+-- :512
+   509: return;
+   510: }
+   511: String baseUrl = getBaseUrl(downloadInfo.url);
+>> 512: String a10 = BaseActivity.f57620y ? x5.d.a(baseUrl) : NativeUtils.checkSecureEnvi(baseUrl);
+   513: if (a10 != null) {
+   514: downloadInfo.url = a10;
+   515: ln.a.f69653c.b(new androidx.media3.exoplayer.audio.f(16, this, downloadInfo));
+-- :530
+   527: }
+   528: 
+   529: /* JADX INFO: Access modifiers changed from: private */
+>> 530: public /* synthetic */ void lambda$verifyChecksum$10(UUID uuid, Throwable th2) throws Exception {
+   531: Log.e(TAG, "Getting info " + uuid + " error: " + Log.getStackTraceString(th2));
+   532: if (checkNoDownloads()) {
+   533: notifyListeners(new e());
+-- :538
+   535: }
+   536: 
+   537: /* JADX INFO: Access modifiers changed from: private */
+>> 538: public static /* synthetic */ boolean lambda$verifyChecksum$8(DownloadInfo downloadInfo) throws Exception {
+   539: return downloadInfo != null;
+   540: }
+   541: 
+-- :543
+   540: }
+   541: 
+   542: /* JADX INFO: Access modifiers changed from: private */
+>> 543: public /* synthetic */ void lambda$verifyChecksum$9(DownloadInfo downloadInfo) throws Exception {
+   544: if (verifyChecksumSync(downloadInfo)) {
+   545: downloadInfo.statusCode = 200;
+   546: downloadInfo.statusMsg = null;
+-- :549
+   546: downloadInfo.statusMsg = null;
+   547: } else {
+   548: downloadInfo.statusCode = StatusCode.STATUS_CHECKSUM_ERROR;
+>> 549: downloadInfo.statusMsg = this.appContext.getString(R.string.error_verify_checksum);
+   550: }
+   551: ((k6.e) this.repo).c(downloadInfo, false, false);
+   552: }
+-- :657
+   654: }
+   655: }
+   656: 
+>> 657: private boolean verifyChecksumSync(DownloadInfo downloadInfo) {
+   658: String calcHashSum;
+   659: if (TextUtils.isEmpty(downloadInfo.checksum)) {
+   660: return true;
+-- :830
+   827: }
+   828: }
+   829: 
+>> 830: public void verifyChecksum(@NonNull UUID uuid) {
+   831: yl.b bVar = this.disposables;
+   832: hm.d dVar = new hm.d(((k6.e) this.repo).f68448b.c().n(uuid).d(ln.a.f69653c), new a7.d(25));
+   833: hm.b bVar2 = new hm.b(new a7.f(this, 5), new ov(5, this, uuid));
+
+== com/movieblast/ui/streaming/m.java
+-- :51
+   48: streamingetailsActivity.getClass();
+   49: Media media = (Media) obj;
+   50: if (media.y0().get(i2).f() != null && !media.y0().get(i2).f().isEmpty()) {
+>> 51: t8.c.f78949o = media.y0().get(i2).f();
+   52: }
+   53: if (media.y0().get(i2).n() != null && !media.y0().get(i2).n().isEmpty()) {
+   54: t8.c.f78950p = media.y0().get(i2).n();
+
+== com/movieblast/ui/streaming/StreamingetailsActivity.java
+-- :378
+   375: return;
+   376: }
+   377: if (media.y0().get(0).f() != null && !media.y0().get(0).f().isEmpty()) {
+>> 378: t8.c.f78949o = media.y0().get(0).f();
+   379: }
+   380: if (media.y0().get(0).n() != null && !media.y0().get(0).n().isEmpty()) {
+   381: t8.c.f78950p = media.y0().get(0).n();
+
+== com/movieblast/ui/moviedetails/MovieDetailsActivity.java
+-- :793
+   790: movieDetailsActivity.getClass();
+   791: Media media2 = media;
+   792: if (media2.y0().get(i10).f() != null && !media2.y0().get(i10).f().isEmpty()) {
+>> 793: t8.c.f78949o = media2.y0().get(i10).f();
+   794: }
+   795: if (media2.y0().get(i10).n() != null && !media2.y0().get(i10).n().isEmpty()) {
+   796: t8.c.f78950p = media2.y0().get(i10).n();
+-- :817
+   814: String i13 = media2.y0().get(i10).i();
+   815: if (!i13.startsWith(ProxyConfig.MATCH_HTTP)) {
+   816: String concat = DtbConstants.HTTPS.concat(i13);
+>> 817: i13 = (movieDetailsActivity.f57887l.b().f1() == null || !android.support.v4.media.session.i.s(movieDetailsActivity.f57887l, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   818: }
+   819: movieDetailsActivity.T(media2, i13);
+   820: return;
+-- :826
+   823: String i14 = media2.y0().get(i10).i();
+   824: if (!i14.startsWith(ProxyConfig.MATCH_HTTP)) {
+   825: String concat2 = DtbConstants.HTTPS.concat(i14);
+>> 826: i14 = (movieDetailsActivity.f57887l.b().f1() == null || !android.support.v4.media.session.i.s(movieDetailsActivity.f57887l, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   827: }
+   828: if (movieDetailsActivity.f57887l.b().f1() != null && android.support.v4.media.session.i.s(movieDetailsActivity.f57887l, "linkcheck")) {
+   829: a7.i.p(i14);
+-- :837
+   834: String i15 = media2.y0().get(i10).i();
+   835: if (!i15.startsWith(ProxyConfig.MATCH_HTTP)) {
+   836: String concat3 = DtbConstants.HTTPS.concat(i15);
+>> 837: i15 = (movieDetailsActivity.f57887l.b().f1() == null || !android.support.v4.media.session.i.s(movieDetailsActivity.f57887l, "hmac")) ? NativeUtils.checkSecureEnvi(concat3) : x5.d.a(concat3);
+   838: }
+   839: if (movieDetailsActivity.f57887l.b().f1() != null && android.support.v4.media.session.i.s(movieDetailsActivity.f57887l, "linkcheck")) {
+   840: a7.i.p(i15);
+-- :849
+   846: return;
+   847: }
+   848: if (media.y0().get(0).f() != null && !media.y0().get(0).f().isEmpty()) {
+>> 849: t8.c.f78949o = media.y0().get(0).f();
+   850: }
+   851: if (media.y0().get(0).n() != null && !media.y0().get(0).n().isEmpty()) {
+   852: t8.c.f78950p = media.y0().get(0).n();
+-- :873
+   870: String i11 = media.y0().get(0).i();
+   871: if (!i11.startsWith(ProxyConfig.MATCH_HTTP)) {
+   872: String concat = DtbConstants.HTTPS.concat(i11);
+>> 873: i11 = (this.f57887l.b().f1() == null || !i.s(this.f57887l, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   874: }
+   875: T(media, i11);
+   876: return;
+-- :882
+   879: String i12 = media.y0().get(0).i();
+   880: if (!i12.startsWith(ProxyConfig.MATCH_HTTP)) {
+   881: String concat2 = DtbConstants.HTTPS.concat(i12);
+>> 882: i12 = (this.f57887l.b().f1() == null || !i.s(this.f57887l, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   883: }
+   884: if (this.f57887l.b().f1() != null && i.s(this.f57887l, "linkcheck")) {
+   885: a7.i.p(i12);
+-- :893
+   890: String i13 = media.y0().get(0).i();
+   891: if (!i13.startsWith(ProxyConfig.MATCH_HTTP)) {
+   892: String concat3 = DtbConstants.HTTPS.concat(i13);
+>> 893: i13 = (this.f57887l.b().f1() == null || !i.s(this.f57887l, "hmac")) ? NativeUtils.checkSecureEnvi(concat3) : x5.d.a(concat3);
+   894: }
+   895: if (this.f57887l.b().f1() != null && i.s(this.f57887l, "linkcheck")) {
+   896: a7.i.p(i13);
+
+== com/movieblast/ui/player/activities/EasyPlexPlayerActivity.java
+-- :29
+   26: import com.google.android.exoplayer2.DefaultRenderersFactory;
+   27: import com.google.android.exoplayer2.ExoPlayer;
+   28: import com.google.android.exoplayer2.Format;
+>> 29: import com.google.android.exoplayer2.MediaItem;
+   30: import com.google.android.exoplayer2.MediaMetadata;
+   31: import com.google.android.exoplayer2.PlaybackException;
+   32: import com.google.android.exoplayer2.PlaybackParameters;
+-- :142
+   139: public ImaAdsLoader f58156w;
+   140: 
+   141: /* renamed from: x, reason: collision with root package name */
+>> 142: public DefaultDataSource.Factory f58157x;
+   143: 
+   144: /* renamed from: y, reason: collision with root package name */
+   145: public DefaultMediaSourceFactory f58158y;
+-- :248
+   245: }
+   246: 
+   247: @Override // com.google.android.exoplayer2.Player.Listener
+>> 248: public final /* synthetic */ void K(MediaItem mediaItem, int i2) {
+   249: }
+   250: 
+   251: @Override // com.google.android.exoplayer2.Player.Listener
+-- :405
+   402: public abstract h8.c G();
+   403: 
+   404: @SuppressLint({"CustomX509TrustManager"})
+>> 405: public final DefaultDataSource.Factory H() {
+   406: DefaultDataSource.Factory factory;
+   407: if (this.n.b().L1() != 1) {
+   408: return d8.a.a(getApplicationContext());
+-- :421
+   418: Context applicationContext = getApplicationContext();
+   419: int i2 = d8.a.f63973a;
+   420: synchronized (d8.a.class) {
+>> 421: factory = new DefaultDataSource.Factory(applicationContext.getApplicationContext(), d8.a.b());
+   422: }
+   423: return factory;
+   424: }
+-- :435
+   432: */
+   433: @SuppressLint({"WrongConstant"})
+   434: public final MediaSource I(k5.a aVar) {
+>> 435: MediaItem a10;
+   436: String str;
+   437: UUID uuid;
+   438: UUID uuid2;
+-- :446
+   443: Uri b10 = aVar.b();
+   444: String str3 = aVar.n;
+   445: if (b10 != null) {
+>> 446: MediaItem.SubtitleConfiguration.Builder builder = new MediaItem.SubtitleConfiguration.Builder(aVar.b());
+   447: builder.f29017b = u.m(aVar.b());
+   448: builder.f29018c = Locale.getDefault().getLanguage();
+   449: builder.f29019d = 1;
+-- :451
+   448: builder.f29018c = Locale.getDefault().getLanguage();
+   449: builder.f29019d = 1;
+   450: MediaItem.SubtitleConfiguration subtitleConfiguration = new MediaItem.SubtitleConfiguration(builder);
+>> 451: MediaItem.Builder builder2 = new MediaItem.Builder();
+   452: builder2.f28938i = new MediaItem.AdsConfiguration(new MediaItem.AdsConfiguration.Builder(Uri.parse(e)));
+   453: Object[] objArr = {subtitleConfiguration};
+   454: ArrayList arrayList = new ArrayList(1);
+-- :483
+   480: }
+   481: }
+   482: Objects.requireNonNull(uuid2);
+>> 483: MediaItem.DrmConfiguration.Builder builder3 = new MediaItem.DrmConfiguration.Builder(uuid2);
+   484: builder3.f28969b = str3 != null ? Uri.parse(str3) : null;
+   485: builder2.b(new MediaItem.DrmConfiguration(builder3));
+   486: a10 = builder2.a();
+-- :488
+   485: builder2.b(new MediaItem.DrmConfiguration(builder3));
+   486: a10 = builder2.a();
+   487: } else {
+>> 488: MediaItem.Builder builder4 = new MediaItem.Builder();
+   489: builder4.f28938i = new MediaItem.AdsConfiguration(new MediaItem.AdsConfiguration.Builder(Uri.parse(e)));
+   490: builder4.f28934b = Uri.parse(str2);
+   491: builder4.f28935c = MimeTypes.APPLICATION_MPD;
+
+== com/movieblast/ui/player/activities/EmbedActivity.java
+-- :119
+   116: settings.setAllowContentAccess(true);
+   117: settings.setAllowFileAccess(true);
+   118: settings.setMediaPlaybackRequiresUserGesture(false);
+>> 119: settings.setUserAgentString("Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:100.0) Gecko/20100101 Firefox/100.0");
+   120: this.f58164b.f75176b.loadUrl(str);
+   121: }
+   122: 
+
+== com/movieblast/ui/player/activities/EasyPlexMainPlayer.java
+-- :797
+   794: } else {
+   795: String concat = DtbConstants.HTTPS.concat(str3);
+   796: easyPlexMainPlayer = this;
+>> 797: str3 = (easyPlexMainPlayer.n.b().f1() == null || !android.support.v4.media.session.i.s(easyPlexMainPlayer.n, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   798: }
+   799: String str4 = str3;
+   800: if (easyPlexMainPlayer.n.b().f1() != null && android.support.v4.media.session.i.s(easyPlexMainPlayer.n, "linkcheck")) {
+-- :867
+   864: String str3 = C;
+   865: if (!str3.startsWith(ProxyConfig.MATCH_HTTP)) {
+   866: String concat = DtbConstants.HTTPS.concat(str3);
+>> 867: str3 = (easyPlexMainPlayer2.n.b().f1() == null || !android.support.v4.media.session.i.s(easyPlexMainPlayer2.n, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   868: }
+   869: String str4 = str3;
+   870: if (easyPlexMainPlayer2.n.b().f1() != null && android.support.v4.media.session.i.s(easyPlexMainPlayer2.n, "linkcheck")) {
+-- :936
+   933: } else {
+   934: String concat = DtbConstants.HTTPS.concat(C);
+   935: easyPlexMainPlayer = this;
+>> 936: checkSecureEnvi = (easyPlexMainPlayer.n.b().f1() == null || !android.support.v4.media.session.i.s(easyPlexMainPlayer.n, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   937: }
+   938: if (easyPlexMainPlayer.n.b().f1() != null && android.support.v4.media.session.i.s(easyPlexMainPlayer.n, "linkcheck")) {
+   939: a7.i.p(checkSecureEnvi);
+-- :1286
+   1283: 
+   1284: public final void d0(k5.a aVar) {
+   1285: ExoPlayer exoPlayer;
+>> 1286: DefaultDataSource.Factory H = H();
+   1287: this.f58157x = H;
+   1288: DefaultMediaSourceFactory defaultMediaSourceFactory = new DefaultMediaSourceFactory(H);
+   1289: defaultMediaSourceFactory.f30903c = new o7.f(this);
+-- :1335
+   1332: 
+   1333: public final void e0(k5.a aVar) {
+   1334: ExoPlayer exoPlayer;
+>> 1335: DefaultDataSource.Factory H = H();
+   1336: this.f58157x = H;
+   1337: DefaultMediaSourceFactory defaultMediaSourceFactory = new DefaultMediaSourceFactory(H);
+   1338: defaultMediaSourceFactory.f30903c = new o7.f(this);
+
+== com/movieblast/ui/player/views/EasyPlexPlayerView.java
+-- :21
+   18: import androidx.annotation.Nullable;
+   19: import androidx.core.content.ContextCompat;
+   20: import com.google.android.exoplayer2.ExoPlayer;
+>> 21: import com.google.android.exoplayer2.MediaItem;
+   22: import com.google.android.exoplayer2.MediaMetadata;
+   23: import com.google.android.exoplayer2.PlaybackException;
+   24: import com.google.android.exoplayer2.PlaybackParameters;
+-- :299
+   296: }
+   297: 
+   298: @Override // com.google.android.exoplayer2.Player.Listener
+>> 299: public final void K(@Nullable MediaItem mediaItem, int i2) {
+   300: }
+   301: 
+   302: @Override // com.google.android.exoplayer2.Player.Listener
+
+== com/movieblast/ui/seriedetails/EpisodeDetailsActivity.java
+-- :210
+   207: String J2 = latestEpisodes.J();
+   208: if (!J2.startsWith(ProxyConfig.MATCH_HTTP)) {
+   209: String concat = DtbConstants.HTTPS.concat(J2);
+>> 210: J2 = (this.f58261j.b().f1() == null || !i.s(this.f58261j, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   211: }
+   212: if (this.f58261j.b().f1() != null && i.s(this.f58261j, "linkcheck")) {
+   213: a7.i.p(J2);
+-- :243
+   240: String J3 = latestEpisodes.J();
+   241: if (!J3.startsWith(ProxyConfig.MATCH_HTTP)) {
+   242: String concat2 = DtbConstants.HTTPS.concat(J3);
+>> 243: J3 = (this.f58261j.b().f1() == null || !i.s(this.f58261j, "hmac")) ? NativeUtils.checkSecureEnvi(concat2) : x5.d.a(concat2);
+   244: }
+   245: if (this.f58261j.b().f1() != null && i.s(this.f58261j, "linkcheck")) {
+   246: a7.i.p(J3);
+-- :267
+   264: String J4 = latestEpisodes.J();
+   265: if (!J4.startsWith(ProxyConfig.MATCH_HTTP)) {
+   266: String concat3 = DtbConstants.HTTPS.concat(J4);
+>> 267: J4 = (this.f58261j.b().f1() == null || !i.s(this.f58261j, "hmac")) ? NativeUtils.checkSecureEnvi(concat3) : x5.d.a(concat3);
+   268: }
+   269: String str2 = J4;
+   270: if (this.f58261j.b().f1() != null && i.s(this.f58261j, "linkcheck")) {
+
+== com/movieblast/ui/seriedetails/SerieDetailsActivity.java
+-- :230
+   227: String C = bVar.e().get(0).q().get(0).C();
+   228: if (!C.startsWith(ProxyConfig.MATCH_HTTP)) {
+   229: String concat = DtbConstants.HTTPS.concat(C);
+>> 230: C = (serieDetailsActivity.f58280p.b().f1() == null || !i.s(serieDetailsActivity.f58280p, "hmac")) ? NativeUtils.checkSecureEnvi(concat) : x5.d.a(concat);
+   231: }
+   232: String str4 = C;
+   233: if (serieDetailsActivity.f58280p.b().f1() != null && i.s(serieDetailsActivity.f58280p, "linkcheck")) {

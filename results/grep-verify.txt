@@ -1,0 +1,26 @@
+== x5/d.java:44
+   41: encodeToString = URLEncoder.encode(encodeToString, "UTF-8");
+   42: } catch (UnsupportedEncodingException unused) {
+   43: }
+>> 44: return str + "?verify=" + valueOf + "-" + encodeToString;
+   45: } catch (MalformedURLException e) {
+   46: e = e;
+   47: throw new RuntimeException(HiddenActivity$$ExternalSyntheticOutline0.m(e, new StringBuilder("Error generating HMAC: ")), e);
+
+== com/movieblast/ui/downloadmanager/core/model/DownloadEngine.java:473
+   470: downloadThread.requestPause();
+   471: return;
+   472: }
+>> 473: if (!downloadInfo.url.contains("?verify=")) {
+   474: runDownload(downloadInfo);
+   475: return;
+   476: }
+
+== com/movieblast/ui/downloadmanager/core/model/DownloadEngine.java:507
+   504: /* JADX INFO: Access modifiers changed from: private */
+   505: public void lambda$resumeIfError$6(DownloadInfo downloadInfo) throws Exception {
+   506: if (StatusCode.isStatusError(downloadInfo.statusCode)) {
+>> 507: if (!downloadInfo.url.contains("?verify=")) {
+   508: runDownload(downloadInfo);
+   509: return;
+   510: }

@@ -1,0 +1,4262 @@
+##### PATTERN verify= (3 hits)
+== x5/d.java:44
+   41: encodeToString = URLEncoder.encode(encodeToString, "UTF-8");
+   42: } catch (UnsupportedEncodingException unused) {
+   43: }
+>> 44: return str + "?verify=" + valueOf + "-" + encodeToString;
+   45: } catch (MalformedURLException e) {
+   46: e = e;
+   47: throw new RuntimeException(HiddenActivity$$ExternalSyntheticOutline0.m(e, new StringBuilder("Error generating HMAC: ")), e);
+
+== com/movieblast/ui/downloadmanager/core/model/DownloadEngine.java:473
+   470: downloadThread.requestPause();
+   471: return;
+   472: }
+>> 473: if (!downloadInfo.url.contains("?verify=")) {
+   474: runDownload(downloadInfo);
+   475: return;
+   476: }
+
+== com/movieblast/ui/downloadmanager/core/model/DownloadEngine.java:507
+   504: /* JADX INFO: Access modifiers changed from: private */
+   505: public void lambda$resumeIfError$6(DownloadInfo downloadInfo) throws Exception {
+   506: if (StatusCode.isStatusError(downloadInfo.statusCode)) {
+>> 507: if (!downloadInfo.url.contains("?verify=")) {
+   508: runDownload(downloadInfo);
+   509: return;
+   510: }
+
+##### PATTERN HmacSHA256 (27 hits)
+== org/conscrypt/KeyGeneratorImpl.java:103
+   100: }
+   101: }
+   102: 
+>> 103: public static final class HmacSHA256 extends KeyGeneratorImpl {
+   104: public HmacSHA256() {
+   105: super("HmacSHA256", 256);
+   106: }
+
+== org/conscrypt/KeyGeneratorImpl.java:104
+   101: }
+   102: 
+   103: public static final class HmacSHA256 extends KeyGeneratorImpl {
+>> 104: public HmacSHA256() {
+   105: super("HmacSHA256", 256);
+   106: }
+   107: }
+
+== org/conscrypt/KeyGeneratorImpl.java:105
+   102: 
+   103: public static final class HmacSHA256 extends KeyGeneratorImpl {
+   104: public HmacSHA256() {
+>> 105: super("HmacSHA256", 256);
+   106: }
+   107: }
+   108: 
+
+== org/conscrypt/OpenSSLProvider.java:147
+   144: put("Alg.Alias.KeyGenerator.1.3.6.1.5.5.8.1.2", "HmacSHA1");
+   145: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA1", "HmacSHA1", "Alg.Alias.KeyGenerator.HMAC/SHA1", "HmacSHA1"), str4, "KeyGeneratorImpl$HmacSHA224", this, "KeyGenerator.HmacSHA224");
+   146: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.8", "HmacSHA224");
+>> 147: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA224", "HmacSHA224", "Alg.Alias.KeyGenerator.HMAC/SHA224", "HmacSHA224"), str4, "KeyGeneratorImpl$HmacSHA256", this, "KeyGenerator.HmacSHA256");
+   148: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.9", "HmacSHA256");
+   149: put("Alg.Alias.KeyGenerator.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   150: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA256", "HmacSHA256", "Alg.Alias.KeyGenerator.HMAC/SHA256", "HmacSHA256"), str4, "KeyGeneratorImpl$HmacSHA384", this, "KeyGenerator.HmacSHA384");
+
+== org/conscrypt/OpenSSLProvider.java:148
+   145: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA1", "HmacSHA1", "Alg.Alias.KeyGenerator.HMAC/SHA1", "HmacSHA1"), str4, "KeyGeneratorImpl$HmacSHA224", this, "KeyGenerator.HmacSHA224");
+   146: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.8", "HmacSHA224");
+   147: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA224", "HmacSHA224", "Alg.Alias.KeyGenerator.HMAC/SHA224", "HmacSHA224"), str4, "KeyGeneratorImpl$HmacSHA256", this, "KeyGenerator.HmacSHA256");
+>> 148: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.9", "HmacSHA256");
+   149: put("Alg.Alias.KeyGenerator.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   150: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA256", "HmacSHA256", "Alg.Alias.KeyGenerator.HMAC/SHA256", "HmacSHA256"), str4, "KeyGeneratorImpl$HmacSHA384", this, "KeyGenerator.HmacSHA384");
+   151: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.10", "HmacSHA384");
+
+== org/conscrypt/OpenSSLProvider.java:149
+   146: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.8", "HmacSHA224");
+   147: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA224", "HmacSHA224", "Alg.Alias.KeyGenerator.HMAC/SHA224", "HmacSHA224"), str4, "KeyGeneratorImpl$HmacSHA256", this, "KeyGenerator.HmacSHA256");
+   148: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.9", "HmacSHA256");
+>> 149: put("Alg.Alias.KeyGenerator.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   150: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA256", "HmacSHA256", "Alg.Alias.KeyGenerator.HMAC/SHA256", "HmacSHA256"), str4, "KeyGeneratorImpl$HmacSHA384", this, "KeyGenerator.HmacSHA384");
+   151: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.10", "HmacSHA384");
+   152: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA384", "HmacSHA384", "Alg.Alias.KeyGenerator.HMAC/SHA384", "HmacSHA384"), str4, "KeyGeneratorImpl$HmacSHA512", this, "KeyGenerator.HmacSHA512");
+
+== org/conscrypt/OpenSSLProvider.java:150
+   147: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA224", "HmacSHA224", "Alg.Alias.KeyGenerator.HMAC/SHA224", "HmacSHA224"), str4, "KeyGeneratorImpl$HmacSHA256", this, "KeyGenerator.HmacSHA256");
+   148: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.9", "HmacSHA256");
+   149: put("Alg.Alias.KeyGenerator.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+>> 150: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA256", "HmacSHA256", "Alg.Alias.KeyGenerator.HMAC/SHA256", "HmacSHA256"), str4, "KeyGeneratorImpl$HmacSHA384", this, "KeyGenerator.HmacSHA384");
+   151: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.10", "HmacSHA384");
+   152: n.f(o.b(this, "Alg.Alias.KeyGenerator.HMAC-SHA384", "HmacSHA384", "Alg.Alias.KeyGenerator.HMAC/SHA384", "HmacSHA384"), str4, "KeyGeneratorImpl$HmacSHA512", this, "KeyGenerator.HmacSHA512");
+   153: put("Alg.Alias.KeyGenerator.1.2.840.113549.2.11", "HmacSHA512");
+
+== org/conscrypt/OpenSSLProvider.java:275
+   272: put("Alg.Alias.Cipher.AES_128/CBC/PKCS7Padding", "AES_128/CBC/PKCS5Padding");
+   273: put("Alg.Alias.Cipher.PBEWithHmacSHA1AndAES_128", "AES_128/CBC/PKCS5PADDING");
+   274: put("Alg.Alias.Cipher.PBEWithHmacSHA224AndAES_128", "AES_128/CBC/PKCS5PADDING");
+>> 275: put("Alg.Alias.Cipher.PBEWithHmacSHA256AndAES_128", "AES_128/CBC/PKCS5PADDING");
+   276: put("Alg.Alias.Cipher.PBEWithHmacSHA384AndAES_128", "AES_128/CBC/PKCS5PADDING");
+   277: put("Alg.Alias.Cipher.PBEWithHmacSHA512AndAES_128", "AES_128/CBC/PKCS5PADDING");
+   278: putSymmetricCipherImplClass("AES_256/ECB/NoPadding", "OpenSSLEvpCipherAES$AES_256$ECB$NoPadding");
+
+== org/conscrypt/OpenSSLProvider.java:286
+   283: put("Alg.Alias.Cipher.AES_256/CBC/PKCS7Padding", "AES_256/CBC/PKCS5Padding");
+   284: put("Alg.Alias.Cipher.PBEWithHmacSHA1AndAES_256", "AES_256/CBC/PKCS5PADDING");
+   285: put("Alg.Alias.Cipher.PBEWithHmacSHA224AndAES_256", "AES_256/CBC/PKCS5PADDING");
+>> 286: put("Alg.Alias.Cipher.PBEWithHmacSHA256AndAES_256", "AES_256/CBC/PKCS5PADDING");
+   287: put("Alg.Alias.Cipher.PBEWithHmacSHA384AndAES_256", "AES_256/CBC/PKCS5PADDING");
+   288: put("Alg.Alias.Cipher.PBEWithHmacSHA512AndAES_256", "AES_256/CBC/PKCS5PADDING");
+   289: putSymmetricCipherImplClass("DESEDE/CBC/NoPadding", "OpenSSLEvpCipherDESEDE$CBC$NoPadding");
+
+== org/conscrypt/OpenSSLProvider.java:324
+   321: put("Alg.Alias.Mac.HMAC-SHA224", "HmacSHA224");
+   322: put("Alg.Alias.Mac.HMAC/SHA224", "HmacSHA224");
+   323: put("Alg.Alias.Mac.PBEWITHHMACSHA224", "HmacSHA224");
+>> 324: putMacImplClass("HmacSHA256", "OpenSSLMac$HmacSHA256");
+   325: put("Alg.Alias.Mac.1.2.840.113549.2.9", "HmacSHA256");
+   326: put("Alg.Alias.Mac.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   327: put("Alg.Alias.Mac.HMAC-SHA256", "HmacSHA256");
+
+== org/conscrypt/OpenSSLProvider.java:325
+   322: put("Alg.Alias.Mac.HMAC/SHA224", "HmacSHA224");
+   323: put("Alg.Alias.Mac.PBEWITHHMACSHA224", "HmacSHA224");
+   324: putMacImplClass("HmacSHA256", "OpenSSLMac$HmacSHA256");
+>> 325: put("Alg.Alias.Mac.1.2.840.113549.2.9", "HmacSHA256");
+   326: put("Alg.Alias.Mac.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   327: put("Alg.Alias.Mac.HMAC-SHA256", "HmacSHA256");
+   328: put("Alg.Alias.Mac.HMAC/SHA256", "HmacSHA256");
+
+== org/conscrypt/OpenSSLProvider.java:326
+   323: put("Alg.Alias.Mac.PBEWITHHMACSHA224", "HmacSHA224");
+   324: putMacImplClass("HmacSHA256", "OpenSSLMac$HmacSHA256");
+   325: put("Alg.Alias.Mac.1.2.840.113549.2.9", "HmacSHA256");
+>> 326: put("Alg.Alias.Mac.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   327: put("Alg.Alias.Mac.HMAC-SHA256", "HmacSHA256");
+   328: put("Alg.Alias.Mac.HMAC/SHA256", "HmacSHA256");
+   329: put("Alg.Alias.Mac.PBEWITHHMACSHA256", "HmacSHA256");
+
+== org/conscrypt/OpenSSLProvider.java:327
+   324: putMacImplClass("HmacSHA256", "OpenSSLMac$HmacSHA256");
+   325: put("Alg.Alias.Mac.1.2.840.113549.2.9", "HmacSHA256");
+   326: put("Alg.Alias.Mac.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+>> 327: put("Alg.Alias.Mac.HMAC-SHA256", "HmacSHA256");
+   328: put("Alg.Alias.Mac.HMAC/SHA256", "HmacSHA256");
+   329: put("Alg.Alias.Mac.PBEWITHHMACSHA256", "HmacSHA256");
+   330: putMacImplClass("HmacSHA384", "OpenSSLMac$HmacSHA384");
+
+== org/conscrypt/OpenSSLProvider.java:328
+   325: put("Alg.Alias.Mac.1.2.840.113549.2.9", "HmacSHA256");
+   326: put("Alg.Alias.Mac.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   327: put("Alg.Alias.Mac.HMAC-SHA256", "HmacSHA256");
+>> 328: put("Alg.Alias.Mac.HMAC/SHA256", "HmacSHA256");
+   329: put("Alg.Alias.Mac.PBEWITHHMACSHA256", "HmacSHA256");
+   330: putMacImplClass("HmacSHA384", "OpenSSLMac$HmacSHA384");
+   331: put("Alg.Alias.Mac.1.2.840.113549.2.10", "HmacSHA384");
+
+== org/conscrypt/OpenSSLProvider.java:329
+   326: put("Alg.Alias.Mac.2.16.840.1.101.3.4.2.1", "HmacSHA256");
+   327: put("Alg.Alias.Mac.HMAC-SHA256", "HmacSHA256");
+   328: put("Alg.Alias.Mac.HMAC/SHA256", "HmacSHA256");
+>> 329: put("Alg.Alias.Mac.PBEWITHHMACSHA256", "HmacSHA256");
+   330: putMacImplClass("HmacSHA384", "OpenSSLMac$HmacSHA384");
+   331: put("Alg.Alias.Mac.1.2.840.113549.2.10", "HmacSHA384");
+   332: put("Alg.Alias.Mac.HMAC-SHA384", "HmacSHA384");
+
+== org/conscrypt/OpenSSLMac.java:40
+   37: }
+   38: }
+   39: 
+>> 40: public static final class HmacSHA256 extends OpenSSLMac {
+   41: public HmacSHA256() throws NoSuchAlgorithmException {
+   42: super(EvpMdRef.SHA256.EVP_MD, EvpMdRef.SHA256.SIZE_BYTES);
+   43: }
+
+== org/conscrypt/OpenSSLMac.java:41
+   38: }
+   39: 
+   40: public static final class HmacSHA256 extends OpenSSLMac {
+>> 41: public HmacSHA256() throws NoSuchAlgorithmException {
+   42: super(EvpMdRef.SHA256.EVP_MD, EvpMdRef.SHA256.SIZE_BYTES);
+   43: }
+   44: }
+
+== x5/d.java:30
+   27: String valueOf = String.valueOf(System.currentTimeMillis() / 1000);
+   28: String b10 = b();
+   29: Charset charset = StandardCharsets.UTF_8;
+>> 30: SecretKeySpec secretKeySpec = new SecretKeySpec(b10.getBytes(charset), "HmacSHA256");
+   31: Mac mac = Mac.getInstance("HmacSHA256");
+   32: mac.init(secretKeySpec);
+   33: byte[] doFinal = mac.doFinal((path + valueOf).getBytes(charset));
+
+== x5/d.java:31
+   28: String b10 = b();
+   29: Charset charset = StandardCharsets.UTF_8;
+   30: SecretKeySpec secretKeySpec = new SecretKeySpec(b10.getBytes(charset), "HmacSHA256");
+>> 31: Mac mac = Mac.getInstance("HmacSHA256");
+   32: mac.init(secretKeySpec);
+   33: byte[] doFinal = mac.doFinal((path + valueOf).getBytes(charset));
+   34: if (Build.VERSION.SDK_INT >= 26) {
+
+== com/movieblast/saw/reward/PremiumActivity.java:122
+   119: }
+   120: String str4 = str2 + DomExceptionUtils.SEPARATOR + j10;
+   121: String str5 = SC.b(com.movieblast.saw.reward.a.f57583c) + SC.b(com.movieblast.saw.reward.a.f57584d) + SC.b(com.movieblast.saw.reward.a.e);
+>> 122: Mac mac = Mac.getInstance("HmacSHA256");
+   123: Charset charset = StandardCharsets.UTF_8;
+   124: mac.init(new SecretKeySpec(str5.getBytes(charset), "HmacSHA256"));
+   125: byte[] doFinal = mac.doFinal(str4.getBytes(charset));
+
+== com/movieblast/saw/reward/PremiumActivity.java:124
+   121: String str5 = SC.b(com.movieblast.saw.reward.a.f57583c) + SC.b(com.movieblast.saw.reward.a.f57584d) + SC.b(com.movieblast.saw.reward.a.e);
+   122: Mac mac = Mac.getInstance("HmacSHA256");
+   123: Charset charset = StandardCharsets.UTF_8;
+>> 124: mac.init(new SecretKeySpec(str5.getBytes(charset), "HmacSHA256"));
+   125: byte[] doFinal = mac.doFinal(str4.getBytes(charset));
+   126: String replace = str3.replace('-', '+').replace('_', '/');
+   127: int length = (4 - (replace.length() % 4)) % 4;
+
+== com/mbridge/msdk/thrid/okio/HashingSink.java:38
+   35: }
+   36: 
+   37: public static HashingSink hmacSha256(Sink sink, ByteString byteString) {
+>> 38: return new HashingSink(sink, byteString, "HmacSHA256");
+   39: }
+   40: 
+   41: public static HashingSink hmacSha512(Sink sink, ByteString byteString) {
+
+== com/mbridge/msdk/thrid/okio/ByteString.java:248
+   245: }
+   246: 
+   247: public ByteString hmacSha256(ByteString byteString) {
+>> 248: return hmac("HmacSHA256", byteString);
+   249: }
+   250: 
+   251: public ByteString hmacSha512(ByteString byteString) {
+
+== com/mbridge/msdk/thrid/okio/Buffer.java:429
+   426: }
+   427: 
+   428: public final ByteString hmacSha256(ByteString byteString) {
+>> 429: return hmac("HmacSHA256", byteString);
+   430: }
+   431: 
+   432: public final ByteString hmacSha512(ByteString byteString) {
+
+== com/mbridge/msdk/thrid/okio/HashingSource.java:33
+   30: }
+   31: 
+   32: public static HashingSource hmacSha256(Source source, ByteString byteString) {
+>> 33: return new HashingSource(source, byteString, "HmacSHA256");
+   34: }
+   35: 
+   36: public static HashingSource md5(Source source) {
+
+== com/appsflyer/internal/AFb1jSDK.java:73
+   70: 
+   71: public static String valueOf(String str, String str2) {
+   72: try {
+>> 73: Mac mac = Mac.getInstance("HmacSHA256");
+   74: mac.init(new SecretKeySpec(str2.getBytes(Charset.defaultCharset()), "HmacSHA256"));
+   75: return valueOf(mac.doFinal(str.getBytes(Charset.defaultCharset()))).toLowerCase(Locale.getDefault());
+   76: } catch (InvalidKeyException | NoSuchAlgorithmException e) {
+
+== com/appsflyer/internal/AFb1jSDK.java:74
+   71: public static String valueOf(String str, String str2) {
+   72: try {
+   73: Mac mac = Mac.getInstance("HmacSHA256");
+>> 74: mac.init(new SecretKeySpec(str2.getBytes(Charset.defaultCharset()), "HmacSHA256"));
+   75: return valueOf(mac.doFinal(str.getBytes(Charset.defaultCharset()))).toLowerCase(Locale.getDefault());
+   76: } catch (InvalidKeyException | NoSuchAlgorithmException e) {
+   77: AFLogger.afErrorLog(e.getMessage(), e, true);
+
+##### PATTERN SecretKeySpec (167 hits)
+== org/conscrypt/OpenSSLCipher.java:27
+   24: import javax.crypto.SecretKey;
+   25: import javax.crypto.ShortBufferException;
+   26: import javax.crypto.spec.IvParameterSpec;
+>> 27: import javax.crypto.spec.SecretKeySpec;
+   28: 
+   29: /* loaded from: classes8.dex */
+   30: public abstract class OpenSSLCipher extends CipherSpi {
+
+== org/conscrypt/OpenSSLCipher.java:217
+   214: return KeyFactory.getInstance(str).generatePrivate(new PKCS8EncodedKeySpec(engineDoFinal));
+   215: }
+   216: if (i2 == 3) {
+>> 217: return new SecretKeySpec(engineDoFinal, str);
+   218: }
+   219: throw new UnsupportedOperationException("wrappedKeyType == " + i2);
+   220: } catch (InvalidKeySpecException e) {
+
+== org/conscrypt/DESEDESecretKeyFactory.java:10
+   7: import javax.crypto.SecretKey;
+   8: import javax.crypto.SecretKeyFactorySpi;
+   9: import javax.crypto.spec.DESedeKeySpec;
+>> 10: import javax.crypto.spec.SecretKeySpec;
+   11: 
+   12: /* loaded from: classes8.dex */
+   13: public class DESEDESecretKeyFactory extends SecretKeyFactorySpi {
+
+== org/conscrypt/DESEDESecretKeyFactory.java:19
+   16: if (keySpec == null) {
+   17: throw new InvalidKeySpecException("Null KeySpec");
+   18: }
+>> 19: if (!(keySpec instanceof SecretKeySpec)) {
+   20: if (keySpec instanceof DESedeKeySpec) {
+   21: return new SecretKeySpec(((DESedeKeySpec) keySpec).getKey(), "DESEDE");
+   22: }
+
+== org/conscrypt/DESEDESecretKeyFactory.java:21
+   18: }
+   19: if (!(keySpec instanceof SecretKeySpec)) {
+   20: if (keySpec instanceof DESedeKeySpec) {
+>> 21: return new SecretKeySpec(((DESedeKeySpec) keySpec).getKey(), "DESEDE");
+   22: }
+   23: throw new InvalidKeySpecException("Unsupported KeySpec class: ".concat(keySpec.getClass().getName()));
+   24: }
+
+== org/conscrypt/DESEDESecretKeyFactory.java:25
+   22: }
+   23: throw new InvalidKeySpecException("Unsupported KeySpec class: ".concat(keySpec.getClass().getName()));
+   24: }
+>> 25: SecretKeySpec secretKeySpec = (SecretKeySpec) keySpec;
+   26: try {
+   27: if (DESedeKeySpec.isParityAdjusted(secretKeySpec.getEncoded(), 0)) {
+   28: return secretKeySpec;
+
+== org/conscrypt/DESEDESecretKeyFactory.java:30
+   27: if (DESedeKeySpec.isParityAdjusted(secretKeySpec.getEncoded(), 0)) {
+   28: return secretKeySpec;
+   29: }
+>> 30: throw new InvalidKeySpecException("SecretKeySpec is not a parity-adjusted DESEDE key");
+   31: } catch (InvalidKeyException e) {
+   32: throw new InvalidKeySpecException(e);
+   33: }
+
+== org/conscrypt/DESEDESecretKeyFactory.java:41
+   38: if (secretKey == null) {
+   39: throw new InvalidKeySpecException("Null SecretKey");
+   40: }
+>> 41: if (cls == SecretKeySpec.class) {
+   42: try {
+   43: if (DESedeKeySpec.isParityAdjusted(secretKey.getEncoded(), 0)) {
+   44: return secretKey instanceof SecretKeySpec ? (KeySpec) secretKey : new SecretKeySpec(secretKey.getEncoded(), "DESEDE");
+
+== org/conscrypt/DESEDESecretKeyFactory.java:44
+   41: if (cls == SecretKeySpec.class) {
+   42: try {
+   43: if (DESedeKeySpec.isParityAdjusted(secretKey.getEncoded(), 0)) {
+>> 44: return secretKey instanceof SecretKeySpec ? (KeySpec) secretKey : new SecretKeySpec(secretKey.getEncoded(), "DESEDE");
+   45: }
+   46: throw new InvalidKeySpecException("SecretKey is not a parity-adjusted DESEDE key");
+   47: } catch (InvalidKeyException e) {
+
+== org/conscrypt/DESEDESecretKeyFactory.java:64
+   61: @Override // javax.crypto.SecretKeyFactorySpi
+   62: public SecretKey engineTranslateKey(SecretKey secretKey) throws InvalidKeyException {
+   63: if (secretKey != null) {
+>> 64: return new SecretKeySpec(secretKey.getEncoded(), secretKey.getAlgorithm());
+   65: }
+   66: throw new InvalidKeyException("Null SecretKey");
+   67: }
+
+== org/conscrypt/KeyGeneratorImpl.java:10
+   7: import java.security.spec.AlgorithmParameterSpec;
+   8: import javax.crypto.KeyGeneratorSpi;
+   9: import javax.crypto.SecretKey;
+>> 10: import javax.crypto.spec.SecretKeySpec;
+   11: 
+   12: /* loaded from: classes8.dex */
+   13: public abstract class KeyGeneratorImpl extends KeyGeneratorSpi {
+
+== org/conscrypt/KeyGeneratorImpl.java:138
+   135: if (this.secureRandom == null) {
+   136: this.secureRandom = new SecureRandom();
+   137: }
+>> 138: return new SecretKeySpec(doKeyGeneration((this.keySizeBits + 7) / 8), this.algorithm);
+   139: }
+   140: 
+   141: @Override // javax.crypto.KeyGeneratorSpi
+
+== org/conscrypt/OpenSSLCipherRSA.java:34
+   31: import javax.crypto.ShortBufferException;
+   32: import javax.crypto.spec.OAEPParameterSpec;
+   33: import javax.crypto.spec.PSource;
+>> 34: import javax.crypto.spec.SecretKeySpec;
+   35: import org.conscrypt.EvpMdRef;
+   36: import org.conscrypt.NativeRef;
+   37: 
+
+== org/conscrypt/OpenSSLCipherRSA.java:239
+   236: return KeyFactory.getInstance(str).generatePrivate(new PKCS8EncodedKeySpec(engineDoFinal));
+   237: }
+   238: if (i2 == 3) {
+>> 239: return new SecretKeySpec(engineDoFinal, str);
+   240: }
+   241: throw new UnsupportedOperationException("wrappedKeyType == " + i2);
+   242: } catch (InvalidKeySpecException e) {
+
+== org/conscrypt/OpenSSLECDHKeyAgreement.java:14
+   11: import javax.crypto.KeyAgreementSpi;
+   12: import javax.crypto.SecretKey;
+   13: import javax.crypto.ShortBufferException;
+>> 14: import javax.crypto.spec.SecretKeySpec;
+   15: import org.conscrypt.NativeRef;
+   16: 
+   17: /* loaded from: classes8.dex */
+
+== org/conscrypt/OpenSSLECDHKeyAgreement.java:96
+   93: @Override // javax.crypto.KeyAgreementSpi
+   94: public SecretKey engineGenerateSecret(String str) {
+   95: checkCompleted();
+>> 96: return new SecretKeySpec(engineGenerateSecret(), str);
+   97: }
+   98: 
+   99: @Override // javax.crypto.KeyAgreementSpi
+
+== x5/d.java:17
+   14: import java.security.NoSuchAlgorithmException;
+   15: import java.util.Base64;
+   16: import javax.crypto.Mac;
+>> 17: import javax.crypto.spec.SecretKeySpec;
+   18: import t8.u;
+   19: 
+   20: /* loaded from: classes3.dex */
+
+== x5/d.java:30
+   27: String valueOf = String.valueOf(System.currentTimeMillis() / 1000);
+   28: String b10 = b();
+   29: Charset charset = StandardCharsets.UTF_8;
+>> 30: SecretKeySpec secretKeySpec = new SecretKeySpec(b10.getBytes(charset), "HmacSHA256");
+   31: Mac mac = Mac.getInstance("HmacSHA256");
+   32: mac.init(secretKeySpec);
+   33: byte[] doFinal = mac.doFinal((path + valueOf).getBytes(charset));
+
+== com/movieblast/saw/reward/PremiumActivity.java:33
+   30: import java.security.MessageDigest;
+   31: import java.util.concurrent.ExecutorService;
+   32: import javax.crypto.Mac;
+>> 33: import javax.crypto.spec.SecretKeySpec;
+   34: import m3.w;
+   35: import z5.d;
+   36: import z5.e;
+
+== com/movieblast/saw/reward/PremiumActivity.java:124
+   121: String str5 = SC.b(com.movieblast.saw.reward.a.f57583c) + SC.b(com.movieblast.saw.reward.a.f57584d) + SC.b(com.movieblast.saw.reward.a.e);
+   122: Mac mac = Mac.getInstance("HmacSHA256");
+   123: Charset charset = StandardCharsets.UTF_8;
+>> 124: mac.init(new SecretKeySpec(str5.getBytes(charset), "HmacSHA256"));
+   125: byte[] doFinal = mac.doFinal(str4.getBytes(charset));
+   126: String replace = str3.replace('-', '+').replace('_', '/');
+   127: int length = (4 - (replace.length() % 4)) % 4;
+
+== com/mbridge/msdk/playercommon/exoplayer2/upstream/crypto/AesFlushingCipher.java:14
+   11: import javax.crypto.NoSuchPaddingException;
+   12: import javax.crypto.ShortBufferException;
+   13: import javax.crypto.spec.IvParameterSpec;
+>> 14: import javax.crypto.spec.SecretKeySpec;
+   15: 
+   16: /* loaded from: classes6.dex */
+   17: public final class AesFlushingCipher {
+
+== com/mbridge/msdk/playercommon/exoplayer2/upstream/crypto/AesFlushingCipher.java:34
+   31: this.flushedBlock = new byte[blockSize];
+   32: long j12 = j11 / blockSize;
+   33: int i10 = (int) (j11 % blockSize);
+>> 34: cipher.init(i2, new SecretKeySpec(bArr, Util.splitAtFirst(cipher.getAlgorithm(), DomExceptionUtils.SEPARATOR)[0]), new IvParameterSpec(getInitializationVector(j10, j12)));
+   35: if (i10 != 0) {
+   36: updateInPlace(new byte[i10], 0, i10);
+   37: }
+
+== com/mbridge/msdk/playercommon/exoplayer2/upstream/cache/CachedContentIndex.java:28
+   25: import javax.crypto.CipherOutputStream;
+   26: import javax.crypto.NoSuchPaddingException;
+   27: import javax.crypto.spec.IvParameterSpec;
+>> 28: import javax.crypto.spec.SecretKeySpec;
+   29: 
+   30: /* loaded from: classes6.dex */
+   31: class CachedContentIndex {
+
+== com/mbridge/msdk/playercommon/exoplayer2/upstream/cache/CachedContentIndex.java:42
+   39: private final boolean encrypt;
+   40: private final SparseArray<String> idToKey;
+   41: private final HashMap<String, CachedContent> keyToContent;
+>> 42: private final SecretKeySpec secretKeySpec;
+   43: 
+   44: public CachedContentIndex(File file) {
+   45: this(file, null);
+
+== com/mbridge/msdk/playercommon/exoplayer2/upstream/cache/CachedContentIndex.java:289
+   286: Assertions.checkArgument(bArr.length == 16);
+   287: try {
+   288: this.cipher = getCipher();
+>> 289: this.secretKeySpec = new SecretKeySpec(bArr, "AES");
+   290: } catch (NoSuchAlgorithmException | NoSuchPaddingException e) {
+   291: throw new IllegalStateException(e);
+   292: }
+
+== com/mbridge/msdk/thrid/okio/HashingSink.java:12
+   9: import java.security.MessageDigest;
+   10: import java.security.NoSuchAlgorithmException;
+   11: import javax.crypto.Mac;
+>> 12: import javax.crypto.spec.SecretKeySpec;
+   13: 
+   14: /* loaded from: classes6.dex */
+   15: public final class HashingSink extends ForwardingSink {
+
+== com/mbridge/msdk/thrid/okio/HashingSink.java:90
+   87: try {
+   88: Mac mac = Mac.getInstance(str);
+   89: this.mac = mac;
+>> 90: mac.init(new SecretKeySpec(byteString.toByteArray(), str));
+   91: this.messageDigest = null;
+   92: } catch (InvalidKeyException e) {
+   93: throw new IllegalArgumentException(e);
+
+== com/mbridge/msdk/thrid/okio/ByteString.java:27
+   24: import java.security.NoSuchAlgorithmException;
+   25: import java.util.Arrays;
+   26: import javax.crypto.Mac;
+>> 27: import javax.crypto.spec.SecretKeySpec;
+   28: 
+   29: /* loaded from: classes6.dex */
+   30: public class ByteString implements Serializable, Comparable<ByteString> {
+
+== com/mbridge/msdk/thrid/okio/ByteString.java:131
+   128: private ByteString hmac(String str, ByteString byteString) {
+   129: try {
+   130: Mac mac = Mac.getInstance(str);
+>> 131: mac.init(new SecretKeySpec(byteString.toByteArray(), str));
+   132: return of(mac.doFinal(this.data));
+   133: } catch (InvalidKeyException e) {
+   134: throw new IllegalArgumentException(e);
+
+== com/mbridge/msdk/thrid/okio/Buffer.java:32
+   29: import java.util.Collections;
+   30: import java.util.List;
+   31: import javax.crypto.Mac;
+>> 32: import javax.crypto.spec.SecretKeySpec;
+   33: import okhttp3.internal.connection.RealConnection;
+   34: 
+   35: /* loaded from: classes6.dex */
+
+== com/mbridge/msdk/thrid/okio/Buffer.java:260
+   257: private ByteString hmac(String str, ByteString byteString) {
+   258: try {
+   259: Mac mac = Mac.getInstance(str);
+>> 260: mac.init(new SecretKeySpec(byteString.toByteArray(), str));
+   261: Segment segment = this.head;
+   262: if (segment != null) {
+   263: byte[] bArr = segment.data;
+
+== com/mbridge/msdk/thrid/okio/HashingSource.java:11
+   8: import java.security.MessageDigest;
+   9: import java.security.NoSuchAlgorithmException;
+   10: import javax.crypto.Mac;
+>> 11: import javax.crypto.spec.SecretKeySpec;
+   12: 
+   13: /* loaded from: classes6.dex */
+   14: public final class HashingSource extends ForwardingSource {
+
+== com/mbridge/msdk/thrid/okio/HashingSource.java:85
+   82: try {
+   83: Mac mac = Mac.getInstance(str);
+   84: this.mac = mac;
+>> 85: mac.init(new SecretKeySpec(byteString.toByteArray(), str));
+   86: this.messageDigest = null;
+   87: } catch (InvalidKeyException e) {
+   88: throw new IllegalArgumentException(e);
+
+== com/mbridge/msdk/foundation/tools/a.java:11
+   8: import java.security.Security;
+   9: import javax.crypto.Cipher;
+   10: import javax.crypto.spec.IvParameterSpec;
+>> 11: import javax.crypto.spec.SecretKeySpec;
+   12: 
+   13: /* loaded from: classes6.dex */
+   14: public final class a {
+
+== com/mbridge/msdk/foundation/tools/a.java:51
+   48: private static String a(String str, byte[] bArr, byte[] bArr2) {
+   49: try {
+   50: IvParameterSpec ivParameterSpec = new IvParameterSpec(bArr2);
+>> 51: SecretKeySpec secretKeySpec = new SecretKeySpec(bArr, "AES");
+   52: Security.addProvider(new C1512a());
+   53: Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7PADDING");
+   54: cipher.init(1, secretKeySpec, ivParameterSpec);
+
+== com/google/android/gms/internal/pal/zzxi.java:10
+   7: import javax.crypto.Cipher;
+   8: import javax.crypto.IllegalBlockSizeException;
+   9: import javax.crypto.spec.IvParameterSpec;
+>> 10: import javax.crypto.spec.SecretKeySpec;
+   11: 
+   12: /* loaded from: classes5.dex */
+   13: public final class zzxi implements zzjt {
+
+== com/google/android/gms/internal/pal/zzxi.java:18
+   15: private static final ThreadLocal zzb = new zzxh();
+   16: private final byte[] zzc;
+   17: private final byte[] zzd;
+>> 18: private final SecretKeySpec zze;
+   19: private final int zzf;
+   20: 
+   21: public zzxi(byte[] bArr, int i2) throws GeneralSecurityException {
+
+== com/google/android/gms/internal/pal/zzxi.java:30
+   27: }
+   28: this.zzf = i2;
+   29: zzys.zza(bArr.length);
+>> 30: SecretKeySpec secretKeySpec = new SecretKeySpec(bArr, "AES");
+   31: this.zze = secretKeySpec;
+   32: Cipher cipher = (Cipher) zza.get();
+   33: cipher.init(1, secretKeySpec);
+
+== com/google/android/gms/internal/pal/zzdb.java:13
+   10: import javax.crypto.IllegalBlockSizeException;
+   11: import javax.crypto.NoSuchPaddingException;
+   12: import javax.crypto.spec.IvParameterSpec;
+>> 13: import javax.crypto.spec.SecretKeySpec;
+   14: 
+   15: /* loaded from: classes5.dex */
+   16: public final class zzdb {
+
+== com/google/android/gms/internal/pal/zzdb.java:44
+   41: byte[] iv;
+   42: int length = bArr.length;
+   43: try {
+>> 44: SecretKeySpec secretKeySpec = new SecretKeySpec(bArr, "AES");
+   45: synchronized (zzb) {
+   46: zzc().init(1, secretKeySpec, (SecureRandom) null);
+   47: doFinal = zzc().doFinal(bArr2);
+
+== com/google/android/gms/internal/pal/zzdb.java:86
+   83: byte[] bArr3 = new byte[length2 - 16];
+   84: allocate.get(bArr2);
+   85: allocate.get(bArr3);
+>> 86: SecretKeySpec secretKeySpec = new SecretKeySpec(bArr, "AES");
+   87: synchronized (zzb) {
+   88: zzc().init(2, secretKeySpec, new IvParameterSpec(bArr2));
+   89: doFinal = zzc().doFinal(bArr3);
+
+== com/google/android/gms/internal/pal/zzyl.java:8
+   5: import java.util.Arrays;
+   6: import javax.crypto.Cipher;
+   7: import javax.crypto.SecretKey;
+>> 8: import javax.crypto.spec.SecretKeySpec;
+   9: 
+   10: /* loaded from: classes5.dex */
+   11: public final class zzyl implements zzrj {
+
+== com/google/android/gms/internal/pal/zzyl.java:18
+   15: 
+   16: public zzyl(byte[] bArr) throws GeneralSecurityException {
+   17: zzys.zza(bArr.length);
+>> 18: SecretKeySpec secretKeySpec = new SecretKeySpec(bArr, "AES");
+   19: this.zza = secretKeySpec;
+   20: Cipher zzb = zzb();
+   21: zzb.init(1, secretKeySpec);
+
+== com/google/android/gms/internal/pal/zzmz.java:10
+   7: import javax.crypto.SecretKey;
+   8: import javax.crypto.spec.GCMParameterSpec;
+   9: import javax.crypto.spec.IvParameterSpec;
+>> 10: import javax.crypto.spec.SecretKeySpec;
+   11: 
+   12: /* loaded from: classes5.dex */
+   13: public final class zzmz implements zzjt {
+
+== com/google/android/gms/internal/pal/zzmz.java:19
+   16: 
+   17: public zzmz(byte[] bArr) throws GeneralSecurityException {
+   18: zzys.zza(bArr.length);
+>> 19: this.zzb = new SecretKeySpec(bArr, "AES");
+   20: }
+   21: 
+   22: @Override // com.google.android.gms.internal.pal.zzjt
+
+== com/google/android/gms/internal/pal/zznx.java:5
+   2: 
+   3: import java.security.GeneralSecurityException;
+   4: import javax.crypto.Mac;
+>> 5: import javax.crypto.spec.SecretKeySpec;
+   6: 
+   7: /* loaded from: classes5.dex */
+   8: final class zznx {
+
+== com/google/android/gms/internal/pal/zznx.java:21
+   18: throw new GeneralSecurityException("size too large");
+   19: }
+   20: byte[] bArr3 = new byte[i2];
+>> 21: mac.init(new SecretKeySpec(bArr, this.zza));
+   22: byte[] bArr4 = new byte[0];
+   23: int i10 = 1;
+   24: int i11 = 0;
+
+== com/google/android/gms/internal/pal/zznx.java:45
+   42: private final byte[] zzg(byte[] bArr, byte[] bArr2) throws GeneralSecurityException {
+   43: Mac mac = (Mac) zzxz.zzb.zza(this.zza);
+   44: if (bArr2 == null || bArr2.length == 0) {
+>> 45: mac.init(new SecretKeySpec(new byte[mac.getMacLength()], this.zza));
+   46: } else {
+   47: mac.init(new SecretKeySpec(bArr2, this.zza));
+   48: }
+
+== com/google/android/gms/internal/pal/zznx.java:47
+   44: if (bArr2 == null || bArr2.length == 0) {
+   45: mac.init(new SecretKeySpec(new byte[mac.getMacLength()], this.zza));
+   46: } else {
+>> 47: mac.init(new SecretKeySpec(bArr2, this.zza));
+   48: }
+   49: return mac.doFinal(bArr);
+   50: }
+
+== com/google/android/gms/internal/pal/zzxw.java:8
+   5: import java.security.interfaces.ECPrivateKey;
+   6: import java.security.interfaces.ECPublicKey;
+   7: import javax.crypto.Mac;
+>> 8: import javax.crypto.spec.SecretKeySpec;
+   9: 
+   10: /* loaded from: classes5.dex */
+   11: public final class zzxw {
+
+== com/google/android/gms/internal/pal/zzxw.java:29
+   26: throw new GeneralSecurityException("size too large");
+   27: }
+   28: if (bArr == null || bArr.length == 0) {
+>> 29: mac.init(new SecretKeySpec(new byte[mac.getMacLength()], str));
+   30: } else {
+   31: mac.init(new SecretKeySpec(bArr, str));
+   32: }
+
+== com/google/android/gms/internal/pal/zzxw.java:31
+   28: if (bArr == null || bArr.length == 0) {
+   29: mac.init(new SecretKeySpec(new byte[mac.getMacLength()], str));
+   30: } else {
+>> 31: mac.init(new SecretKeySpec(bArr, str));
+   32: }
+   33: byte[] doFinal = mac.doFinal(zzc2);
+   34: byte[] bArr3 = new byte[i2];
+
+== com/google/android/gms/internal/pal/zzxw.java:35
+   32: }
+   33: byte[] doFinal = mac.doFinal(zzc2);
+   34: byte[] bArr3 = new byte[i2];
+>> 35: mac.init(new SecretKeySpec(doFinal, str));
+   36: byte[] bArr4 = new byte[0];
+   37: int i11 = 0;
+   38: int i12 = 1;
+
+== com/google/android/gms/internal/pal/zzmq.java:8
+   5: import javax.crypto.Cipher;
+   6: import javax.crypto.SecretKey;
+   7: import javax.crypto.spec.GCMParameterSpec;
+>> 8: import javax.crypto.spec.SecretKeySpec;
+   9: 
+   10: /* loaded from: classes5.dex */
+   11: public final class zzmq {
+
+== com/google/android/gms/internal/pal/zzmq.java:21
+   18: throw new GeneralSecurityException("Can not use AES-GCM in FIPS-mode, as BoringCrypto module is not available.");
+   19: }
+   20: zzys.zza(bArr.length);
+>> 21: this.zzb = new SecretKeySpec(bArr, "AES");
+   22: this.zzc = z2;
+   23: }
+   24: 
+
+== com/google/android/gms/internal/pal/zzqp.java:4
+   1: package com.google.android.gms.internal.pal;
+   2: 
+   3: import java.security.GeneralSecurityException;
+>> 4: import javax.crypto.spec.SecretKeySpec;
+   5: 
+   6: /* loaded from: classes5.dex */
+   7: final class zzqp extends zzpq {
+
+== com/google/android/gms/internal/pal/zzqp.java:16
+   13: public final /* bridge */ /* synthetic */ Object zza(zzaef zzaefVar) throws GeneralSecurityException {
+   14: zzup zzupVar = (zzup) zzaefVar;
+   15: int zzg = zzupVar.zzg().zzg();
+>> 16: SecretKeySpec secretKeySpec = new SecretKeySpec(zzupVar.zzh().zzt(), "HMAC");
+   17: int zza = zzupVar.zzg().zza();
+   18: int i2 = zzg - 2;
+   19: if (i2 == 1) {
+
+== com/google/android/gms/internal/pal/zzxf.java:6
+   3: import java.security.GeneralSecurityException;
+   4: import javax.crypto.Cipher;
+   5: import javax.crypto.spec.IvParameterSpec;
+>> 6: import javax.crypto.spec.SecretKeySpec;
+   7: 
+   8: /* loaded from: classes5.dex */
+   9: public final class zzxf implements zzyk {
+
+== com/google/android/gms/internal/pal/zzxf.java:11
+   8: /* loaded from: classes5.dex */
+   9: public final class zzxf implements zzyk {
+   10: private static final ThreadLocal zza = new zzxe();
+>> 11: private final SecretKeySpec zzb;
+   12: private final int zzc;
+   13: private final int zzd;
+   14: 
+
+== com/google/android/gms/internal/pal/zzxf.java:20
+   17: throw new GeneralSecurityException("Can not use AES-CTR in FIPS-mode, as BoringCrypto module is not available.");
+   18: }
+   19: zzys.zza(bArr.length);
+>> 20: this.zzb = new SecretKeySpec(bArr, "AES");
+   21: int blockSize = ((Cipher) zza.get()).getBlockSize();
+   22: this.zzd = blockSize;
+   23: if (i2 < 12 || i2 > blockSize) {
+
+== com/google/android/gms/internal/pal/zzxk.java:10
+   7: import java.util.Collection;
+   8: import javax.crypto.Cipher;
+   9: import javax.crypto.spec.IvParameterSpec;
+>> 10: import javax.crypto.spec.SecretKeySpec;
+   11: 
+   12: /* loaded from: classes5.dex */
+   13: public final class zzxk implements zzjw {
+
+== com/google/android/gms/internal/pal/zzxk.java:70
+   67: byte[] bArr6 = (byte[]) zza3.clone();
+   68: bArr6[8] = (byte) (bArr6[8] & Byte.MAX_VALUE);
+   69: bArr6[12] = (byte) (bArr6[12] & Byte.MAX_VALUE);
+>> 70: cipher.init(1, new SecretKeySpec(this.zzd, "AES"), new IvParameterSpec(bArr6));
+   71: return zzxo.zzc(zza3, cipher.doFinal(bArr));
+   72: }
+   73: }
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzhd.java:11
+   8: import javax.crypto.Cipher;
+   9: import javax.crypto.SecretKey;
+   10: import javax.crypto.spec.GCMParameterSpec;
+>> 11: import javax.crypto.spec.SecretKeySpec;
+   12: 
+   13: /* loaded from: classes5.dex */
+   14: public final class zzhd implements zzbm {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzhd.java:27
+   24: private zzhd(byte[] bArr, byte[] bArr2, zzhg<Cipher> zzhgVar) throws GeneralSecurityException {
+   25: this.zzh = bArr2;
+   26: zzzq.zza(bArr.length);
+>> 27: this.zzg = new SecretKeySpec(bArr, "AES");
+   28: this.zzf = zzhgVar;
+   29: }
+   30: 
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzhd.java:67
+   64: public static boolean zza(Cipher cipher) {
+   65: try {
+   66: byte[] bArr = zzd;
+>> 67: cipher.init(2, new SecretKeySpec(zzc, "AES"), zza(bArr, 0, bArr.length));
+   68: cipher.updateAAD(zzb);
+   69: byte[] bArr2 = zze;
+   70: return MessageDigest.isEqual(cipher.doFinal(bArr2, 0, bArr2.length), zza);
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzsd.java:9
+   6: import java.util.Arrays;
+   7: import javax.crypto.Cipher;
+   8: import javax.crypto.SecretKey;
+>> 9: import javax.crypto.spec.SecretKeySpec;
+   10: 
+   11: /* loaded from: classes5.dex */
+   12: public final class zzsd implements zzsc {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzsd.java:21
+   18: 
+   19: private zzsd(byte[] bArr) throws GeneralSecurityException {
+   20: zzzq.zza(bArr.length);
+>> 21: SecretKeySpec secretKeySpec = new SecretKeySpec(bArr, "AES");
+   22: this.zzc = secretKeySpec;
+   23: Cipher zza2 = zza();
+   24: zza2.init(1, secretKeySpec);
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzye.java:10
+   7: import javax.crypto.AEADBadTagException;
+   8: import javax.crypto.Cipher;
+   9: import javax.crypto.spec.IvParameterSpec;
+>> 10: import javax.crypto.spec.SecretKeySpec;
+   11: 
+   12: /* loaded from: classes5.dex */
+   13: public final class zzye implements zzbm {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzye.java:18
+   15: private static final ThreadLocal<Cipher> zzb = new zzyh();
+   16: private final byte[] zzc;
+   17: private final zzsc zzd;
+>> 18: private final SecretKeySpec zze;
+   19: private final int zzf;
+   20: 
+   21: private zzye(byte[] bArr, int i2, byte[] bArr2) throws GeneralSecurityException {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzye.java:30
+   27: }
+   28: this.zzf = i2;
+   29: zzzq.zza(bArr.length);
+>> 30: this.zze = new SecretKeySpec(bArr, "AES");
+   31: this.zzd = zzzl.zza(zzsa.zza(zzrz.zza(bArr.length), zzzw.zza(bArr, zzbu.zza())));
+   32: this.zzc = bArr2;
+   33: }
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzgv.java:9
+   6: import javax.crypto.SecretKey;
+   7: import javax.crypto.spec.GCMParameterSpec;
+   8: import javax.crypto.spec.IvParameterSpec;
+>> 9: import javax.crypto.spec.SecretKeySpec;
+   10: 
+   11: /* loaded from: classes5.dex */
+   12: public final class zzgv {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzgv.java:21
+   18: 
+   19: public static SecretKey zzb(byte[] bArr) throws GeneralSecurityException {
+   20: zzzq.zza(bArr.length);
+>> 21: return new SecretKeySpec(bArr, "AES");
+   22: }
+   23: 
+   24: public static AlgorithmParameterSpec zza(byte[] bArr, int i2, int i10) {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzyj.java:12
+   9: import javax.crypto.AEADBadTagException;
+   10: import javax.crypto.Cipher;
+   11: import javax.crypto.spec.IvParameterSpec;
+>> 12: import javax.crypto.spec.SecretKeySpec;
+   13: 
+   14: /* loaded from: classes5.dex */
+   15: public final class zzyj implements zzbp, zzkc {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzyj.java:56
+   53: byte[] bArr6 = (byte[]) copyOfRange.clone();
+   54: bArr6[8] = (byte) (bArr6[8] & Byte.MAX_VALUE);
+   55: bArr6[12] = (byte) (bArr6[12] & Byte.MAX_VALUE);
+>> 56: cipher.init(2, new SecretKeySpec(this.zzf, "AES"), new IvParameterSpec(bArr6));
+   57: int length2 = this.zzg.length + 16;
+   58: int length3 = bArr.length - length2;
+   59: byte[] doFinal = cipher.doFinal(bArr, length2, length3);
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzin.java:10
+   7: import java.util.Arrays;
+   8: import javax.crypto.Cipher;
+   9: import javax.crypto.spec.IvParameterSpec;
+>> 10: import javax.crypto.spec.SecretKeySpec;
+   11: 
+   12: /* loaded from: classes5.dex */
+   13: public final class zzin implements zzbm {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzin.java:41
+   38: throw new NullPointerException("plaintext is null");
+   39: }
+   40: byte[] zza2 = zzpz.zza(24);
+>> 41: SecretKeySpec secretKeySpec = new SecretKeySpec(zzhu.zza(this.zzb, zza2), "ChaCha20");
+   42: IvParameterSpec ivParameterSpec = new IvParameterSpec(zza(zza2));
+   43: Cipher zza3 = zzhl.zza(this.zzd);
+   44: zza3.init(1, secretKeySpec, ivParameterSpec);
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzin.java:74
+   71: if (zzqj.zza(bArr3, bArr)) {
+   72: byte[] bArr4 = new byte[24];
+   73: System.arraycopy(bArr, this.zzc.length, bArr4, 0, 24);
+>> 74: SecretKeySpec secretKeySpec = new SecretKeySpec(zzhu.zza(this.zzb, bArr4), "ChaCha20");
+   75: IvParameterSpec ivParameterSpec = new IvParameterSpec(zza(bArr4));
+   76: Cipher zza2 = zzhl.zza(this.zzd);
+   77: zza2.init(2, secretKeySpec, ivParameterSpec);
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzyc.java:8
+   5: import java.security.GeneralSecurityException;
+   6: import javax.crypto.Cipher;
+   7: import javax.crypto.spec.IvParameterSpec;
+>> 8: import javax.crypto.spec.SecretKeySpec;
+   9: 
+   10: /* loaded from: classes5.dex */
+   11: public final class zzyc implements zzzi {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzyc.java:14
+   11: public final class zzyc implements zzzi {
+   12: private static final zzjb.zza zza = zzjb.zza.zzb;
+   13: private static final ThreadLocal<Cipher> zzb = new zzyf();
+>> 14: private final SecretKeySpec zzc;
+   15: private final int zzd;
+   16: private final int zze;
+   17: 
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzyc.java:23
+   20: throw new GeneralSecurityException("Can not use AES-CTR in FIPS-mode, as BoringCrypto module is not available.");
+   21: }
+   22: zzzq.zza(bArr.length);
+>> 23: this.zzc = new SecretKeySpec(bArr, "AES");
+   24: int blockSize = zzb.get().getBlockSize();
+   25: this.zze = blockSize;
+   26: if (i2 < 12 || i2 > blockSize) {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzlw.java:5
+   2: 
+   3: import java.security.GeneralSecurityException;
+   4: import javax.crypto.Mac;
+>> 5: import javax.crypto.spec.SecretKeySpec;
+   6: 
+   7: /* loaded from: classes5.dex */
+   8: final class zzlw implements zzmd {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzlw.java:41
+   38: throw new GeneralSecurityException("size too large");
+   39: }
+   40: byte[] bArr3 = new byte[i2];
+>> 41: zza.init(new SecretKeySpec(bArr, this.zza));
+   42: byte[] bArr4 = new byte[0];
+   43: int i10 = 1;
+   44: int i11 = 0;
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzlw.java:63
+   60: private final byte[] zza(byte[] bArr, byte[] bArr2) throws GeneralSecurityException {
+   61: Mac zza = zzyv.zzb.zza(this.zza);
+   62: if (bArr2 != null && bArr2.length != 0) {
+>> 63: zza.init(new SecretKeySpec(bArr2, this.zza));
+   64: } else {
+   65: zza.init(new SecretKeySpec(new byte[zza.getMacLength()], this.zza));
+   66: }
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzlw.java:65
+   62: if (bArr2 != null && bArr2.length != 0) {
+   63: zza.init(new SecretKeySpec(bArr2, this.zza));
+   64: } else {
+>> 65: zza.init(new SecretKeySpec(new byte[zza.getMacLength()], this.zza));
+   66: }
+   67: return zza.doFinal(bArr);
+   68: }
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzyp.java:6
+   3: import java.security.GeneralSecurityException;
+   4: import java.security.interfaces.ECPrivateKey;
+   5: import javax.crypto.Mac;
+>> 6: import javax.crypto.spec.SecretKeySpec;
+   7: 
+   8: /* loaded from: classes5.dex */
+   9: public final class zzyp {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzyp.java:23
+   20: throw new GeneralSecurityException("size too large");
+   21: }
+   22: if (bArr2 == null || bArr2.length == 0) {
+>> 23: zza2.init(new SecretKeySpec(new byte[zza2.getMacLength()], str));
+   24: } else {
+   25: zza2.init(new SecretKeySpec(bArr2, str));
+   26: }
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzyp.java:25
+   22: if (bArr2 == null || bArr2.length == 0) {
+   23: zza2.init(new SecretKeySpec(new byte[zza2.getMacLength()], str));
+   24: } else {
+>> 25: zza2.init(new SecretKeySpec(bArr2, str));
+   26: }
+   27: byte[] doFinal = zza2.doFinal(zza);
+   28: byte[] bArr4 = new byte[i2];
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzyp.java:29
+   26: }
+   27: byte[] doFinal = zza2.doFinal(zza);
+   28: byte[] bArr4 = new byte[i2];
+>> 29: zza2.init(new SecretKeySpec(doFinal, str));
+   30: byte[] bArr5 = new byte[0];
+   31: int i10 = 1;
+   32: int i11 = 0;
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzsf.java:10
+   7: import java.security.Provider;
+   8: import java.util.Arrays;
+   9: import javax.crypto.Mac;
+>> 10: import javax.crypto.spec.SecretKeySpec;
+   11: 
+   12: /* loaded from: classes5.dex */
+   13: public final class zzsf implements zzsc {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzsf.java:22
+   19: if (!zza.zza()) {
+   20: throw new GeneralSecurityException("Cannot use AES-CMAC in FIPS-mode, as BoringCrypto module is not available");
+   21: }
+>> 22: this.zzb = new SecretKeySpec(bArr, "AES");
+   23: this.zzc = provider;
+   24: }
+   25: 
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzia.java:10
+   7: import javax.crypto.Cipher;
+   8: import javax.crypto.SecretKey;
+   9: import javax.crypto.spec.IvParameterSpec;
+>> 10: import javax.crypto.spec.SecretKeySpec;
+   11: 
+   12: /* loaded from: classes5.dex */
+   13: public final class zzia {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzia.java:25
+   22: if (bArr.length != 32) {
+   23: throw new InvalidKeyException("The key length in bytes must be 32.");
+   24: }
+>> 25: this.zzb = new SecretKeySpec(bArr, "ChaCha20");
+   26: this.zzc = provider;
+   27: }
+   28: 
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzys.java:6
+   3: import java.nio.ByteBuffer;
+   4: import java.security.GeneralSecurityException;
+   5: import java.util.Arrays;
+>> 6: import javax.crypto.spec.SecretKeySpec;
+   7: 
+   8: /* loaded from: classes5.dex */
+   9: public final class zzys implements zzbm {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzys.java:23
+   20: }
+   21: 
+   22: public static zzbm zza(zzdh zzdhVar) throws GeneralSecurityException {
+>> 23: return new zzys(new zzyc(zzdhVar.zzf().zza(zzbu.zza()), ((zzdo) ((zzdg) zzdhVar.zza())).zzd()), new zzzo(new zzzm("HMAC".concat(String.valueOf(((zzdo) ((zzdg) zzdhVar.zza())).zzg())), new SecretKeySpec(zzdhVar.zzg().zza(zzbu.zza()), "HMAC")), ((zzdo) ((zzdg) zzdhVar.zza())).zze()), ((zzdo) ((zzdg) z
+   24: }
+   25: 
+   26: @Override // com.google.android.gms.internal.p002firebaseauthapi.zzbm
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzhl.java:11
+   8: import javax.crypto.Cipher;
+   9: import javax.crypto.SecretKey;
+   10: import javax.crypto.spec.IvParameterSpec;
+>> 11: import javax.crypto.spec.SecretKeySpec;
+   12: 
+   13: /* loaded from: classes5.dex */
+   14: public final class zzhl implements zzbm {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzhl.java:30
+   27: if (bArr.length != 32) {
+   28: throw new InvalidKeyException("The key length in bytes must be 32.");
+   29: }
+>> 30: this.zze = new SecretKeySpec(bArr, "ChaCha20");
+   31: this.zzf = bArr2;
+   32: this.zzg = provider;
+   33: }
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzhl.java:89
+   86: try {
+   87: IvParameterSpec ivParameterSpec = new IvParameterSpec(zzc);
+   88: byte[] bArr = zzb;
+>> 89: cipher.init(2, new SecretKeySpec(bArr, "ChaCha20"), ivParameterSpec);
+   90: byte[] bArr2 = zzd;
+   91: if (cipher.doFinal(bArr2).length != 0) {
+   92: return false;
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzhl.java:94
+   91: if (cipher.doFinal(bArr2).length != 0) {
+   92: return false;
+   93: }
+>> 94: cipher.init(2, new SecretKeySpec(bArr, "ChaCha20"), ivParameterSpec);
+   95: return cipher.doFinal(bArr2).length == 0;
+   96: } catch (GeneralSecurityException unused) {
+   97: return false;
+
+== com/google/android/gms/internal/ads/zzgvo.java:5
+   2: 
+   3: import java.security.GeneralSecurityException;
+   4: import java.util.Arrays;
+>> 5: import javax.crypto.spec.SecretKeySpec;
+   6: 
+   7: /* loaded from: classes5.dex */
+   8: public final class zzgvo implements zzgem {
+
+== com/google/android/gms/internal/ads/zzgvo.java:41
+   38: 
+   39: private zzgvo(zzgov zzgovVar) throws GeneralSecurityException {
+   40: String valueOf = String.valueOf(zzgovVar.zzb().zzf());
+>> 41: this.zzb = new zzgvn("HMAC".concat(valueOf), new SecretKeySpec(zzgovVar.zzd().zzd(zzgdx.zza()), "HMAC"));
+   42: this.zzc = zzgovVar.zzb().zzb();
+   43: this.zzd = zzgovVar.zzc().zzc();
+   44: if (zzgovVar.zzb().zzg().equals(zzgpe.zzc)) {
+
+== com/google/android/gms/internal/ads/zzgkj.java:9
+   6: import java.security.InvalidKeyException;
+   7: import javax.crypto.Cipher;
+   8: import javax.crypto.spec.IvParameterSpec;
+>> 9: import javax.crypto.spec.SecretKeySpec;
+   10: 
+   11: /* loaded from: classes5.dex */
+   12: public final class zzgkj implements zzgdo {
+
+== com/google/android/gms/internal/ads/zzgkj.java:55
+   52: int[] zzd = zzgjy.zzd(zzgjy.zze(this.zza), zzgjy.zze(bArr4));
+   53: ByteBuffer order = ByteBuffer.allocate(zzd.length * 4).order(ByteOrder.LITTLE_ENDIAN);
+   54: order.asIntBuffer().put(zzd);
+>> 55: SecretKeySpec secretKeySpec = new SecretKeySpec(order.array(), "ChaCha20");
+   56: byte[] bArr5 = new byte[12];
+   57: System.arraycopy(bArr4, 16, bArr5, 4, 8);
+   58: IvParameterSpec ivParameterSpec = new IvParameterSpec(bArr5);
+
+== com/google/android/gms/internal/ads/zzguo.java:8
+   5: import javax.crypto.Cipher;
+   6: import javax.crypto.SecretKey;
+   7: import javax.crypto.spec.GCMParameterSpec;
+>> 8: import javax.crypto.spec.SecretKeySpec;
+   9: 
+   10: /* loaded from: classes5.dex */
+   11: public final class zzguo implements zzgdo {
+
+== com/google/android/gms/internal/ads/zzguo.java:20
+   17: throw new GeneralSecurityException("Can not use AES-GCM in FIPS-mode, as BoringCrypto module is not available.");
+   18: }
+   19: zzgvp.zza(bArr.length);
+>> 20: this.zza = new SecretKeySpec(bArr, "AES");
+   21: this.zzb = zzgvrVar.zzc();
+   22: }
+   23: 
+
+== com/google/android/gms/internal/ads/zzgkq.java:10
+   7: import javax.crypto.Cipher;
+   8: import javax.crypto.SecretKey;
+   9: import javax.crypto.spec.GCMParameterSpec;
+>> 10: import javax.crypto.spec.SecretKeySpec;
+   11: 
+   12: /* loaded from: classes5.dex */
+   13: public final class zzgkq implements zzgdo {
+
+== com/google/android/gms/internal/ads/zzgkq.java:26
+   23: private zzgkq(byte[] bArr, byte[] bArr2) throws GeneralSecurityException {
+   24: this.zzh = bArr2;
+   25: zzgvp.zza(bArr.length);
+>> 26: this.zzg = new SecretKeySpec(bArr, "AES");
+   27: }
+   28: 
+   29: public static zzgdo zzb(zzggs zzggsVar) throws GeneralSecurityException {
+
+== com/google/android/gms/internal/ads/zzgkq.java:41
+   38: public static boolean zze(Cipher cipher) {
+   39: try {
+   40: byte[] bArr = zzd;
+>> 41: cipher.init(2, new SecretKeySpec(zzc, "AES"), zzd(bArr, 0, bArr.length));
+   42: cipher.updateAAD(zzb);
+   43: byte[] bArr2 = zze;
+   44: return MessageDigest.isEqual(cipher.doFinal(bArr2, 0, bArr2.length), zza);
+
+== com/google/android/gms/internal/ads/zzguk.java:6
+   3: import java.security.GeneralSecurityException;
+   4: import javax.crypto.Cipher;
+   5: import javax.crypto.spec.IvParameterSpec;
+>> 6: import javax.crypto.spec.SecretKeySpec;
+   7: 
+   8: /* loaded from: classes5.dex */
+   9: public final class zzguk implements zzgvj {
+
+== com/google/android/gms/internal/ads/zzguk.java:11
+   8: /* loaded from: classes5.dex */
+   9: public final class zzguk implements zzgvj {
+   10: private static final ThreadLocal zza = new zzguj();
+>> 11: private final SecretKeySpec zzb;
+   12: private final int zzc;
+   13: private final int zzd;
+   14: 
+
+== com/google/android/gms/internal/ads/zzguk.java:20
+   17: throw new GeneralSecurityException("Can not use AES-CTR in FIPS-mode, as BoringCrypto module is not available.");
+   18: }
+   19: zzgvp.zza(bArr.length);
+>> 20: this.zzb = new SecretKeySpec(bArr, "AES");
+   21: int blockSize = ((Cipher) zza.get()).getBlockSize();
+   22: this.zzd = blockSize;
+   23: if (i2 > blockSize) {
+
+== com/google/android/gms/internal/ads/zzgvl.java:8
+   5: import java.util.Arrays;
+   6: import javax.crypto.Cipher;
+   7: import javax.crypto.SecretKey;
+>> 8: import javax.crypto.spec.SecretKeySpec;
+   9: 
+   10: /* loaded from: classes5.dex */
+   11: public final class zzgvl implements zzgqi {
+
+== com/google/android/gms/internal/ads/zzgvl.java:19
+   16: 
+   17: public zzgvl(byte[] bArr) throws GeneralSecurityException {
+   18: zzgvp.zza(bArr.length);
+>> 19: SecretKeySpec secretKeySpec = new SecretKeySpec(bArr, "AES");
+   20: this.zzb = secretKeySpec;
+   21: Cipher zzb = zzb();
+   22: zzb.init(1, secretKeySpec);
+
+== com/google/android/gms/internal/ads/zzgjs.java:8
+   5: import javax.crypto.Cipher;
+   6: import javax.crypto.SecretKey;
+   7: import javax.crypto.spec.IvParameterSpec;
+>> 8: import javax.crypto.spec.SecretKeySpec;
+   9: 
+   10: /* loaded from: classes5.dex */
+   11: public final class zzgjs implements zzgdo {
+
+== com/google/android/gms/internal/ads/zzgjs.java:29
+   26: if (bArr.length != 32) {
+   27: throw new InvalidKeyException("The key length in bytes must be 32.");
+   28: }
+>> 29: this.zze = new SecretKeySpec(bArr, "ChaCha20");
+   30: this.zzf = bArr2;
+   31: }
+   32: 
+
+== com/google/android/gms/internal/ads/zzgjs.java:50
+   47: try {
+   48: IvParameterSpec ivParameterSpec = new IvParameterSpec(zzb);
+   49: byte[] bArr = zza;
+>> 50: cipher.init(2, new SecretKeySpec(bArr, "ChaCha20"), ivParameterSpec);
+   51: byte[] bArr2 = zzc;
+   52: if (cipher.doFinal(bArr2).length != 0) {
+   53: return false;
+
+== com/google/android/gms/internal/ads/zzgjs.java:55
+   52: if (cipher.doFinal(bArr2).length != 0) {
+   53: return false;
+   54: }
+>> 55: cipher.init(2, new SecretKeySpec(bArr, "ChaCha20"), ivParameterSpec);
+   56: return cipher.doFinal(bArr2).length == 0;
+   57: } catch (GeneralSecurityException unused) {
+   58: return false;
+
+== com/google/android/gms/internal/ads/zzauu.java:13
+   10: import javax.crypto.IllegalBlockSizeException;
+   11: import javax.crypto.NoSuchPaddingException;
+   12: import javax.crypto.spec.IvParameterSpec;
+>> 13: import javax.crypto.spec.SecretKeySpec;
+   14: 
+   15: /* loaded from: classes5.dex */
+   16: public final class zzauu {
+
+== com/google/android/gms/internal/ads/zzauu.java:44
+   41: byte[] iv;
+   42: int length = bArr.length;
+   43: try {
+>> 44: SecretKeySpec secretKeySpec = new SecretKeySpec(bArr, "AES");
+   45: synchronized (zzb) {
+   46: zzc().init(1, secretKeySpec, (SecureRandom) null);
+   47: doFinal = zzc().doFinal(bArr2);
+
+== com/google/android/gms/internal/ads/zzauu.java:86
+   83: byte[] bArr3 = new byte[length2 - 16];
+   84: allocate.get(bArr2);
+   85: allocate.get(bArr3);
+>> 86: SecretKeySpec secretKeySpec = new SecretKeySpec(bArr, "AES");
+   87: synchronized (zzb) {
+   88: zzc().init(2, secretKeySpec, new IvParameterSpec(bArr2));
+   89: doFinal = zzc().doFinal(bArr3);
+
+== com/google/android/gms/internal/ads/zzgur.java:7
+   4: import java.security.GeneralSecurityException;
+   5: import java.security.MessageDigest;
+   6: import java.util.Arrays;
+>> 7: import javax.crypto.spec.SecretKeySpec;
+   8: 
+   9: /* loaded from: classes5.dex */
+   10: public final class zzgur implements zzgdo {
+
+== com/google/android/gms/internal/ads/zzgur.java:26
+   23: public static zzgdo zzb(zzgff zzgffVar) throws GeneralSecurityException {
+   24: zzguk zzgukVar = new zzguk(zzgffVar.zzd().zzd(zzgdx.zza()), zzgffVar.zzb().zzd());
+   25: String valueOf = String.valueOf(zzgffVar.zzb().zzg());
+>> 26: return new zzgur(zzgukVar, new zzgvo(new zzgvn("HMAC".concat(valueOf), new SecretKeySpec(zzgffVar.zze().zzd(zzgdx.zza()), "HMAC")), zzgffVar.zzb().zze()), zzgffVar.zzb().zze(), zzgffVar.zzc().zzc());
+   27: }
+   28: 
+   29: @Override // com.google.android.gms.internal.ads.zzgdo
+
+== com/google/android/gms/internal/ads/zzgun.java:11
+   8: import javax.crypto.Cipher;
+   9: import javax.crypto.IllegalBlockSizeException;
+   10: import javax.crypto.spec.IvParameterSpec;
+>> 11: import javax.crypto.spec.SecretKeySpec;
+   12: 
+   13: /* loaded from: classes5.dex */
+   14: public final class zzgun implements zzgdo {
+
+== com/google/android/gms/internal/ads/zzgun.java:20
+   17: private final byte[] zzc;
+   18: private final byte[] zzd;
+   19: private final byte[] zze;
+>> 20: private final SecretKeySpec zzf;
+   21: private final int zzg;
+   22: 
+   23: private zzgun(byte[] bArr, int i2, byte[] bArr2) throws GeneralSecurityException {
+
+== com/google/android/gms/internal/ads/zzgun.java:32
+   29: }
+   30: this.zzg = i2;
+   31: zzgvp.zza(bArr.length);
+>> 32: SecretKeySpec secretKeySpec = new SecretKeySpec(bArr, "AES");
+   33: this.zzf = secretKeySpec;
+   34: Cipher cipher = (Cipher) zza.get();
+   35: cipher.init(1, secretKeySpec);
+
+== com/google/android/exoplayer2/source/hls/Aes128DataSource.java:19
+   16: import javax.crypto.CipherInputStream;
+   17: import javax.crypto.NoSuchPaddingException;
+   18: import javax.crypto.spec.IvParameterSpec;
+>> 19: import javax.crypto.spec.SecretKeySpec;
+   20: 
+   21: @Deprecated
+   22: /* loaded from: classes4.dex */
+
+== com/google/android/exoplayer2/source/hls/Aes128DataSource.java:63
+   60: try {
+   61: Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+   62: try {
+>> 63: cipher.init(2, new SecretKeySpec(this.f31465b, "AES"), new IvParameterSpec(this.f31466c));
+   64: DataSourceInputStream dataSourceInputStream = new DataSourceInputStream(this.f31464a, dataSpec);
+   65: this.f31467d = new CipherInputStream(dataSourceInputStream, cipher);
+   66: dataSourceInputStream.h();
+
+== com/google/ads/interactivemedia/v3/internal/zzjy.java:13
+   10: import javax.crypto.IllegalBlockSizeException;
+   11: import javax.crypto.NoSuchPaddingException;
+   12: import javax.crypto.spec.IvParameterSpec;
+>> 13: import javax.crypto.spec.SecretKeySpec;
+   14: 
+   15: /* loaded from: classes4.dex */
+   16: public final class zzjy {
+
+== com/google/ads/interactivemedia/v3/internal/zzjy.java:44
+   41: byte[] iv;
+   42: int length = bArr.length;
+   43: try {
+>> 44: SecretKeySpec secretKeySpec = new SecretKeySpec(bArr, "AES");
+   45: synchronized (zzb) {
+   46: zzc().init(1, secretKeySpec, (SecureRandom) null);
+   47: doFinal = zzc().doFinal(bArr2);
+
+== com/google/ads/interactivemedia/v3/internal/zzjy.java:86
+   83: byte[] bArr3 = new byte[length2 - 16];
+   84: allocate.get(bArr2);
+   85: allocate.get(bArr3);
+>> 86: SecretKeySpec secretKeySpec = new SecretKeySpec(bArr, "AES");
+   87: synchronized (zzb) {
+   88: zzc().init(2, secretKeySpec, new IvParameterSpec(bArr2));
+   89: doFinal = zzc().doFinal(bArr3);
+
+== com/ironsource/I9.java:11
+   8: import java.util.Arrays;
+   9: import javax.crypto.Cipher;
+   10: import javax.crypto.spec.IvParameterSpec;
+>> 11: import javax.crypto.spec.SecretKeySpec;
+   12: 
+   13: /* loaded from: classes6.dex */
+   14: public class I9 {
+
+== com/ironsource/I9.java:112
+   109: return null;
+   110: }
+   111: try {
+>> 112: SecretKeySpec d10 = d(str);
+   113: byte[] bArr = new byte[16];
+   114: Arrays.fill(bArr, (byte) 0);
+   115: IvParameterSpec ivParameterSpec = new IvParameterSpec(bArr);
+
+== com/ironsource/I9.java:128
+   125: }
+   126: }
+   127: 
+>> 128: private static SecretKeySpec d(String str) throws UnsupportedEncodingException {
+   129: byte[] bArr = new byte[32];
+   130: Arrays.fill(bArr, (byte) 0);
+   131: byte[] bytes = str.getBytes("UTF-8");
+
+== com/ironsource/I9.java:133
+   130: Arrays.fill(bArr, (byte) 0);
+   131: byte[] bytes = str.getBytes("UTF-8");
+   132: System.arraycopy(bytes, 0, bArr, 0, bytes.length < 32 ? bytes.length : 32);
+>> 133: return new SecretKeySpec(bArr, "AES");
+   134: }
+   135: 
+   136: @SuppressLint({"TrulyRandom"})
+
+== com/ironsource/I9.java:146
+   143: return "";
+   144: }
+   145: try {
+>> 146: SecretKeySpec d10 = d(str);
+   147: byte[] bArr2 = new byte[16];
+   148: Arrays.fill(bArr2, (byte) 0);
+   149: IvParameterSpec ivParameterSpec = new IvParameterSpec(bArr2);
+
+== com/ironsource/adqualitysdk/sdk/i/C0877.java:15
+   12: import javax.crypto.SecretKeyFactory;
+   13: import javax.crypto.spec.IvParameterSpec;
+   14: import javax.crypto.spec.PBEKeySpec;
+>> 15: import javax.crypto.spec.SecretKeySpec;
+   16: 
+   17: /* renamed from: com.ironsource.adqualitysdk.sdk.i.Ꭸ, reason: contains not printable characters */
+   18: /* loaded from: classes6.dex */
+
+== com/ironsource/adqualitysdk/sdk/i/C0877.java:34
+   31: public static final String f2200;
+   32: 
+   33: /* renamed from: ｋ, reason: contains not printable characters */
+>> 34: public final SecretKeySpec f2201;
+   35: 
+   36: /* renamed from: ﾇ, reason: contains not printable characters */
+   37: public Cipher f2202;
+
+== com/ironsource/adqualitysdk/sdk/i/C0877.java:71
+   68: throw new RuntimeException(StringFog.decrypt("ZHoZ04hYRNFIehnbll5OnEh6Gw==\n", "LRRvsuQxIPE=\n"), e);
+   69: }
+   70: }
+>> 71: this.f2201 = new SecretKeySpec(digest, StringFog.decrypt("Xchd\n", "HI0OGUBwnKQ=\n"));
+   72: m624();
+   73: }
+   74: 
+
+== com/ironsource/adqualitysdk/sdk/i/C0877.java:117
+   114: String str = f2199;
+   115: Cipher cipher = Cipher.getInstance(str);
+   116: this.f2203 = cipher;
+>> 117: SecretKeySpec secretKeySpec = this.f2201;
+   118: byte[] bArr = f2198;
+   119: cipher.init(1, secretKeySpec, new IvParameterSpec(bArr));
+   120: Cipher cipher2 = Cipher.getInstance(str);
+
+== com/ironsource/adqualitysdk/sdk/i/C0473.java:24
+   21: import javax.crypto.KeyAgreement;
+   22: import javax.crypto.Mac;
+   23: import javax.crypto.spec.GCMParameterSpec;
+>> 24: import javax.crypto.spec.SecretKeySpec;
+   25: 
+   26: /* renamed from: com.ironsource.adqualitysdk.sdk.i.ĩ, reason: contains not printable characters */
+   27: /* loaded from: classes6.dex */
+
+== com/ironsource/adqualitysdk/sdk/i/C0473.java:71
+   68: }
+   69: try {
+   70: Cipher cipher = Cipher.getInstance(f565);
+>> 71: cipher.init(1, new SecretKeySpec(bArr, StringFog.decrypt("Ce27\n", "SKjoQboQqmI=\n")), new GCMParameterSpec(128, bArr2));
+   72: cipher.updateAAD(bArr4);
+   73: return new C0667(cipher.doFinal(bArr3));
+   74: } catch (GeneralSecurityException e) {
+
+== com/ironsource/adqualitysdk/sdk/i/C0473.java:147
+   144: if (bArr3.length >= 16) {
+   145: try {
+   146: Cipher cipher = Cipher.getInstance(f565);
+>> 147: cipher.init(2, new SecretKeySpec(bArr, StringFog.decrypt("9Hf/\n", "tTKsWTjGzYI=\n")), new GCMParameterSpec(128, bArr2));
+   148: cipher.updateAAD(bArr4);
+   149: return cipher.doFinal(bArr3);
+   150: } catch (GeneralSecurityException e) {
+
+== com/ironsource/adqualitysdk/sdk/i/C0473.java:166
+   163: try {
+   164: String str = f566;
+   165: Mac mac = Mac.getInstance(str);
+>> 166: mac.init(new SecretKeySpec(bArr2, str));
+   167: byte[] doFinal = mac.doFinal(bArr);
+   168: byte[] bArr4 = new byte[bArr3.length + 1];
+   169: System.arraycopy(bArr3, 0, bArr4, 0, bArr3.length);
+
+== com/ironsource/adqualitysdk/sdk/i/C0473.java:172
+   169: System.arraycopy(bArr3, 0, bArr4, 0, bArr3.length);
+   170: bArr4[bArr3.length] = 1;
+   171: Mac mac2 = Mac.getInstance(str);
+>> 172: mac2.init(new SecretKeySpec(doFinal, str));
+   173: return mac2.doFinal(bArr4);
+   174: } catch (GeneralSecurityException e) {
+   175: throw new RuntimeException(StringFog.decrypt("LnqLyugftWJGVar+oQKxbw9eoayuFbl3A1U=\n", "ZjHPjMh00Bs=\n"), e);
+
+== com/ironsource/adqualitysdk/sdk/i/AbstractC0549.java:15
+   12: import java.net.HttpURLConnection;
+   13: import java.net.URL;
+   14: import javax.crypto.Mac;
+>> 15: import javax.crypto.spec.SecretKeySpec;
+   16: import org.json.JSONObject;
+   17: 
+   18: /* renamed from: com.ironsource.adqualitysdk.sdk.i.ɼ, reason: contains not printable characters */
+
+== com/ironsource/adqualitysdk/sdk/i/AbstractC0549.java:383
+   380: String str2 = AbstractC0815.f1990;
+   381: try {
+   382: Mac mac = Mac.getInstance("HmacSHA1");
+>> 383: mac.init(new SecretKeySpec(AbstractC0815.f1989.getBytes(StringFog.decrypt("etNfQsM=\n", "L4cZb/v7w2U=\n")), mac.getAlgorithm()));
+   384: str = AbstractC0875.m619(mac.doFinal(jSONObject2.replaceAll(" ", "").replaceAll("\n", "").getBytes(StringFog.decrypt("IEABnJw=\n", "dRRHsaR09ao=\n"))));
+   385: } catch (Exception e) {
+   386: AbstractC0614.m448(AbstractC0815.f1990, StringFog.decrypt("wxZ0rginiA==\n", "hmQGwXqdqOY=\n") + e.getLocalizedMessage());
+
+== com/fyber/inneractive/sdk/player/exoplayer2/upstream/cache/i.java:28
+   25: import javax.crypto.CipherOutputStream;
+   26: import javax.crypto.NoSuchPaddingException;
+   27: import javax.crypto.spec.IvParameterSpec;
+>> 28: import javax.crypto.spec.SecretKeySpec;
+   29: 
+   30: /* loaded from: classes4.dex */
+   31: public final class i {
+
+== com/fyber/inneractive/sdk/player/exoplayer2/upstream/cache/i.java:44
+   41: 
+   42: /* renamed from: d, reason: collision with root package name */
+   43: public final Cipher f27119d;
+>> 44: public final SecretKeySpec e;
+   45: public boolean f;
+   46: 
+   47: /* renamed from: g, reason: collision with root package name */
+
+== com/fyber/inneractive/sdk/player/exoplayer2/upstream/cache/i.java:55
+   52: com.fyber.inneractive.sdk.player.exoplayer2.util.a.a(bArr.length == 16);
+   53: try {
+   54: this.f27119d = Cipher.getInstance("AES/CBC/PKCS5PADDING");
+>> 55: this.e = new SecretKeySpec(bArr, "AES");
+   56: } catch (NoSuchAlgorithmException | NoSuchPaddingException e) {
+   57: throw new IllegalStateException(e);
+   58: }
+
+== com/fyber/inneractive/sdk/player/exoplayer2/extractor/hls/a.java:12
+   9: import javax.crypto.CipherInputStream;
+   10: import javax.crypto.NoSuchPaddingException;
+   11: import javax.crypto.spec.IvParameterSpec;
+>> 12: import javax.crypto.spec.SecretKeySpec;
+   13: 
+   14: /* loaded from: classes4.dex */
+   15: public final class a implements com.fyber.inneractive.sdk.player.exoplayer2.upstream.g {
+
+== com/fyber/inneractive/sdk/player/exoplayer2/extractor/hls/a.java:40
+   37: try {
+   38: Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+   39: try {
+>> 40: cipher.init(2, new SecretKeySpec(this.f26170b, "AES"), new IvParameterSpec(this.f26171c));
+   41: this.f26172d = new CipherInputStream(new com.fyber.inneractive.sdk.player.exoplayer2.upstream.i(this.f26169a, jVar), cipher);
+   42: return -1L;
+   43: } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
+
+== com/bytedance/sdk/component/c/a.java:9
+   6: import com.ironsource.C4359z5;
+   7: import javax.crypto.Cipher;
+   8: import javax.crypto.spec.IvParameterSpec;
+>> 9: import javax.crypto.spec.SecretKeySpec;
+   10: 
+   11: /* loaded from: classes3.dex */
+   12: public class a {
+
+== com/bytedance/sdk/component/c/a.java:20
+   17: @Deprecated
+   18: public static String a(String str, String str2) {
+   19: try {
+>> 20: SecretKeySpec secretKeySpec = new SecretKeySpec(str2.getBytes(), "AES");
+   21: if (TextUtils.isEmpty(f19810a)) {
+   22: f19810a = a("AES/CBC/PKCS5Padding");
+   23: }
+
+== com/bytedance/sdk/component/c/a.java:39
+   36: }
+   37: try {
+   38: byte[] decode = Base64.decode(str, 0);
+>> 39: SecretKeySpec secretKeySpec = new SecretKeySpec(str3.getBytes(), "AES");
+   40: Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+   41: cipher.init(2, secretKeySpec, new IvParameterSpec(str2.getBytes()));
+   42: return new String(cipher.doFinal(decode));
+
+== com/bytedance/sdk/component/c/a.java:50
+   47: }
+   48: 
+   49: public static String a(String str, String str2, String str3) {
+>> 50: SecretKeySpec secretKeySpec = new SecretKeySpec(str3.getBytes(), "AES");
+   51: try {
+   52: Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+   53: cipher.init(1, secretKeySpec, new IvParameterSpec(str2.getBytes()));
+
+== com/bytedance/sdk/component/c/a.java:68
+   65: }
+   66: try {
+   67: byte[] decode = Base64.decode(str, 0);
+>> 68: SecretKeySpec secretKeySpec = new SecretKeySpec(str2.getBytes(), "AES");
+   69: if (TextUtils.isEmpty(f19810a)) {
+   70: f19810a = a("AES/CBC/PKCS5Padding");
+   71: }
+
+== com/facebook/ads/redexgen/core/HX.java:22
+   19: import javax.crypto.CipherOutputStream;
+   20: import javax.crypto.NoSuchPaddingException;
+   21: import javax.crypto.spec.IvParameterSpec;
+>> 22: import javax.crypto.spec.SecretKeySpec;
+   23: 
+   24: /* loaded from: assets/audience_network.dex */
+   25: public final class HX {
+
+== com/facebook/ads/redexgen/core/HX.java:34
+   31: public final C2471Hh A03;
+   32: public final HashMap<String, HW> A04;
+   33: public final Cipher A05;
+>> 34: public final SecretKeySpec A06;
+   35: public final boolean A07;
+   36: 
+   37: public static String A02(int i2, int i10, int i11) {
+
+== com/facebook/ads/redexgen/core/HX.java:66
+   63: AbstractC2469Hf.A03(bArr.length == 16);
+   64: try {
+   65: this.A05 = A03();
+>> 66: this.A06 = new SecretKeySpec(bArr, A02(0, 3, 55));
+   67: } catch (NoSuchAlgorithmException | NoSuchPaddingException e) {
+   68: throw new IllegalStateException(e);
+   69: }
+
+== com/inmobi/media/AbstractC3692t6.java:6
+   3: import android.util.Base64;
+   4: import com.ironsource.C4359z5;
+   5: import javax.crypto.Cipher;
+>> 6: import javax.crypto.spec.SecretKeySpec;
+   7: import kotlin.jvm.internal.Intrinsics;
+   8: import kotlin.text.Charsets;
+   9: 
+
+== com/inmobi/media/AbstractC3692t6.java:45
+   42: byte[] bArr2;
+   43: Intrinsics.checkNotNullParameter(data, "data");
+   44: Intrinsics.checkNotNullExpressionValue("t6", "TAG");
+>> 45: SecretKeySpec secretKeySpec = new SecretKeySpec(bArr, "AES");
+   46: try {
+   47: Cipher cipher = Cipher.getInstance("AES/ECB/PKCS7Padding");
+   48: Intrinsics.checkNotNullExpressionValue(cipher, "getInstance(...)");
+
+== com/appsflyer/internal/AFb1jSDK.java:15
+   12: import java.util.Locale;
+   13: import java.util.Map;
+   14: import javax.crypto.Mac;
+>> 15: import javax.crypto.spec.SecretKeySpec;
+   16: import org.json.JSONObject;
+   17: 
+   18: /* loaded from: classes2.dex */
+
+== com/appsflyer/internal/AFb1jSDK.java:74
+   71: public static String valueOf(String str, String str2) {
+   72: try {
+   73: Mac mac = Mac.getInstance("HmacSHA256");
+>> 74: mac.init(new SecretKeySpec(str2.getBytes(Charset.defaultCharset()), "HmacSHA256"));
+   75: return valueOf(mac.doFinal(str.getBytes(Charset.defaultCharset()))).toLowerCase(Locale.getDefault());
+   76: } catch (InvalidKeyException | NoSuchAlgorithmException e) {
+   77: AFLogger.afErrorLog(e.getMessage(), e, true);
+
+== sg/bigo/ads/common/utils/o.java:16
+   13: import javax.crypto.IllegalBlockSizeException;
+   14: import javax.crypto.NoSuchPaddingException;
+   15: import javax.crypto.spec.IvParameterSpec;
+>> 16: import javax.crypto.spec.SecretKeySpec;
+   17: 
+   18: /* loaded from: classes8.dex */
+   19: public final class o {
+
+== sg/bigo/ads/common/utils/o.java:86
+   83: @Nullable
+   84: private static byte[] a(byte[] bArr, byte[] bArr2) {
+   85: if (bArr != null && bArr2 != null) {
+>> 86: SecretKeySpec secretKeySpec = new SecretKeySpec(bArr2, "AES");
+   87: IvParameterSpec ivParameterSpec = new IvParameterSpec(f77326a);
+   88: try {
+   89: Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+
+== sg/bigo/ads/common/utils/o.java:107
+   104: @Nullable
+   105: private static byte[] a(byte[] bArr, byte[] bArr2, ValueCallback<Exception> valueCallback) {
+   106: if (bArr != null && bArr2 != null) {
+>> 107: SecretKeySpec secretKeySpec = new SecretKeySpec(bArr2, "AES");
+   108: IvParameterSpec ivParameterSpec = new IvParameterSpec(f77326a);
+   109: try {
+   110: Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+
+== wr/a.java:7
+   4: import java.security.InvalidKeyException;
+   5: import java.security.NoSuchAlgorithmException;
+   6: import javax.crypto.Mac;
+>> 7: import javax.crypto.spec.SecretKeySpec;
+   8: 
+   9: /* loaded from: classes8.dex */
+   10: public final class a {
+
+== wr/a.java:50
+   47: 
+   48: public final void b(byte[] bArr) {
+   49: try {
+>> 50: this.f80588a.init(new SecretKeySpec(bArr, this.f80590c));
+   51: } catch (InvalidKeyException e) {
+   52: throw new RuntimeException(e);
+   53: }
+
+##### PATTERN hash256 (3 hits)
+== q5/c.java:20
+   17: b10.a("packagename", "com.movieblast");
+   18: b10.d(Command.HTTP_HEADER_USER_AGENT, t8.c.f78943d);
+   19: b10.a(InAppPurchaseMetaData.KEY_SIGNATURE, EasyPlexApp.b());
+>> 20: b10.a("hash256", t8.a.a(EasyPlexApp.f57356g));
+   21: return chain.proceed(new Request(b10));
+   22: }
+   23: }
+
+== n5/b.java:612
+   609: private int f70539o0;
+   610: 
+   611: /* renamed from: o1, reason: collision with root package name */
+>> 612: @SerializedName("hash256")
+   613: @Expose
+   614: private int f70540o1;
+   615: 
+
+== n5/a.java:20
+   17: private boolean f70495b;
+   18: 
+   19: /* renamed from: c, reason: collision with root package name */
+>> 20: @SerializedName("hash256")
+   21: @Expose
+   22: private boolean f70496c;
+   23: 
+
+##### PATTERN cloud-mb (1 hits)
+== t8/c.java:68
+   65: e = SC.a("https://firebaseappevents.store/track.json");
+   66: f = true;
+   67: MutableLiveData<String> mutableLiveData = u.f78984a;
+>> 68: String b10 = SC.b("https://mb.cloud-mb.xyz/api/");
+   69: Charset charset = StandardCharsets.UTF_8;
+   70: String a10 = SC.a(new String(Base64.encode(b10.getBytes(charset), 0)));
+   71: f78944g = SC.a("03224905-e39f-40b7-a85d-3adca6544c78");
+
+##### PATTERN spacemb (0 hits)
+
+##### PATTERN x-request-x (1 hits)
+== d8/a.java:42
+   39: try {
+   40: HashMap hashMap = new HashMap();
+   41: hashMap.put("Referer", c.f78949o);
+>> 42: hashMap.put("x-request-x", "com.movieblast");
+   43: CookieManager cookieManager = new CookieManager();
+   44: cookieManager.setCookiePolicy(CookiePolicy.ACCEPT_ORIGINAL_SERVER);
+   45: CookieHandler.setDefault(cookieManager);
+
+##### PATTERN api/search (0 hits)
+
+##### PATTERN media/detail (2 hits)
+== q5/a.java:122
+   119: @ut.f("series/episodeshow/{episode_tmdb}/{code}")
+   120: rm.f<c5.b> M(@s("episode_tmdb") String str, @s("code") String str2);
+   121: 
+>> 122: @ut.f("media/detail/{tmdb}/{code}")
+   123: rm.f<Media> M0(@s("tmdb") String str, @s("code") String str2);
+   124: 
+   125: @ut.f("genres/{type}/all/{code}")
+
+== q5/a.java:270
+   267: @ut.b("media/delete/comments/{movie_id}")
+   268: rm.f<k5.b> g0(@s("movie_id") String str);
+   269: 
+>> 270: @ut.f("media/detail/comments/{id}/{code}")
+   271: rm.f<c5.b> g1(@s("id") int i2, @s("code") String str);
+   272: 
+   273: @ut.f("params")
+
+##### PATTERN series/show (4 hits)
+== q5/a.java:107
+   104: @o("suggest/{code}")
+   105: rm.f<Suggest> J0(@s("code") String str, @ut.c("title") String str2, @ut.c("message") String str3);
+   106: 
+>> 107: @ut.f("series/show/{tmdb}/{code}")
+   108: rm.f<Media> K(@s("tmdb") String str, @s("code") String str2);
+   109: 
+   110: @ut.f("genres/series/all/{code}")
+
+== q5/a.java:134
+   131: @ut.f("networks/media/show/{id}/{code}")
+   132: st.b<i5.a> O(@s("id") String str, @s("code") String str2, @t("page") Integer num);
+   133: 
+>> 134: @ut.f("series/showEpisodeNotif/{id}/{code}")
+   135: rm.f<c5.b> O0(@s("id") String str, @s("code") String str2);
+   136: 
+   137: @ut.f("categories/streaming/show/{id}/{code}")
+
+== q5/a.java:333
+   330: @o("coupons/apply")
+   331: rm.f<UserAuthInfo> m(@ut.c("coupon_code") String str, @ut.c("user_id") String str2);
+   332: 
+>> 333: @ut.f("genres/series/showPlayer/{id}/{code}")
+   334: rm.f<i5.a> m0(@s("id") Integer num, @s("code") String str, @t("page") int i2);
+   335: 
+   336: @ut.b("streaming/removefromfav/{movieid}")
+
+== q5/a.java:396
+   393: @ut.f("series/byrating/{code}")
+   394: st.b<i5.a> s0(@s("code") String str, @t("page") int i2);
+   395: 
+>> 396: @ut.f("genres/series/show/{id}/{code}")
+   397: st.b<i5.a> s1(@s("id") String str, @s("code") String str2, @t("page") Integer num);
+   398: 
+   399: @o("email/resend")
+
+##### PATTERN Mac.getInstance (18 hits)
+== x5/d.java:31
+   28: String b10 = b();
+   29: Charset charset = StandardCharsets.UTF_8;
+   30: SecretKeySpec secretKeySpec = new SecretKeySpec(b10.getBytes(charset), "HmacSHA256");
+>> 31: Mac mac = Mac.getInstance("HmacSHA256");
+   32: mac.init(secretKeySpec);
+   33: byte[] doFinal = mac.doFinal((path + valueOf).getBytes(charset));
+   34: if (Build.VERSION.SDK_INT >= 26) {
+
+== com/movieblast/saw/reward/PremiumActivity.java:122
+   119: }
+   120: String str4 = str2 + DomExceptionUtils.SEPARATOR + j10;
+   121: String str5 = SC.b(com.movieblast.saw.reward.a.f57583c) + SC.b(com.movieblast.saw.reward.a.f57584d) + SC.b(com.movieblast.saw.reward.a.e);
+>> 122: Mac mac = Mac.getInstance("HmacSHA256");
+   123: Charset charset = StandardCharsets.UTF_8;
+   124: mac.init(new SecretKeySpec(str5.getBytes(charset), "HmacSHA256"));
+   125: byte[] doFinal = mac.doFinal(str4.getBytes(charset));
+
+== com/mbridge/msdk/thrid/okio/HashingSink.java:88
+   85: private HashingSink(Sink sink, ByteString byteString, String str) {
+   86: super(sink);
+   87: try {
+>> 88: Mac mac = Mac.getInstance(str);
+   89: this.mac = mac;
+   90: mac.init(new SecretKeySpec(byteString.toByteArray(), str));
+   91: this.messageDigest = null;
+
+== com/mbridge/msdk/thrid/okio/ByteString.java:130
+   127: 
+   128: private ByteString hmac(String str, ByteString byteString) {
+   129: try {
+>> 130: Mac mac = Mac.getInstance(str);
+   131: mac.init(new SecretKeySpec(byteString.toByteArray(), str));
+   132: return of(mac.doFinal(this.data));
+   133: } catch (InvalidKeyException e) {
+
+== com/mbridge/msdk/thrid/okio/Buffer.java:259
+   256: 
+   257: private ByteString hmac(String str, ByteString byteString) {
+   258: try {
+>> 259: Mac mac = Mac.getInstance(str);
+   260: mac.init(new SecretKeySpec(byteString.toByteArray(), str));
+   261: Segment segment = this.head;
+   262: if (segment != null) {
+
+== com/mbridge/msdk/thrid/okio/HashingSource.java:83
+   80: private HashingSource(Source source, ByteString byteString, String str) {
+   81: super(source);
+   82: try {
+>> 83: Mac mac = Mac.getInstance(str);
+   84: this.mac = mac;
+   85: mac.init(new SecretKeySpec(byteString.toByteArray(), str));
+   86: this.messageDigest = null;
+
+== com/google/android/gms/internal/pal/zzye.java:11
+   8: public final class zzye implements zzyh {
+   9: @Override // com.google.android.gms.internal.pal.zzyh
+   10: public final /* bridge */ /* synthetic */ Object zza(String str, Provider provider) throws GeneralSecurityException {
+>> 11: return provider == null ? Mac.getInstance(str) : Mac.getInstance(str, provider);
+   12: }
+   13: }
+
+== com/google/android/gms/internal/pal/zznx.java:53
+   50: }
+   51: 
+   52: public final int zza() throws GeneralSecurityException {
+>> 53: return Mac.getInstance(this.zza).getMacLength();
+   54: }
+   55: 
+   56: public final byte[] zzb(byte[] bArr, byte[] bArr2, String str, byte[] bArr3, String str2, byte[] bArr4, int i2) throws GeneralSecurityException {
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzlw.java:16
+   13: }
+   14: 
+   15: public final int zza() throws GeneralSecurityException {
+>> 16: return Mac.getInstance(this.zza).getMacLength();
+   17: }
+   18: 
+   19: @Override // com.google.android.gms.internal.p002firebaseauthapi.zzmd
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzsf.java:31
+   28: if (zza2 == null) {
+   29: throw new GeneralSecurityException("Conscrypt not available");
+   30: }
+>> 31: Mac.getInstance("AESCMAC", zza2);
+   32: return new zzsf(zzsaVar.zzd().zza(zzbu.zza()), zza2);
+   33: }
+   34: 
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzsf.java:38
+   35: @Override // com.google.android.gms.internal.p002firebaseauthapi.zzsc
+   36: public final byte[] zza(byte[] bArr, int i2) throws GeneralSecurityException {
+   37: if (i2 <= 16) {
+>> 38: Mac mac = Mac.getInstance("AESCMAC", this.zzc);
+   39: mac.init(this.zzb);
+   40: byte[] doFinal = mac.doFinal(bArr);
+   41: return i2 == doFinal.length ? doFinal : Arrays.copyOf(doFinal, i2);
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzze.java:11
+   8: public final class zzze implements zzzb<Mac> {
+   9: @Override // com.google.android.gms.internal.p002firebaseauthapi.zzzb
+   10: public final /* synthetic */ Mac zza(String str, Provider provider) throws GeneralSecurityException {
+>> 11: return provider == null ? Mac.getInstance(str) : Mac.getInstance(str, provider);
+   12: }
+   13: }
+
+== com/google/android/gms/internal/ads/zzgve.java:11
+   8: public final class zzgve implements zzgvh {
+   9: @Override // com.google.android.gms.internal.ads.zzgvh
+   10: public final /* bridge */ /* synthetic */ Object zza(String str, Provider provider) throws GeneralSecurityException {
+>> 11: return provider == null ? Mac.getInstance(str) : Mac.getInstance(str, provider);
+   12: }
+   13: }
+
+== com/ironsource/adqualitysdk/sdk/i/C0473.java:165
+   162: public final byte[] m320(byte[] bArr, byte[] bArr2, byte[] bArr3) {
+   163: try {
+   164: String str = f566;
+>> 165: Mac mac = Mac.getInstance(str);
+   166: mac.init(new SecretKeySpec(bArr2, str));
+   167: byte[] doFinal = mac.doFinal(bArr);
+   168: byte[] bArr4 = new byte[bArr3.length + 1];
+
+== com/ironsource/adqualitysdk/sdk/i/C0473.java:171
+   168: byte[] bArr4 = new byte[bArr3.length + 1];
+   169: System.arraycopy(bArr3, 0, bArr4, 0, bArr3.length);
+   170: bArr4[bArr3.length] = 1;
+>> 171: Mac mac2 = Mac.getInstance(str);
+   172: mac2.init(new SecretKeySpec(doFinal, str));
+   173: return mac2.doFinal(bArr4);
+   174: } catch (GeneralSecurityException e) {
+
+== com/ironsource/adqualitysdk/sdk/i/AbstractC0549.java:382
+   379: String jSONObject2 = jSONObject.toString();
+   380: String str2 = AbstractC0815.f1990;
+   381: try {
+>> 382: Mac mac = Mac.getInstance("HmacSHA1");
+   383: mac.init(new SecretKeySpec(AbstractC0815.f1989.getBytes(StringFog.decrypt("etNfQsM=\n", "L4cZb/v7w2U=\n")), mac.getAlgorithm()));
+   384: str = AbstractC0875.m619(mac.doFinal(jSONObject2.replaceAll(" ", "").replaceAll("\n", "").getBytes(StringFog.decrypt("IEABnJw=\n", "dRRHsaR09ao=\n"))));
+   385: } catch (Exception e) {
+
+== com/appsflyer/internal/AFb1jSDK.java:73
+   70: 
+   71: public static String valueOf(String str, String str2) {
+   72: try {
+>> 73: Mac mac = Mac.getInstance("HmacSHA256");
+   74: mac.init(new SecretKeySpec(str2.getBytes(Charset.defaultCharset()), "HmacSHA256"));
+   75: return valueOf(mac.doFinal(str.getBytes(Charset.defaultCharset()))).toLowerCase(Locale.getDefault());
+   76: } catch (InvalidKeyException | NoSuchAlgorithmException e) {
+
+== wr/a.java:27
+   24: public a(String str) {
+   25: this.f80590c = str;
+   26: try {
+>> 27: Mac mac = Mac.getInstance(str);
+   28: this.f80588a = mac;
+   29: this.f80589b = mac.getMacLength();
+   30: } catch (NoSuchAlgorithmException e) {
+
+##### PATTERN Base64.encodeToString (247 hits)
+== x5/d.java:38
+   35: encoder = Base64.getEncoder();
+   36: encodeToString = encoder.encodeToString(doFinal);
+   37: } else {
+>> 38: encodeToString = android.util.Base64.encodeToString(doFinal, 2);
+   39: }
+   40: try {
+   41: encodeToString = URLEncoder.encode(encodeToString, "UTF-8");
+
+== com/applovin/impl/sdk/k.java:595
+   592: }
+   593: 
+   594: public String C() {
+>> 595: String encodeToString = Base64.encodeToString(new JSONObject(E()).toString().getBytes(Charset.defaultCharset()), 2);
+   596: return ((Boolean) this.f13057a.a(sj.f13301j5)).booleanValue() ? vi.b(encodeToString, yp.a(this.f13057a), vi.a.a(((Integer) this.f13057a.a(sj.f13307k5)).intValue()), this.f13057a.b0(), this.f13057a) : encodeToString;
+   597: }
+   598: 
+
+== com/pgl/ssdk/y.java:39
+   36: jSONObject.put("token_id", f58743c);
+   37: }
+   38: jSONObject.put("code", f58741a);
+>> 39: return Base64.encodeToString(jSONObject.toString().getBytes(), 2);
+   40: } catch (Throwable unused2) {
+   41: return "";
+   42: }
+
+== com/mbridge/msdk/mbbanner/common/c/c.java:405
+   402: aa.b("BannerShowManager", th2.getMessage(), th2);
+   403: str = "";
+   404: }
+>> 405: g.a().a((WebView) c.this.f55275g, "onFeedbackAlertStatusNotify", Base64.encodeToString(str.getBytes(), 2));
+   406: }
+   407: 
+   408: @Override // com.mbridge.msdk.foundation.c.a
+
+== com/mbridge/msdk/mbbanner/common/c/c.java:421
+   418: aa.b("BannerShowManager", th2.getMessage(), th2);
+   419: str = "";
+   420: }
+>> 421: g.a().a((WebView) c.this.f55275g, "onFeedbackAlertStatusNotify", Base64.encodeToString(str.getBytes(), 2));
+   422: }
+   423: 
+   424: @Override // com.mbridge.msdk.foundation.c.a
+
+== com/mbridge/msdk/mbbanner/common/c/c.java:437
+   434: aa.b("BannerShowManager", th2.getMessage(), th2);
+   435: str2 = "";
+   436: }
+>> 437: g.a().a((WebView) c.this.f55275g, "onFeedbackAlertStatusNotify", Base64.encodeToString(str2.getBytes(), 2));
+   438: }
+   439: });
+   440: RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(androidx.concurrent.futures.b.a(6.0f), androidx.concurrent.futures.b.a(6.0f));
+
+== com/mbridge/msdk/mbbanner/common/c/c.java:856
+   853: aa.b("BannerShowManager", th2.getMessage(), th2);
+   854: str = "";
+   855: }
+>> 856: g.a().a((WebView) c.this.f55275g, "onFeedbackAlertStatusNotify", Base64.encodeToString(str.getBytes(), 2));
+   857: }
+   858: 
+   859: @Override // com.mbridge.msdk.foundation.c.a
+
+== com/mbridge/msdk/mbbanner/common/c/c.java:873
+   870: aa.b("BannerShowManager", th2.getMessage(), th2);
+   871: str = "";
+   872: }
+>> 873: g.a().a((WebView) c.this.f55275g, "onFeedbackAlertStatusNotify", Base64.encodeToString(str.getBytes(), 2));
+   874: }
+   875: 
+   876: @Override // com.mbridge.msdk.foundation.c.a
+
+== com/mbridge/msdk/mbbanner/common/c/c.java:890
+   887: aa.b("BannerShowManager", th2.getMessage(), th2);
+   888: str2 = "";
+   889: }
+>> 890: g.a().a((WebView) c.this.f55275g, "onFeedbackAlertStatusNotify", Base64.encodeToString(str2.getBytes(), 2));
+   891: }
+   892: });
+   893: this.f55274d.setCampaignUnitId(this.f55282q);
+
+== com/mbridge/msdk/mbbanner/common/bridge/a.java:360
+   357: }
+   358: jSONObject.put("sdk_info", com.mbridge.msdk.mbsignalcommon.base.d.f55539a);
+   359: aa.d("BannerSignalCommunicationImpl", "init" + jSONObject.toString());
+>> 360: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   361: } catch (Throwable th2) {
+   362: aa.b("BannerSignalCommunicationImpl", "init", th2);
+   363: }
+
+== com/mbridge/msdk/mbbanner/common/bridge/a.java:383
+   380: try {
+   381: jSONObject2.put("code", 1);
+   382: jSONObject2.put("message", "params is null");
+>> 383: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   384: return;
+   385: } catch (JSONException e) {
+   386: aa.a("BannerSignalCommunicationImpl", e.getMessage());
+
+== com/mbridge/msdk/mbbanner/common/bridge/a.java:430
+   427: try {
+   428: jSONObject2.put(str2, 1);
+   429: jSONObject2.put(str, th.getLocalizedMessage());
+>> 430: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   431: } catch (JSONException e10) {
+   432: aa.a("BannerSignalCommunicationImpl", e10.getMessage());
+   433: return;
+
+== com/mbridge/msdk/mbbanner/common/bridge/a.java:457
+   454: str2 = str4;
+   455: jSONObject2.put(str2, 1);
+   456: jSONObject2.put(str, th.getLocalizedMessage());
+>> 457: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   458: }
+   459: } else {
+   460: str3 = str6;
+
+== com/mbridge/msdk/mbbanner/common/bridge/a.java:524
+   521: str3 = str6;
+   522: str4 = str7;
+   523: jSONObject2.put("resource", jSONArray2);
+>> 524: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   525: return;
+   526: }
+   527: } catch (Throwable th5) {
+
+== com/mbridge/msdk/mbbanner/common/bridge/a.java:545
+   542: str = "message";
+   543: try {
+   544: jSONObject2.put(str, "resource is null");
+>> 545: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   546: } catch (JSONException e11) {
+   547: e = e11;
+   548: aa.a("BannerSignalCommunicationImpl", e.getMessage());
+
+== com/mbridge/msdk/mbbanner/common/bridge/a.java:554
+   551: th = th7;
+   552: jSONObject2.put(str2, 1);
+   553: jSONObject2.put(str, th.getLocalizedMessage());
+>> 554: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   555: }
+   556: } catch (JSONException e12) {
+   557: e = e12;
+
+== com/mbridge/msdk/mbbanner/common/bridge/a.java:564
+   561: str = "message";
+   562: jSONObject2.put(str2, 1);
+   563: jSONObject2.put(str, th.getLocalizedMessage());
+>> 564: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   565: }
+   566: }
+   567: }
+
+== com/mbridge/msdk/mbsignalcommon/a/a.java:157
+   154: JSONObject jSONObject = new JSONObject();
+   155: jSONObject.put("code", i2);
+   156: jSONObject.put("message", str);
+>> 157: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   158: } catch (JSONException e) {
+   159: aa.a(f55526c, e.getMessage());
+   160: } catch (Throwable th2) {
+
+== com/mbridge/msdk/mbsignalcommon/communication/b.java:69
+   66: JSONObject jSONObject3 = new JSONObject();
+   67: jSONObject3.put("id", "");
+   68: jSONObject2.put("data", jSONObject3);
+>> 69: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   70: } catch (Exception e) {
+   71: a(obj, e.getMessage());
+   72: aa.a(f55555a, e.getMessage());
+
+== com/mbridge/msdk/mbsignalcommon/communication/b.java:103
+   100: if (TextUtils.isEmpty(jSONObject2)) {
+   101: return "";
+   102: }
+>> 103: return Base64.encodeToString(jSONObject2.getBytes(), 2);
+   104: } catch (Throwable unused) {
+   105: aa.d(f55555a, "code to string is error");
+   106: return "";
+
+== com/mbridge/msdk/mbsignalcommon/communication/b.java:116
+   113: jSONObject.put("code", f55557c);
+   114: jSONObject.put("message", str);
+   115: jSONObject.put("data", new JSONObject());
+>> 116: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   117: } catch (Exception e) {
+   118: aa.a(f55555a, e.getMessage());
+   119: }
+
+== com/mbridge/msdk/mbsignalcommon/communication/a.java:173
+   170: jSONObject.put("netstat", w.r(g2));
+   171: String jSONObject2 = jSONObject.toString();
+   172: if (!TextUtils.isEmpty(jSONObject2)) {
+>> 173: jSONObject2 = Base64.encodeToString(jSONObject2.getBytes(), 2);
+   174: }
+   175: g.a().a(obj, jSONObject2);
+   176: } catch (Throwable th2) {
+
+== com/mbridge/msdk/mbsignalcommon/windvane/AbsFeedBackForH5.java:23
+   20: jSONObject.put("code", f);
+   21: jSONObject.put("message", str);
+   22: jSONObject.put("data", new JSONObject());
+>> 23: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   24: } catch (Exception e2) {
+   25: aa.a(this.f55574d, e2.getMessage());
+   26: }
+
+== com/mbridge/msdk/mbsignalcommon/windvane/AbsFeedBackForH5.java:35
+   32: jSONObject.put("code", e);
+   33: jSONObject.put("message", "");
+   34: jSONObject.put("data", new JSONObject());
+>> 35: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   36: } catch (Exception e2) {
+   37: callbackExcep(obj, e2.getMessage());
+   38: aa.a(this.f55574d, e2.getMessage());
+
+== com/mbridge/msdk/mbsignalcommon/windvane/AbsFeedBackForH5.java:48
+   45: jSONObject2.put("code", e);
+   46: jSONObject2.put("message", "");
+   47: jSONObject2.put("data", jSONObject);
+>> 48: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   49: } catch (Exception e2) {
+   50: callbackExcep(obj, e2.getMessage());
+   51: aa.a(this.f55574d, e2.getMessage());
+
+== com/mbridge/msdk/mbsignalcommon/windvane/AbsFeedBackForH5.java:112
+   109: aa.b(AbsFeedBackForH5.this.f55574d, th2.getMessage(), th2);
+   110: str2 = "";
+   111: }
+>> 112: g.a().a((WebView) windVaneWebView, "onFeedbackAlertStatusNotify", Base64.encodeToString(str2.getBytes(), 2));
+   113: }
+   114: 
+   115: @Override // com.mbridge.msdk.foundation.c.a
+
+== com/mbridge/msdk/mbsignalcommon/windvane/AbsFeedBackForH5.java:128
+   125: aa.b(AbsFeedBackForH5.this.f55574d, th2.getMessage(), th2);
+   126: str2 = "";
+   127: }
+>> 128: g.a().a((WebView) windVaneWebView, "onFeedbackAlertStatusNotify", Base64.encodeToString(str2.getBytes(), 2));
+   129: }
+   130: 
+   131: @Override // com.mbridge.msdk.foundation.c.a
+
+== com/mbridge/msdk/mbsignalcommon/windvane/AbsFeedBackForH5.java:144
+   141: aa.b(AbsFeedBackForH5.this.f55574d, th2.getMessage(), th2);
+   142: str3 = "";
+   143: }
+>> 144: g.a().a((WebView) windVaneWebView, "onFeedbackAlertStatusNotify", Base64.encodeToString(str3.getBytes(), 2));
+   145: }
+   146: });
+   147: }
+
+== com/mbridge/msdk/mbsignalcommon/windvane/g.java:112
+   109: try {
+   110: JSONObject jSONObject = new JSONObject();
+   111: jSONObject.put("api_version", "1.0.0");
+>> 112: f55603a.a(webView, com.mbridge.msdk.mbsignalcommon.base.e.f55546j, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   113: } catch (Exception unused) {
+   114: f55603a.a(webView, com.mbridge.msdk.mbsignalcommon.base.e.f55546j, "");
+   115: } catch (Throwable unused2) {
+
+== com/mbridge/msdk/nativex/view/WindVaneWebViewForNV.java:55
+   52: } else {
+   53: jSONObject.put("orientation", "portrait");
+   54: }
+>> 55: g.a().a((WebView) this, "orientation", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   56: } catch (Exception e2) {
+   57: e2.printStackTrace();
+   58: }
+
+== com/mbridge/msdk/nativex/view/MBMediaView.java:1038
+   1035: JSONObject jSONObject2 = new JSONObject();
+   1036: jSONObject2.put("result", i2);
+   1037: jSONObject.put("data", jSONObject2);
+>> 1038: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   1039: } catch (Exception e2) {
+   1040: com.mbridge.msdk.mbsignalcommon.communication.b.a(obj, e2.getMessage());
+   1041: aa.a(TAG, e2.getMessage());
+
+== com/mbridge/msdk/nativex/view/MBMediaView.java:1133
+   1130: ArrayList arrayList = new ArrayList();
+   1131: arrayList.add(this.N);
+   1132: String a10 = a(arrayList, o(), "MAL_16.5.91,3.0.1");
+>> 1133: String encodeToString = !TextUtils.isEmpty(a10) ? Base64.encodeToString(a10.getBytes(), 2) : "";
+   1134: aa.d(TAG, "getEndScreenInfo-mCampaign.name:" + this.N.getAppName());
+   1135: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a(obj, encodeToString);
+   1136: } catch (Throwable th2) {
+
+== com/mbridge/msdk/nativex/view/MBMediaView.java:2883
+   2880: if (TextUtils.isEmpty(jSONObject2)) {
+   2881: return "";
+   2882: }
+>> 2883: return Base64.encodeToString(jSONObject2.getBytes(), 2);
+   2884: } catch (Throwable unused) {
+   2885: aa.d(TAG, "code to string is error");
+   2886: return "";
+
+== com/mbridge/msdk/video/signal/a/h.java:62
+   59: } else {
+   60: jSONObject.put("orientation", "portrait");
+   61: }
+>> 62: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a(this.f56768a, "orientation", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   63: } catch (Exception e) {
+   64: e.printStackTrace();
+   65: }
+
+== com/mbridge/msdk/video/signal/a/l.java:27
+   24: try {
+   25: JSONObject jSONObject = new JSONObject();
+   26: jSONObject.put("status", i2);
+>> 27: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a(this.f56786a, "onVideoStatusNotify", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   28: } catch (Exception e) {
+   29: e.printStackTrace();
+   30: }
+
+== com/mbridge/msdk/video/signal/a/l.java:40
+   37: JSONObject jSONObject = new JSONObject();
+   38: jSONObject.put("type", i2);
+   39: jSONObject.put("pt", str);
+>> 40: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a(this.f56786a, "onJSClick", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   41: } catch (Exception e) {
+   42: e.printStackTrace();
+   43: }
+
+== com/mbridge/msdk/video/signal/a/l.java:54
+   51: jSONObject.put("progress", a(aVar.f56695a, aVar.f56696b));
+   52: jSONObject.put("time", String.valueOf(aVar.f56695a));
+   53: jSONObject.put("duration", String.valueOf(aVar.f56696b));
+>> 54: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a(this.f56786a, "onVideoProgressNotify", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   55: } catch (Exception e) {
+   56: e.printStackTrace();
+   57: }
+
+== com/mbridge/msdk/video/signal/a/l.java:76
+   73: String str;
+   74: super.a(obj);
+   75: if (obj != null && (obj instanceof String)) {
+>> 76: str = Base64.encodeToString(obj.toString().getBytes(), 2);
+   77: } else {
+   78: str = "";
+   79: }
+
+== com/mbridge/msdk/video/signal/a/l.java:97
+   94: jSONObject2.put("screen_width", i11);
+   95: jSONObject2.put("screen_height", i12);
+   96: jSONObject.put("data", jSONObject2);
+>> 97: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a(this.f56786a, "showDataInfo", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   98: } catch (Exception e) {
+   99: if (MBridgeConstans.DEBUG) {
+   100: e.printStackTrace();
+
+== com/mbridge/msdk/video/signal/communication/BaseRewardSignalH5.java:27
+   24: JSONObject jSONObject = new JSONObject();
+   25: jSONObject.put("code", i2);
+   26: String jSONObject2 = jSONObject.toString();
+>> 27: return !TextUtils.isEmpty(jSONObject2) ? Base64.encodeToString(jSONObject2.getBytes(), 2) : "";
+   28: } catch (Throwable unused) {
+   29: aa.d("JS-Reward-Communication", "code to string is error");
+   30: return "";
+
+== com/mbridge/msdk/video/signal/communication/BaseRewardSignalH5.java:53
+   50: JSONObject jSONObject2 = new JSONObject();
+   51: jSONObject2.put("result", i2);
+   52: jSONObject.put("data", jSONObject2);
+>> 53: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   54: } catch (Exception e) {
+   55: b.a(obj, e.getMessage());
+   56: aa.a("JS-Reward-Communication", e.getMessage());
+
+== com/mbridge/msdk/video/signal/communication/BaseRewardSignalH5.java:79
+   76: str2 = "";
+   77: aa.a("JS-Reward-Communication", "getEndScreenInfo failed");
+   78: } else {
+>> 79: str2 = Base64.encodeToString(a10.getBytes(), 2);
+   80: aa.a("JS-Reward-Communication", "getEndScreenInfo success");
+   81: }
+   82: g.a().a(obj, str2);
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:62
+   59: JSONObject jSONObject = new JSONObject();
+   60: jSONObject.put("code", i2);
+   61: String jSONObject2 = jSONObject.toString();
+>> 62: return !TextUtils.isEmpty(jSONObject2) ? Base64.encodeToString(jSONObject2.getBytes(), 2) : "";
+   63: } catch (Throwable unused) {
+   64: aa.d("JS-Video-Brigde", "code to string is error");
+   65: return "";
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:128
+   125: JSONObject jSONObject2 = new JSONObject();
+   126: jSONObject2.put("result", i2);
+   127: jSONObject.put("data", jSONObject2);
+>> 128: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   129: } catch (Exception e) {
+   130: b.a(obj, e.getMessage());
+   131: aa.a("JS-Video-Brigde", e.getMessage());
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:168
+   165: JSONObject jSONObject = new JSONObject();
+   166: jSONObject.put("code", 0);
+   167: jSONObject.put("message", InitializationStatus.SUCCESS);
+>> 168: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   169: return;
+   170: }
+   171: return;
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:179
+   176: JSONObject jSONObject2 = new JSONObject();
+   177: jSONObject2.put("code", 0);
+   178: jSONObject2.put("message", InitializationStatus.SUCCESS);
+>> 179: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   180: }
+   181: } catch (Throwable th3) {
+   182: a3.o("getAllCache error ", "JS-Video-Brigde", th3);
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:374
+   371: jSONObject2.put("message", "Get App Setting error, plz try again later.");
+   372: }
+   373: }
+>> 374: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   375: } catch (Throwable th2) {
+   376: aa.d("JS-Video-Brigde", "getAppSetting error : " + th2.getMessage());
+   377: }
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:398
+   395: String currentProgress = iJSFactory.getJSVideoModule().getCurrentProgress();
+   396: aa.b("JS-Video-Brigde", "getCurrentProgress:" + currentProgress);
+   397: if (!TextUtils.isEmpty(currentProgress)) {
+>> 398: currentProgress = Base64.encodeToString(currentProgress.getBytes(), 2);
+   399: }
+   400: g.a().a(obj, currentProgress);
+   401: }
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:416
+   413: JSONObject jSONObject = new JSONObject();
+   414: jSONObject.put("code", 1);
+   415: jSONObject.put("message", "No notch data, plz try again later.");
+>> 416: g.a().b(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   417: } else {
+   418: g.a().a(obj, Base64.encodeToString(i2.getBytes(), 2));
+   419: }
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:418
+   415: jSONObject.put("message", "No notch data, plz try again later.");
+   416: g.a().b(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   417: } else {
+>> 418: g.a().a(obj, Base64.encodeToString(i2.getBytes(), 2));
+   419: }
+   420: } catch (Throwable th2) {
+   421: aa.d("JS-Video-Brigde", "getCutout error : " + th2.getMessage());
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:455
+   452: jSONObject.put("code", i2);
+   453: jSONObject.put("message", str2);
+   454: jSONObject.put("data", jSONObject2);
+>> 455: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   456: } catch (Throwable th2) {
+   457: aa.d("JS-Video-Brigde", "getEncryptPrice error : " + th2.getMessage());
+   458: }
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:484
+   481: jSONObject.put("message", InitializationStatus.SUCCESS);
+   482: jSONObject.put("data", l4);
+   483: }
+>> 484: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   485: } catch (Throwable th2) {
+   486: aa.d("JS-Video-Brigde", "getRewardSetting error : " + th2.getMessage());
+   487: }
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:511
+   508: jSONObject2.put("data", F);
+   509: }
+   510: }
+>> 511: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   512: } catch (Throwable th2) {
+   513: aa.d("JS-Video-Brigde", "getRewardUnitSetting error : " + th2.getMessage());
+   514: }
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:544
+   541: i2++;
+   542: }
+   543: }
+>> 544: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   545: } catch (Throwable th2) {
+   546: aa.b("JS-Video-Brigde", "getSDKInfo error", th2);
+   547: g.a().b(obj, TelemetryCategory.EXCEPTION);
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:557
+   554: JSONObject jSONObject = new JSONObject();
+   555: jSONObject.put("code", 1);
+   556: jSONObject.put("message", "Get Unit Setting error, RV/IV can not support this method.");
+>> 557: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   558: } catch (Throwable th2) {
+   559: aa.d("JS-Video-Brigde", "getUnitSetting error : " + th2.getMessage());
+   560: }
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:616
+   613: if (iJSFactory != null) {
+   614: String c2 = iJSFactory.getJSCommon().c();
+   615: if (!TextUtils.isEmpty(c2)) {
+>> 616: c2 = Base64.encodeToString(c2.getBytes(), 2);
+   617: }
+   618: g.a().a(obj, c2);
+   619: this.f56792d.getJSCommon().b(true);
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:666
+   663: jVar.h(i2);
+   664: aa.b("JS-Video-Brigde", "init jsCommon.setIsShowingTransparent = " + optInt7);
+   665: }
+>> 666: g.a().a(obj, Base64.encodeToString(c10.getBytes(), 2));
+   667: }
+   668: }
+   669: } catch (Throwable th2) {
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:1165
+   1162: com.mbridge.msdk.mbsignalcommon.windvane.g r1 = com.mbridge.msdk.mbsignalcommon.windvane.g.a()     // Catch: java.lang.Throwable -> Lee
+   1163: java.lang.String r12 = r12.toString()     // Catch: java.lang.Throwable -> Lee
+   1164: byte[] r12 = r12.getBytes()     // Catch: java.lang.Throwable -> Lee
+>> 1165: java.lang.String r12 = android.util.Base64.encodeToString(r12, r0)     // Catch: java.lang.Throwable -> Lee
+   1166: r1.a(r11, r12)     // Catch: java.lang.Throwable -> Lee
+   1167: goto Lf1
+   1168: Lda:
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:1172
+   1169: com.mbridge.msdk.mbsignalcommon.windvane.g r1 = com.mbridge.msdk.mbsignalcommon.windvane.g.a()     // Catch: java.lang.Throwable -> Lee
+   1170: java.lang.String r12 = r12.toString()     // Catch: java.lang.Throwable -> Lee
+   1171: byte[] r12 = r12.getBytes()     // Catch: java.lang.Throwable -> Lee
+>> 1172: java.lang.String r12 = android.util.Base64.encodeToString(r12, r0)     // Catch: java.lang.Throwable -> Lee
+   1173: r1.b(r11, r12)     // Catch: java.lang.Throwable -> Lee
+   1174: goto Lf1
+   1175: Lee:
+
+== com/mbridge/msdk/video/signal/communication/BaseVideoCommunication.java:1498
+   1495: JSONObject jSONObject = new JSONObject();
+   1496: jSONObject.put("code", 1);
+   1497: jSONObject.put("message", "params is null");
+>> 1498: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   1499: }
+   1500: } catch (Exception e) {
+   1501: aa.a("JS-Video-Brigde", e.getMessage());
+
+== com/mbridge/msdk/video/signal/communication/BaseRewardSignal.java:31
+   28: JSONObject jSONObject = new JSONObject();
+   29: jSONObject.put("code", i2);
+   30: String jSONObject2 = jSONObject.toString();
+>> 31: return !TextUtils.isEmpty(jSONObject2) ? Base64.encodeToString(jSONObject2.getBytes(), 2) : "";
+   32: } catch (Throwable unused) {
+   33: aa.d("JS-Reward-Brigde", "code to string is error");
+   34: return "";
+
+== com/mbridge/msdk/video/signal/communication/BaseRewardSignal.java:60
+   57: JSONObject jSONObject2 = new JSONObject();
+   58: jSONObject2.put("result", i2);
+   59: jSONObject.put("data", jSONObject2);
+>> 60: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   61: } catch (Exception e) {
+   62: b.a(obj, e.getMessage());
+   63: aa.a("JS-Reward-Brigde", e.getMessage());
+
+== com/mbridge/msdk/video/signal/container/AbstractJSContainer.java:262
+   259: }
+   260: 
+   261: public final void a(Object obj, String str) {
+>> 262: g.a().b(obj, Base64.encodeToString(str.getBytes(), 2));
+   263: }
+   264: 
+   265: private String a(int i2) {
+
+== com/mbridge/msdk/video/signal/container/AbstractJSContainer.java:273
+   270: if (TextUtils.isEmpty(jSONObject2)) {
+   271: return "";
+   272: }
+>> 273: return Base64.encodeToString(jSONObject2.getBytes(), 2);
+   274: } catch (Throwable unused) {
+   275: aa.d("AbstractJSContainer", "code to string is error");
+   276: return "";
+
+== com/mbridge/msdk/video/module/MBridgeH5EndCardView.java:345
+   342: aa.b(MBridgeBaseView.TAG, th2.getMessage(), th2);
+   343: str = "";
+   344: }
+>> 345: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a((WebView) MBridgeH5EndCardView.this.f56566q, "onFeedbackAlertStatusNotify", Base64.encodeToString(str.getBytes(), 2));
+   346: }
+   347: 
+   348: @Override // com.mbridge.msdk.foundation.c.a
+
+== com/mbridge/msdk/video/module/MBridgeH5EndCardView.java:361
+   358: aa.b(MBridgeBaseView.TAG, th2.getMessage(), th2);
+   359: str = "";
+   360: }
+>> 361: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a((WebView) MBridgeH5EndCardView.this.f56566q, "onFeedbackAlertStatusNotify", Base64.encodeToString(str.getBytes(), 2));
+   362: }
+   363: 
+   364: @Override // com.mbridge.msdk.foundation.c.a
+
+== com/mbridge/msdk/video/module/MBridgeH5EndCardView.java:377
+   374: aa.b(MBridgeBaseView.TAG, th2.getMessage(), th2);
+   375: str2 = "";
+   376: }
+>> 377: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a((WebView) MBridgeH5EndCardView.this.f56566q, "onFeedbackAlertStatusNotify", Base64.encodeToString(str2.getBytes(), 2));
+   378: }
+   379: });
+   380: }
+
+== com/mbridge/msdk/video/module/MBridgeH5EndCardView.java:609
+   606: } else {
+   607: jSONObject.put("orientation", "portrait");
+   608: }
+>> 609: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a((WebView) this.f56566q, "orientation", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   610: } catch (Exception e2) {
+   611: e2.printStackTrace();
+   612: }
+
+== com/mbridge/msdk/video/module/MBridgeH5EndCardView.java:1014
+   1011: aa.b(MBridgeBaseView.TAG, th2.getMessage(), th2);
+   1012: str = "";
+   1013: }
+>> 1014: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a((WebView) MBridgeH5EndCardView.this.f56566q, "webviewshow", Base64.encodeToString(str.toString().getBytes(), 2));
+   1015: MBridgeH5EndCardView.this.e.a(109, "");
+   1016: MBridgeH5EndCardView.d(MBridgeH5EndCardView.this);
+   1017: MBridgeH5EndCardView.this.startCounterEndCardShowTimer();
+
+== com/mbridge/msdk/video/module/MBridgeH5EndCardView.java:1020
+   1017: MBridgeH5EndCardView.this.startCounterEndCardShowTimer();
+   1018: com.mbridge.msdk.mbsignalcommon.windvane.g a10 = com.mbridge.msdk.mbsignalcommon.windvane.g.a();
+   1019: MBridgeH5EndCardView mBridgeH5EndCardView = MBridgeH5EndCardView.this;
+>> 1020: a10.a((WebView) mBridgeH5EndCardView.f56566q, "oncutoutfetched", Base64.encodeToString(mBridgeH5EndCardView.O.getBytes(), 0));
+   1021: MBridgeH5EndCardView.f(MBridgeH5EndCardView.this);
+   1022: } catch (Exception e2) {
+   1023: e2.printStackTrace();
+
+== com/mbridge/msdk/video/module/MBridgeContainerView.java:613
+   610: MBridgeH5EndCardView mBridgeH5EndCardView = this.f56549r;
+   611: if (mBridgeH5EndCardView != null && mBridgeH5EndCardView.f56566q != null) {
+   612: mBridgeH5EndCardView.setNotchValue(this.Q, i10, i11, i12, i13);
+>> 613: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a((WebView) this.f56549r.f56566q, "oncutoutfetched", Base64.encodeToString(this.Q.getBytes(), 0));
+   614: }
+   615: MBridgePlayableView mBridgePlayableView = this.n;
+   616: if (mBridgePlayableView != null && mBridgePlayableView.f56566q != null) {
+
+== com/mbridge/msdk/video/module/MBridgeContainerView.java:618
+   615: MBridgePlayableView mBridgePlayableView = this.n;
+   616: if (mBridgePlayableView != null && mBridgePlayableView.f56566q != null) {
+   617: mBridgePlayableView.setNotchValue(this.Q, i10, i11, i12, i13);
+>> 618: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a((WebView) this.n.f56566q, "oncutoutfetched", Base64.encodeToString(this.Q.getBytes(), 0));
+   619: }
+   620: MBridgeOrderCampView mBridgeOrderCampView = this.f56554w;
+   621: if (mBridgeOrderCampView != null) {
+
+== com/mbridge/msdk/video/module/MBridgeClickMiniCardView.java:139
+   136: } catch (Throwable th2) {
+   137: aa.b(MBridgeBaseView.TAG, th2.getMessage(), th2);
+   138: }
+>> 139: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a((WebView) MBridgeClickMiniCardView.this.f56566q, "webviewshow", Base64.encodeToString(str.toString().getBytes(), 2));
+   140: } catch (Exception e) {
+   141: e.printStackTrace();
+   142: }
+
+== com/mbridge/msdk/video/bt/a/c.java:259
+   256: jSONObject3.put("id", optString2);
+   257: jSONObject3.put(CampaignEx.JSON_NATIVE_VIDEO_MUTE, mute);
+   258: jSONObject2.put("data", jSONObject3);
+>> 259: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   260: aa.a("OperateViews", "playerGetMuteState successed mute = " + mute);
+   261: } catch (Throwable th2) {
+   262: c(obj, th2.getMessage());
+
+== com/mbridge/msdk/video/bt/a/c.java:476
+   473: for (int i2 = 0; i2 < childCount; i2++) {
+   474: View childAt = viewGroup.getChildAt(i2);
+   475: if (childAt instanceof WindVaneWebView) {
+>> 476: g.a().a((WebView) childAt, optString3, Base64.encodeToString(optJSONObject2.toString().getBytes(), 2));
+   477: a(obj, optString2);
+   478: aa.a("OperateViews", "webviewFireEvent instanceId = " + optString2);
+   479: return;
+
+== com/mbridge/msdk/video/bt/a/c.java:551
+   548: try {
+   549: jSONObject2.put("code", 1);
+   550: jSONObject2.put("message", "params is null");
+>> 551: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   552: return;
+   553: } catch (JSONException e2) {
+   554: aa.a("OperateViews", e2.getMessage());
+
+== com/mbridge/msdk/video/bt/a/c.java:645
+   642: try {
+   643: jSONObject2.put(str2, 1);
+   644: jSONObject2.put(str, th.getLocalizedMessage());
+>> 645: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   646: } catch (JSONException e11) {
+   647: aa.a("OperateViews", e11.getMessage());
+   648: return;
+
+== com/mbridge/msdk/video/bt/a/c.java:672
+   669: str2 = str4;
+   670: jSONObject2.put(str2, 1);
+   671: jSONObject2.put(str, th.getLocalizedMessage());
+>> 672: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   673: }
+   674: } else {
+   675: str3 = str6;
+
+== com/mbridge/msdk/video/bt/a/c.java:692
+   689: str3 = str6;
+   690: str4 = str7;
+   691: jSONObject2.put("resource", jSONArray2);
+>> 692: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   693: return;
+   694: }
+   695: } catch (Throwable th5) {
+
+== com/mbridge/msdk/video/bt/a/c.java:713
+   710: str = "message";
+   711: try {
+   712: jSONObject2.put(str, "resource is null");
+>> 713: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   714: } catch (JSONException e12) {
+   715: e = e12;
+   716: aa.a("OperateViews", e.getMessage());
+
+== com/mbridge/msdk/video/bt/a/c.java:722
+   719: th = th7;
+   720: jSONObject2.put(str2, 1);
+   721: jSONObject2.put(str, th.getLocalizedMessage());
+>> 722: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   723: }
+   724: } catch (JSONException e13) {
+   725: e = e13;
+
+== com/mbridge/msdk/video/bt/a/c.java:732
+   729: str = "message";
+   730: jSONObject2.put(str2, 1);
+   731: jSONObject2.put(str, th.getLocalizedMessage());
+>> 732: g.a().a(obj, Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   733: }
+   734: }
+   735: 
+
+== com/mbridge/msdk/video/bt/a/c.java:2083
+   2080: jSONObject.put("code", f56151j);
+   2081: jSONObject.put("message", str);
+   2082: jSONObject.put("data", new JSONObject());
+>> 2083: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   2084: } catch (Exception e2) {
+   2085: aa.a("OperateViews", e2.getMessage());
+   2086: }
+
+== com/mbridge/msdk/video/bt/a/c.java:2112
+   2109: jSONObject.put("code", f56151j);
+   2110: jSONObject.put("message", str);
+   2111: jSONObject.put("data", new JSONObject());
+>> 2112: g.a().a(webView, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   2113: } catch (Exception e2) {
+   2114: aa.a("OperateViews", e2.getMessage());
+   2115: }
+
+== com/mbridge/msdk/video/bt/a/c.java:2259
+   2256: JSONObject jSONObject2 = new JSONObject();
+   2257: jSONObject2.put("id", str);
+   2258: jSONObject.put("data", jSONObject2);
+>> 2259: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   2260: } catch (Exception e2) {
+   2261: c(obj, e2.getMessage());
+   2262: aa.a("OperateViews", e2.getMessage());
+
+== com/mbridge/msdk/video/bt/a/c.java:2273
+   2270: JSONObject jSONObject2 = new JSONObject();
+   2271: jSONObject2.put("id", str2);
+   2272: jSONObject.put("data", jSONObject2);
+>> 2273: g.a().a(obj, str, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   2274: } catch (Exception e2) {
+   2275: c(obj, e2.getMessage());
+   2276: aa.a("OperateViews", e2.getMessage());
+
+== com/mbridge/msdk/video/bt/a/c.java:2287
+   2284: JSONObject jSONObject2 = new JSONObject();
+   2285: jSONObject2.put("id", str2);
+   2286: jSONObject.put("data", jSONObject2);
+>> 2287: g.a().a(webView, str, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   2288: } catch (Exception e2) {
+   2289: a(webView, e2.getMessage());
+   2290: aa.a("OperateViews", e2.getMessage());
+
+== com/mbridge/msdk/video/bt/a/b.java:87
+   84: JSONObject jSONObject = new JSONObject();
+   85: jSONObject.put("code", i2);
+   86: jSONObject.put("message", str);
+>> 87: g.a().a(obj, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   88: } catch (JSONException e) {
+   89: aa.a("HandlerH5MessageManager", e.getMessage());
+   90: } catch (Throwable th2) {
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTWebView.java:82
+   79: jSONObject2.put("id", this.f56173d);
+   80: jSONObject2.put("eventName", str);
+   81: jSONObject2.put("data", jSONObject);
+>> 82: g.a().a((WebView) this.f56283x, "broadcast", Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   83: } catch (Exception unused) {
+   84: com.mbridge.msdk.video.bt.a.c.a().a((WebView) this.f56283x, "broadcast", this.f56173d);
+   85: }
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTWebView.java:151
+   148: if (TextUtils.isEmpty(c2)) {
+   149: aa.a("RVWindVaneWebView", "getEndScreenInfo failed");
+   150: } else {
+>> 151: str = Base64.encodeToString(c2.getBytes(), 2);
+   152: aa.a("RVWindVaneWebView", "getEndScreenInfo success");
+   153: }
+   154: g.a().a(obj, str);
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTWebView.java:172
+   169: jSONObject2.put("id", MBridgeBTWebView.this.f56173d);
+   170: jSONObject2.put("result", 1);
+   171: jSONObject.put("data", jSONObject2);
+>> 172: g.a().a(MBridgeBTWebView.this.f56285z, "onWebviewLoad", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   173: } catch (Exception e) {
+   174: com.mbridge.msdk.video.bt.a.c.a().a(MBridgeBTWebView.this.f56285z, e.getMessage());
+   175: aa.a("RVWindVaneWebView", e.getMessage());
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTWebView.java:194
+   191: jSONObject2.put("result", 2);
+   192: jSONObject2.put("error", str);
+   193: jSONObject.put("data", jSONObject2);
+>> 194: g.a().a(MBridgeBTWebView.this.f56285z, "onWebviewLoad", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   195: } catch (Exception e) {
+   196: com.mbridge.msdk.video.bt.a.c.a().a(MBridgeBTWebView.this.f56285z, e.getMessage());
+   197: aa.a("RVWindVaneWebView", e.getMessage());
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTWebView.java:215
+   212: jSONObject2.put("result", 2);
+   213: jSONObject2.put("error", sslError.toString());
+   214: jSONObject.put("data", jSONObject2);
+>> 215: g.a().a(MBridgeBTWebView.this.f56285z, "onWebviewLoad", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   216: } catch (Exception e) {
+   217: com.mbridge.msdk.video.bt.a.c.a().a(MBridgeBTWebView.this.f56285z, e.getMessage());
+   218: aa.a("RVWindVaneWebView", e.getMessage());
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTWebView.java:241
+   238: jSONObject2.put("x", String.valueOf(view.getX()));
+   239: jSONObject2.put("y", String.valueOf(view.getY()));
+   240: jSONObject.put("data", jSONObject2);
+>> 241: g.a().a(MBridgeBTWebView.this.f56285z, "onClicked", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   242: } catch (Exception unused) {
+   243: com.mbridge.msdk.video.bt.a.c.a().a(MBridgeBTWebView.this.f56285z, "onClicked", MBridgeBTWebView.this.f56173d);
+   244: }
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTWebView.java:290
+   287: jSONObject.put("orientation", "portrait");
+   288: }
+   289: jSONObject.put("instanceId", this.f56173d);
+>> 290: g.a().a((WebView) this.f56283x, "orientation", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   291: } catch (Exception e) {
+   292: e.printStackTrace();
+   293: }
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTContainer.java:280
+   277: jSONObject2.put("id", this.B);
+   278: jSONObject2.put("eventName", str);
+   279: jSONObject2.put("data", jSONObject);
+>> 280: g.a().a((WebView) this.f, "broadcast", Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   281: } catch (Exception unused) {
+   282: com.mbridge.msdk.video.bt.a.c.a().a((WebView) this.f, "broadcast", this.B);
+   283: }
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTContainer.java:548
+   545: aa.b(MBridgeBTContainer.f56217a, th2.getMessage(), th2);
+   546: str2 = "";
+   547: }
+>> 548: g.a().a((WebView) MBridgeBTContainer.this.f, "onFeedbackAlertStatusNotify", Base64.encodeToString(str2.getBytes(), 2));
+   549: }
+   550: 
+   551: @Override // com.mbridge.msdk.foundation.c.a
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTContainer.java:564
+   561: aa.b(MBridgeBTContainer.f56217a, th2.getMessage(), th2);
+   562: str2 = "";
+   563: }
+>> 564: g.a().a((WebView) MBridgeBTContainer.this.f, "onFeedbackAlertStatusNotify", Base64.encodeToString(str2.getBytes(), 2));
+   565: }
+   566: 
+   567: @Override // com.mbridge.msdk.foundation.c.a
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTContainer.java:580
+   577: aa.b(MBridgeBTContainer.f56217a, th2.getMessage(), th2);
+   578: str3 = "";
+   579: }
+>> 580: g.a().a((WebView) MBridgeBTContainer.this.f, "onFeedbackAlertStatusNotify", Base64.encodeToString(str3.getBytes(), 2));
+   581: }
+   582: });
+   583: this.e.addView(this.f, 0, new FrameLayout.LayoutParams(-1, -1));
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTContainer.java:909
+   906: com.mbridge.msdk.click.a.a(g9, list2 != null ? list2.get(0) : null, "", a10, false, optInt != 0, optInt2);
+   907: }
+   908: }
+>> 909: g.a().a(obj, Base64.encodeToString("".getBytes(), 2));
+   910: } catch (Throwable th2) {
+   911: aa.b(f56217a, "reportUrls", th2);
+   912: }
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTContainer.java:965
+   962: WindVaneWebView windVaneWebView = this.f;
+   963: if (windVaneWebView != null && (windVaneWebView.getObject() instanceof j) && !TextUtils.isEmpty(a10)) {
+   964: ((j) this.f.getObject()).b(a10);
+>> 965: g.a().a((WebView) this.f, "oncutoutfetched", Base64.encodeToString(a10.getBytes(), 0));
+   966: }
+   967: List<CampaignEx> list = this.D;
+   968: if (list != null && list.size() > 0) {
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTContainer.java:1012
+   1009: ((MBTempContainer) view).setNotchPadding(i2, i10, i11, i12, i13);
+   1010: }
+   1011: if ((view instanceof WindVaneWebView) && !TextUtils.isEmpty(a10)) {
+>> 1012: g.a().a(view, "oncutoutfetched", Base64.encodeToString(a10.getBytes(), 0));
+   1013: }
+   1014: }
+   1015: } catch (Throwable th2) {
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTContainer.java:1041
+   1038: } catch (JSONException e) {
+   1039: aa.a(MBridgeBTContainer.f56217a, e.getMessage());
+   1040: }
+>> 1041: g.a().a((WebView) MBridgeBTContainer.this.f, "onSubPlayTemplateViewPlayStart", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   1042: }
+   1043: }
+   1044: 
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTContainer.java:1060
+   1057: } catch (JSONException e) {
+   1058: aa.a(MBridgeBTContainer.f56217a, e.getMessage());
+   1059: }
+>> 1060: g.a().a((WebView) MBridgeBTContainer.this.f, "onSubPlayTemplateViewPlayCompleted", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   1061: }
+   1062: }
+   1063: 
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTContainer.java:1078
+   1075: } catch (JSONException e) {
+   1076: aa.a(MBridgeBTContainer.f56217a, e.getMessage());
+   1077: }
+>> 1078: g.a().a((WebView) MBridgeBTContainer.this.f, "onSubPlayTemplateViewEndcardShowSuccess", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   1079: }
+   1080: }
+   1081: 
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTContainer.java:1102
+   1099: } catch (JSONException e) {
+   1100: aa.a(MBridgeBTContainer.f56217a, e.getMessage());
+   1101: }
+>> 1102: g.a().a((WebView) MBridgeBTContainer.this.f, "onSubPlayTemplateViewCloseBtnClicked", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   1103: g.a().a((WebView) MBridgeBTContainer.this.f, "onSubPlayTemplateViewDismissed", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   1104: }
+   1105: }
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTContainer.java:1103
+   1100: aa.a(MBridgeBTContainer.f56217a, e.getMessage());
+   1101: }
+   1102: g.a().a((WebView) MBridgeBTContainer.this.f, "onSubPlayTemplateViewCloseBtnClicked", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+>> 1103: g.a().a((WebView) MBridgeBTContainer.this.f, "onSubPlayTemplateViewDismissed", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   1104: }
+   1105: }
+   1106: 
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTContainer.java:1128
+   1125: } catch (JSONException e) {
+   1126: aa.a(MBridgeBTContainer.f56217a, e.getMessage());
+   1127: }
+>> 1128: g.a().a((WebView) MBridgeBTContainer.this.f, "onSubPlayTemplateViewPlayFailed", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   1129: }
+   1130: }
+   1131: 
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTContainer.java:1146
+   1143: } catch (JSONException e) {
+   1144: aa.a(MBridgeBTContainer.f56217a, e.getMessage());
+   1145: }
+>> 1146: g.a().a((WebView) MBridgeBTContainer.this.f, "onSubPlayTemplateViewClicked", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   1147: }
+   1148: }
+   1149: 
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTNativeEC.java:161
+   158: } catch (JSONException e) {
+   159: aa.a(BTBaseView.TAG, e.getMessage());
+   160: }
+>> 161: g.a().a(this.L, "onCloseBtnClicked", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   162: }
+   163: if (this.L != null) {
+   164: JSONObject jSONObject3 = new JSONObject();
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTNativeEC.java:174
+   171: } catch (JSONException e2) {
+   172: aa.a(BTBaseView.TAG, e2.getMessage());
+   173: }
+>> 174: g.a().a(this.L, "onNativeECShow", Base64.encodeToString(jSONObject3.toString().getBytes(), 2));
+   175: }
+   176: }
+   177: 
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTNativeEC.java:348
+   345: } catch (JSONException e) {
+   346: aa.a(BTBaseView.TAG, e.getMessage());
+   347: }
+>> 348: g.a().a(MBridgeBTNativeEC.this.L, "onCloseBtnClicked", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   349: }
+   350: }
+   351: });
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTNativeEC.java:450
+   447: jSONObject2.put("x", String.valueOf(f));
+   448: jSONObject2.put("y", String.valueOf(f2));
+   449: jSONObject.put("data", jSONObject2);
+>> 450: g.a().a(mBridgeBTNativeEC.L, "onClicked", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   451: } catch (Exception unused) {
+   452: com.mbridge.msdk.video.bt.a.c.a().a(mBridgeBTNativeEC.L, "onClicked", mBridgeBTNativeEC.f56173d);
+   453: }
+
+== com/mbridge/msdk/video/bt/module/BTBaseView.java:351
+   348: jSONObject.put("code", n);
+   349: jSONObject.put("id", str2);
+   350: jSONObject.put("data", new JSONObject());
+>> 351: g.a().a(webView, str, Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   352: } catch (Exception e) {
+   353: com.mbridge.msdk.video.bt.a.c.a().a(webView, e.getMessage());
+   354: aa.a(TAG, e.getMessage());
+
+== com/mbridge/msdk/video/bt/module/MBTempContainer.java:829
+   826: aa.b(MBTempContainer.f56179y, th2.getMessage(), th2);
+   827: str = "";
+   828: }
+>> 829: g.a().a((WebView) MBTempContainer.this.f56199d, "onFeedbackAlertStatusNotify", Base64.encodeToString(str.getBytes(), 2));
+   830: }
+   831: 
+   832: @Override // com.mbridge.msdk.foundation.c.a
+
+== com/mbridge/msdk/video/bt/module/MBTempContainer.java:846
+   843: aa.b(MBTempContainer.f56179y, th2.getMessage(), th2);
+   844: str = "";
+   845: }
+>> 846: g.a().a((WebView) MBTempContainer.this.f56199d, "onFeedbackAlertStatusNotify", Base64.encodeToString(str.getBytes(), 2));
+   847: }
+   848: 
+   849: @Override // com.mbridge.msdk.foundation.c.a
+
+== com/mbridge/msdk/video/bt/module/MBTempContainer.java:863
+   860: aa.b(MBTempContainer.f56179y, th2.getMessage(), th2);
+   861: str2 = "";
+   862: }
+>> 863: g.a().a((WebView) MBTempContainer.this.f56199d, "onFeedbackAlertStatusNotify", Base64.encodeToString(str2.getBytes(), 2));
+   864: }
+   865: });
+   866: if (windVaneWebView == null) {
+
+== com/mbridge/msdk/video/bt/module/MBTempContainer.java:955
+   952: } catch (Exception unused) {
+   953: }
+   954: getJSNotifyProxy().a(jSONObject3);
+>> 955: g.a().a((WebView) this.f56199d, "oncutoutfetched", Base64.encodeToString(this.Q.getBytes(), 0));
+   956: getJSCommon().b(true);
+   957: loadModuleDatas();
+   958: this.f56200g.postDelayed(this.h, 2000L);
+
+== com/mbridge/msdk/video/bt/module/MBTempContainer.java:1274
+   1271: if (getJSCommon() != null && !TextUtils.isEmpty(this.Q)) {
+   1272: getJSCommon().b(this.Q);
+   1273: if (this.f56199d != null && !TextUtils.isEmpty(this.Q)) {
+>> 1274: g.a().a((WebView) this.f56199d, "oncutoutfetched", Base64.encodeToString(this.Q.getBytes(), 0));
+   1275: }
+   1276: }
+   1277: MBridgeVideoView mBridgeVideoView = this.e;
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTVideoView.java:266
+   263: jSONObject.put("code", BTBaseView.n);
+   264: jSONObject.put("id", this.f56269d);
+   265: jSONObject.put("data", new JSONObject());
+>> 266: g.a().a(this.f56267b, "onPlayerTimeout", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   267: } catch (Exception e) {
+   268: c.a().a(this.f56267b, e.getMessage());
+   269: }
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTVideoView.java:315
+   312: jSONObject2.put("error", str);
+   313: jSONObject2.put("id", this.f56269d);
+   314: jSONObject.put("data", jSONObject2);
+>> 315: g.a().a(this.f56267b, "onPlayerFailed", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   316: } catch (Exception e) {
+   317: c.a().a(this.f56267b, e.getMessage());
+   318: }
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTVideoView.java:901
+   898: JSONObject jSONObject2 = new JSONObject();
+   899: jSONObject2.put(CampaignEx.JSON_NATIVE_VIDEO_MUTE, MBridgeBTVideoView.this.E);
+   900: jSONObject.put("data", jSONObject2);
+>> 901: g.a().a(MBridgeBTVideoView.this.f56258v, "onPlayerMuteBtnClicked", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   902: aa.a("OperateViews", "onPlayerMuteBtnClicked isMute = " + isSilent + " mute = " + MBridgeBTVideoView.this.E);
+   903: } catch (Exception e) {
+   904: c.a().a(MBridgeBTVideoView.this.f56258v, e.getMessage());
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTVideoView.java:932
+   929: jSONObject2.put("x", String.valueOf(view.getX()));
+   930: jSONObject2.put("y", String.valueOf(view.getY()));
+   931: jSONObject.put("data", jSONObject2);
+>> 932: g.a().a(MBridgeBTVideoView.this.f56258v, "onClicked", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   933: } catch (Exception unused) {
+   934: c.a().a(MBridgeBTVideoView.this.f56258v, "onClicked", MBridgeBTVideoView.this.f56173d);
+   935: }
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTLayout.java:31
+   28: jSONObject2.put("id", getInstanceId());
+   29: jSONObject2.put("eventName", str);
+   30: jSONObject2.put("data", jSONObject);
+>> 31: g.a().a(this.f56234p, "broadcast", Base64.encodeToString(jSONObject2.toString().getBytes(), 2));
+   32: } catch (Exception unused) {
+   33: c.a().a(this.f56234p, "broadcast", getInstanceId());
+   34: }
+
+== com/mbridge/msdk/video/bt/module/MBridgeBTLayout.java:68
+   65: jSONObject.put("orientation", "portrait");
+   66: }
+   67: jSONObject.put("instanceId", this.f56173d);
+>> 68: g.a().a(this.f56234p, "orientation", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   69: }
+   70: } catch (Exception e) {
+   71: e.printStackTrace();
+
+== com/mbridge/msdk/reward/adapter/b.java:1461
+   1458: jSONObject2.put("result", i2);
+   1459: jSONObject2.put("error", "");
+   1460: jSONObject.put("data", jSONObject2);
+>> 1461: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a((WebView) this.f55892c, "onSubPlayTemplateViewLoad", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   1462: } catch (Exception e) {
+   1463: if (MBridgeConstans.DEBUG) {
+   1464: aa.d("WindVaneWebView", e.getLocalizedMessage());
+
+== com/mbridge/msdk/reward/adapter/b.java:1511
+   1508: jSONObject2.put("result", 2);
+   1509: jSONObject2.put("error", str);
+   1510: jSONObject.put("data", jSONObject2);
+>> 1511: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a((WebView) this.f55892c, "onSubPlayTemplateViewLoad", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   1512: } catch (Exception e) {
+   1513: if (MBridgeConstans.DEBUG) {
+   1514: aa.d("WindVaneWebView", e.getLocalizedMessage());
+
+== com/mbridge/msdk/reward/adapter/b.java:1534
+   1531: jSONObject2.put("result", 1);
+   1532: jSONObject2.put("error", "");
+   1533: jSONObject.put("data", jSONObject2);
+>> 1534: com.mbridge.msdk.mbsignalcommon.windvane.g.a().a((WebView) this.f55892c, "componentReact", Base64.encodeToString(jSONObject.toString().getBytes(), 2));
+   1535: } catch (Exception e) {
+   1536: if (MBridgeConstans.DEBUG) {
+   1537: aa.d("WindVaneWebView", e.getLocalizedMessage());
+
+== com/mobilefuse/sdk/internal/MobileFuseBiddingTokenProvider$Companion$getToken$1.java:38
+   35: buildJsonObjectWithRequest = MobileFuseBiddingTokenProvider.INSTANCE.buildJsonObjectWithRequest(this.$request);
+   36: String jSONObject = buildJsonObjectWithRequest.toString();
+   37: Intrinsics.checkNotNullExpressionValue(jSONObject, "jsonObject.toString()");
+>> 38: String token = Base64.encodeToString(Gzip.toGzipByteArray(jSONObject), 2);
+   39: TokenGeneratorListener tokenGeneratorListener = this.$listener;
+   40: Intrinsics.checkNotNullExpressionValue(token, "token");
+   41: tokenGeneratorListener.onTokenGenerated(token);
+
+== com/smaato/sdk/core/network/interceptors/BodyLogger.java:32
+   29: } else {
+   30: this.logger.debug(LogDomain.NETWORK, "Base64 Encoded Body (%d bytes):", Integer.valueOf(byteArray.length));
+   31: }
+>> 32: this.logger.debug(LogDomain.NETWORK, this.isAscii ? new String(byteArray) : Base64.encodeToString(byteArray, 2), new Object[0]);
+   33: }
+   34: super.close();
+   35: }
+
+== com/google/android/recaptcha/internal/zzqc.java:47
+   44: byte[] bArr3 = new byte[length + 12];
+   45: System.arraycopy(bArr2, 0, bArr3, 0, 12);
+   46: System.arraycopy(zzd, 0, bArr3, 12, length);
+>> 47: return Base64.encodeToString(bArr3, 2);
+   48: }
+   49: 
+   50: private static final int zzg(byte[] bArr, int i2) {
+
+== com/google/android/play/integrity/internal/ai.java:33
+   30: try {
+   31: MessageDigest messageDigest = MessageDigest.getInstance(Constants.SHA256);
+   32: messageDigest.update(byteArray);
+>> 33: str = Base64.encodeToString(messageDigest.digest(), 11);
+   34: } catch (NoSuchAlgorithmException unused) {
+   35: str = "";
+   36: }
+
+== com/google/android/datatransport/runtime/TransportContext.java:53
+   50: public final String toString() {
+   51: String b10 = b();
+   52: Priority d10 = d();
+>> 53: String encodeToString = c() == null ? "" : Base64.encodeToString(c(), 2);
+   54: StringBuilder sb2 = new StringBuilder("TransportContext(");
+   55: sb2.append(b10);
+   56: sb2.append(", ");
+
+== com/google/android/datatransport/runtime/scheduling/persistence/SQLiteEventStore.java:100
+   97: ArrayList arrayList = new ArrayList(Arrays.asList(transportContext.b(), String.valueOf(PriorityMapping.a(transportContext.d()))));
+   98: if (transportContext.c() != null) {
+   99: sb2.append(" and extras = ?");
+>> 100: arrayList.add(Base64.encodeToString(transportContext.c(), 0));
+   101: } else {
+   102: sb2.append(" and extras is null");
+   103: }
+
+== com/google/android/datatransport/runtime/scheduling/persistence/SQLiteEventStore.java:342
+   339: contentValues.put(HandleInvocationsFromAdViewer.KEY_DOWNLOAD_PRIORITY, Integer.valueOf(PriorityMapping.a(transportContext2.d())));
+   340: contentValues.put("next_request_ms", (Integer) 0);
+   341: if (transportContext2.c() != null) {
+>> 342: contentValues.put("extras", Base64.encodeToString(transportContext2.c(), 0));
+   343: }
+   344: insert = sQLiteDatabase.insert("transport_contexts", null, contentValues);
+   345: }
+
+== com/google/android/datatransport/runtime/scheduling/jobscheduling/AlarmManagerScheduler.java:21
+   18: builder.appendQueryParameter("backendName", transportContext.b());
+   19: builder.appendQueryParameter(HandleInvocationsFromAdViewer.KEY_DOWNLOAD_PRIORITY, String.valueOf(PriorityMapping.a(transportContext.d())));
+   20: if (transportContext.c() != null) {
+>> 21: builder.appendQueryParameter("extras", Base64.encodeToString(transportContext.c(), 0));
+   22: }
+   23: Intent intent = new Intent((Context) null, (Class<?>) AlarmManagerSchedulerBroadcastReceiver.class);
+   24: intent.setData(builder.build());
+
+== com/google/android/datatransport/runtime/scheduling/jobscheduling/JobInfoScheduler.java:94
+   91: persistableBundle.putString("backendName", transportContext.b());
+   92: persistableBundle.putInt(HandleInvocationsFromAdViewer.KEY_DOWNLOAD_PRIORITY, PriorityMapping.a(transportContext.d()));
+   93: if (transportContext.c() != null) {
+>> 94: persistableBundle.putString("extras", Base64.encodeToString(transportContext.c(), 0));
+   95: }
+   96: builder.setExtras(persistableBundle);
+   97: Object[] objArr = {transportContext, Integer.valueOf(value), Long.valueOf(schedulerConfig.c(transportContext.d(), E0, i2)), Long.valueOf(E0), Integer.valueOf(i2)};
+
+== com/google/android/gms/fido/fido2/api/common/zzh.java:54
+   51: JSONObject jSONObject2 = new JSONObject();
+   52: byte[] bArr = this.f35224c;
+   53: if (bArr != null) {
+>> 54: jSONObject2.put("first", Base64.encodeToString(Arrays.copyOfRange(bArr, 0, 31), 11));
+   55: if (bArr.length == 64) {
+   56: jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(bArr, 32, 64), 11));
+   57: }
+
+== com/google/android/gms/fido/fido2/api/common/zzh.java:56
+   53: if (bArr != null) {
+   54: jSONObject2.put("first", Base64.encodeToString(Arrays.copyOfRange(bArr, 0, 31), 11));
+   55: if (bArr.length == 64) {
+>> 56: jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(bArr, 32, 64), 11));
+   57: }
+   58: }
+   59: jSONObject.put("results", jSONObject2);
+
+== com/google/android/gms/fido/fido2/api/common/PublicKeyCredential.java:102
+   99: JSONObject jSONObject2 = new JSONObject();
+   100: byte[] bArr = this.f35164d;
+   101: if (bArr != null && bArr.length > 0) {
+>> 102: jSONObject2.put("rawId", Base64.encodeToString(bArr, 11));
+   103: }
+   104: String str = this.f35167j;
+   105: if (str != null) {
+
+== com/google/android/gms/fido/fido2/api/common/AuthenticatorAssertionResponse.java:84
+   81: jSONObject.put(InAppPurchaseMetaData.KEY_SIGNATURE, Base64Utils.a(this.f));
+   82: byte[] bArr = this.f35123g;
+   83: if (bArr != null) {
+>> 84: jSONObject.put("userHandle", Base64.encodeToString(bArr, 11));
+   85: }
+   86: return jSONObject;
+   87: } catch (JSONException e) {
+
+== com/google/android/gms/fido/u2f/api/common/RegisteredKey.java:87
+   84: KeyHandle keyHandle = this.f35271b;
+   85: try {
+   86: JSONObject jSONObject = new JSONObject();
+>> 87: jSONObject.put("keyHandle", Base64.encodeToString(keyHandle.f35255c, 11));
+   88: ProtocolVersion protocolVersion = keyHandle.f35256d;
+   89: if (protocolVersion != ProtocolVersion.UNKNOWN) {
+   90: jSONObject.put("version", protocolVersion.f35259b);
+
+== com/google/android/gms/fido/u2f/api/common/KeyHandle.java:81
+   78: List list = this.f;
+   79: String obj = list == null ? "null" : list.toString();
+   80: byte[] bArr = this.f35255c;
+>> 81: StringBuilder q2 = w0.q("{keyHandle: ", bArr == null ? null : Base64.encodeToString(bArr, 0), ", version: ");
+   82: q2.append(this.f35256d);
+   83: q2.append(", transports: ");
+   84: q2.append(obj);
+
+== com/google/android/gms/common/util/Base64Utils.java:16
+   13: if (bArr == null) {
+   14: return null;
+   15: }
+>> 16: return Base64.encodeToString(bArr, 11);
+   17: }
+   18: }
+
+== com/google/android/gms/common/server/response/FastJsonResponse.java:225
+   222: switch (field.f) {
+   223: case 8:
+   224: sb2.append("\"");
+>> 225: sb2.append(Base64.encodeToString((byte[]) zaD, 0));
+   226: sb2.append("\"");
+   227: break;
+   228: case 9:
+
+== com/google/android/gms/common/server/response/FastJsonResponse.java:230
+   227: break;
+   228: case 9:
+   229: sb2.append("\"");
+>> 230: sb2.append(Base64.encodeToString((byte[]) zaD, 10));
+   231: sb2.append("\"");
+   232: break;
+   233: case 10:
+
+== com/google/android/gms/common/server/response/SafeParcelResponse.java:353
+   350: case 8:
+   351: byte[] c2 = SafeParcelReader.c(readInt, parcel);
+   352: sb2.append("\"");
+>> 353: sb2.append(c2 != null ? Base64.encodeToString(c2, 0) : null);
+   354: sb2.append("\"");
+   355: break;
+   356: case 9:
+
+== com/google/android/gms/common/server/response/SafeParcelResponse.java:359
+   356: case 9:
+   357: byte[] c10 = SafeParcelReader.c(readInt, parcel);
+   358: sb2.append("\"");
+>> 359: sb2.append(c10 != null ? Base64.encodeToString(c10, 10) : null);
+   360: sb2.append("\"");
+   361: break;
+   362: case 10:
+
+== com/google/android/gms/common/server/response/SafeParcelResponse.java:427
+   424: case 8:
+   425: sb2.append("\"");
+   426: byte[] bArr = (byte[]) obj;
+>> 427: sb2.append(bArr != null ? Base64.encodeToString(bArr, 0) : null);
+   428: sb2.append("\"");
+   429: return;
+   430: case 9:
+
+== com/google/android/gms/common/server/response/SafeParcelResponse.java:433
+   430: case 9:
+   431: sb2.append("\"");
+   432: byte[] bArr2 = (byte[]) obj;
+>> 433: sb2.append(bArr2 != null ? Base64.encodeToString(bArr2, 10) : null);
+   434: sb2.append("\"");
+   435: return;
+   436: case 10:
+
+== com/google/android/gms/internal/pal/zzbb.java:20
+   17: @Override // com.google.android.gms.internal.pal.zzba
+   18: public final String zza(String str) throws NonceLoaderException {
+   19: try {
+>> 20: return Base64.encodeToString(this.zza.zza(str.getBytes("UTF-8"), new byte[0]), 10);
+   21: } catch (UnsupportedEncodingException | IllegalArgumentException | GeneralSecurityException e) {
+   22: Log.e("NonceGenerator", "Failed to encrypt the string.", e);
+   23: throw new NonceLoaderException(204, e);
+
+== com/google/android/gms/internal/pal/zzbj.java:8
+   5: /* loaded from: classes5.dex */
+   6: public final class zzbj {
+   7: public static String zza(byte[] bArr, boolean z2) {
+>> 8: return Base64.encodeToString(bArr, true != z2 ? 2 : 11);
+   9: }
+   10: 
+   11: public static byte[] zzb(String str, boolean z2) throws IllegalArgumentException {
+
+== com/google/android/gms/internal/pal/zzbi.java:33
+   30: ObjectOutputStream objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
+   31: objectOutputStream.writeObject(zzb());
+   32: objectOutputStream.close();
+>> 33: return Base64.encodeToString(byteArrayOutputStream.toByteArray(), 0);
+   34: } catch (IOException unused) {
+   35: return null;
+   36: }
+
+== com/google/android/gms/internal/consent_sdk/zzca.java:194
+   191: applicationIcon.draw(canvas);
+   192: ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+   193: createBitmap.compress(Bitmap.CompressFormat.PNG, 100, byteArrayOutputStream);
+>> 194: concat = "data:image/png;base64,".concat(String.valueOf(Base64.encodeToString(byteArrayOutputStream.toByteArray(), 2)));
+   195: }
+   196: jSONObject.put("app_icon", concat);
+   197: JSONObject jSONObject2 = new JSONObject();
+
+== com/google/android/gms/internal/measurement/zzjh.java:84
+   81: sb2.append(this.zzf);
+   82: sb2.append(", ");
+   83: byte[] bArr = this.zzb;
+>> 84: sb2.append(bArr == null ? "null" : Base64.encodeToString(bArr, 3));
+   85: sb2.append(", ");
+   86: return n0.i(sb2, this.zzg, ')');
+   87: }
+
+== com/google/android/gms/internal/measurement/zzjl.java:97
+   94: }
+   95: sb2.append("'");
+   96: Preconditions.i(bArr2);
+>> 97: sb2.append(Base64.encodeToString(bArr2, 3));
+   98: sb2.append("'");
+   99: i2++;
+   100: z2 = false;
+
+== com/google/android/gms/internal/measurement/zzjl.java:126
+   123: HashSet hashSet = new HashSet(Maps.c(length));
+   124: for (byte[] bArr2 : bArr) {
+   125: Preconditions.i(bArr2);
+>> 126: hashSet.add(Base64.encodeToString(bArr2, 3));
+   127: }
+   128: return hashSet;
+   129: }
+
+== com/google/android/gms/internal/measurement/zzjl.java:175
+   172: m2.append("null");
+   173: } else {
+   174: m2.append("'");
+>> 175: m2.append(Base64.encodeToString(bArr, 3));
+   176: m2.append("'");
+   177: }
+   178: m2.append(", ");
+
+== com/google/android/gms/internal/measurement/zzjo.java:343
+   340: sb2.append("'");
+   341: byte[] bArr = this.zzf;
+   342: Preconditions.i(bArr);
+>> 343: sb2.append(Base64.encodeToString(bArr, 3));
+   344: sb2.append("'");
+   345: }
+   346: sb2.append(", ");
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzaai.java:55
+   52: }
+   53: if (!TextUtils.isEmpty(this.zza.zzd())) {
+   54: byte[] bytes = "redacted".getBytes();
+>> 55: Preconditions.f(bytes != null ? Base64.encodeToString(bytes, 0) : null);
+   56: }
+   57: if (this.zza.zzi("delete_passkey")) {
+   58: this.zzb.zza(zzah.zzg());
+
+== com/google/android/gms/internal/p002firebaseauthapi/zzafo.java:114
+   111: try {
+   112: MessageDigest messageDigest = MessageDigest.getInstance(Constants.SHA256);
+   113: messageDigest.update(h.getBytes(StandardCharsets.UTF_8));
+>> 114: String substring = Base64.encodeToString(Arrays.copyOf(messageDigest.digest(), 9), 3).substring(0, 11);
+   115: zza.a("Package: " + str + " -- Hash: " + substring, new Object[0]);
+   116: return substring;
+   117: } catch (NoSuchAlgorithmException e) {
+
+== com/google/android/gms/internal/p000authapi/zbaw.java:13
+   10: public static String zba() {
+   11: byte[] bArr = new byte[16];
+   12: zba.nextBytes(bArr);
+>> 13: return Base64.encodeToString(bArr, 11);
+   14: }
+   15: }
+
+== com/google/android/gms/internal/ads/zzffv.java:30
+   27: com.google.android.gms.ads.internal.util.zze.zza("Failed to generate key".concat(e.toString()));
+   28: com.google.android.gms.ads.internal.zzu.zzo().zzw(e, "CryptoUtils.generateKey");
+   29: }
+>> 30: String encodeToString = Base64.encodeToString(zzt.zzb().zzA(), 11);
+   31: zzt.zzc();
+   32: return encodeToString;
+   33: }
+
+== com/google/android/gms/internal/ads/zzfpu.java:38
+   35: zzasv zza = zzasw.zza();
+   36: zza.zzc(5);
+   37: zza.zza(zzgwm.zzv(bArr, 0, bArr.length));
+>> 38: return Base64.encodeToString(((zzasw) zza.zzbr()).zzaV(), 11);
+   39: }
+   40: 
+   41: @Nullable
+
+== com/google/android/gms/internal/ads/zznt.java:71
+   68: public static String zzn() {
+   69: byte[] bArr = new byte[12];
+   70: zzb.nextBytes(bArr);
+>> 71: return Base64.encodeToString(bArr, 10);
+   72: }
+   73: 
+   74: private final void zzo(zzns zznsVar) {
+
+== com/google/android/gms/internal/ads/zzdus.java:70
+   67: drawable.draw(new Canvas(createBitmap));
+   68: ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+   69: createBitmap.compress(Bitmap.CompressFormat.PNG, 100, byteArrayOutputStream);
+>> 70: encodeToString = Base64.encodeToString(byteArrayOutputStream.toByteArray(), 2);
+   71: }
+   72: this.zze = encodeToString;
+   73: }
+
+== com/google/android/gms/internal/ads/zzbav.java:31
+   28: StringBuilder sb2;
+   29: String zzah = this.zzb.zzah();
+   30: long elapsedRealtime = com.google.android.gms.ads.internal.zzu.zzB().elapsedRealtime();
+>> 31: String encodeToString = Base64.encodeToString(this.zzb.zzbr().zzaV(), 3);
+   32: sb2 = new StringBuilder("id=");
+   33: sb2.append(zzah);
+   34: sb2.append(",timestamp=");
+
+== com/google/android/gms/internal/ads/zzfub.java:14
+   11: try {
+   12: MessageDigest messageDigest = MessageDigest.getInstance(Constants.SHA256);
+   13: messageDigest.update(bArr);
+>> 14: return Base64.encodeToString(messageDigest.digest(), 11);
+   15: } catch (NoSuchAlgorithmException unused) {
+   16: return "";
+   17: }
+
+== com/google/android/gms/internal/ads/zzdme.java:260
+   257: }
+   258: });
+   259: if (((Boolean) com.google.android.gms.ads.internal.client.zzba.zzc().zza(zzbbw.zzeE)).booleanValue()) {
+>> 260: zza.loadData(Base64.encodeToString(str.getBytes(), 1), "text/html", "base64");
+   261: } else {
+   262: zza.loadData(str, "text/html", "UTF-8");
+   263: }
+
+== com/google/android/gms/internal/ads/zzasz.java:8
+   5: /* loaded from: classes5.dex */
+   6: public final class zzasz {
+   7: public static String zza(byte[] bArr, boolean z2) {
+>> 8: return Base64.encodeToString(bArr, true != z2 ? 2 : 11);
+   9: }
+   10: 
+   11: public static byte[] zzb(String str, boolean z2) throws IllegalArgumentException {
+
+== com/google/android/gms/internal/ads/zzfpa.java:89
+   86: ByteBuffer wrap = ByteBuffer.wrap(bArr);
+   87: wrap.putLong(fromString.getMostSignificantBits());
+   88: wrap.putLong(fromString.getLeastSignificantBits());
+>> 89: id2 = Base64.encodeToString(bArr, 11);
+   90: }
+   91: if (id2 != null) {
+   92: zza.zzs(id2);
+
+== com/google/android/gms/internal/ads/zzasy.java:33
+   30: ObjectOutputStream objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
+   31: objectOutputStream.writeObject(zzb());
+   32: objectOutputStream.close();
+>> 33: return Base64.encodeToString(byteArrayOutputStream.toByteArray(), 0);
+   34: } catch (IOException unused) {
+   35: return null;
+   36: }
+
+== com/google/android/gms/ads/internal/util/client/zzl.java:49
+   46: jsonWriter.endObject();
+   47: zzr(jsonWriter, map);
+   48: if (bArr != null) {
+>> 49: jsonWriter.name("body").value(Base64.encodeToString(bArr, 0));
+   50: }
+   51: jsonWriter.endObject();
+   52: }
+
+== com/google/android/gms/ads/internal/util/client/zzl.java:258
+   255: jsonWriter.name("params").beginObject();
+   256: byte[] bArr2 = bArr;
+   257: int length = bArr2.length;
+>> 258: String encodeToString = Base64.encodeToString(bArr2, 0);
+   259: if (length < 10000) {
+   260: jsonWriter.name("body").value(encodeToString);
+   261: } else {
+
+== com/google/android/exoplayer2/analytics/n.java:12
+   9: public final Object get() {
+   10: byte[] bArr = new byte[12];
+   11: DefaultPlaybackSessionManager.f29252j.nextBytes(bArr);
+>> 12: return Base64.encodeToString(bArr, 10);
+   13: }
+   14: }
+
+== com/google/android/exoplayer2/source/rtsp/RtspAuthenticationInfo.java:47
+   44: if (i10 == 1) {
+   45: String str4 = rtspAuthUserInfo.f31881a + ":" + rtspAuthUserInfo.f31882b;
+   46: Pattern pattern = RtspMessageUtil.f31876a;
+>> 47: String encodeToString = Base64.encodeToString(str4.getBytes(RtspMessageChannel.f31861i), 0);
+   48: int i11 = Util.f33110a;
+   49: Locale locale = Locale.US;
+   50: return w0.l("Basic ", encodeToString);
+
+== com/google/firebase/encoders/json/JsonValueObjectEncoderContext.java:182
+   179: }
+   180: if (obj instanceof byte[]) {
+   181: j();
+>> 182: jsonWriter.value(Base64.encodeToString((byte[]) obj, 2));
+   183: return this;
+   184: }
+   185: jsonWriter.beginArray();
+
+== com/google/firebase/installations/local/IidStore.java:115
+   112: try {
+   113: byte[] digest = MessageDigest.getInstance("SHA1").digest(publicKey.getEncoded());
+   114: digest[0] = (byte) (((digest[0] & 15) + 112) & 255);
+>> 115: str = Base64.encodeToString(digest, 0, 8, 11);
+   116: } catch (NoSuchAlgorithmException unused) {
+   117: Log.w("ContentValues", "Unexpected error, device missing required algorithms");
+   118: }
+
+== com/google/firebase/auth/internal/GenericIdpActivity.java:289
+   286: zzaijVar.writeToParcel(obtain2, 0);
+   287: byte[] marshall2 = obtain2.marshall();
+   288: obtain2.recycle();
+>> 289: edit2.putString("verifyAssertionRequest", marshall2 != null ? Base64.encodeToString(marshall2, 10) : null);
+   290: edit2.putString("operation", str6);
+   291: edit2.putString("tenantId", str5);
+   292: DefaultClock.f34991a.getClass();
+
+== com/google/firebase/auth/internal/zzce.java:121
+   118: } else {
+   119: try {
+   120: synchronized (zzmyVar) {
+>> 121: encodeToString = Base64.encodeToString(((com.google.android.gms.internal.p002firebaseauthapi.zzbm) a10.f40634b.zza().zza(zzje.zza(), com.google.android.gms.internal.p002firebaseauthapi.zzbm.class)).zzb(str2.getBytes(StandardCharsets.UTF_8), null), 2);
+   122: }
+   123: str3 = encodeToString;
+   124: } catch (GeneralSecurityException e) {
+
+== com/google/firebase/auth/internal/zzs.java:67
+   64: synchronized (this.f40671b) {
+   65: this.f40671b.zza().zzb().zza(zza);
+   66: }
+>> 67: return Base64.encodeToString(byteArrayOutputStream.toByteArray(), 8);
+   68: } catch (IOException | GeneralSecurityException e) {
+   69: j0.p("Exception encountered when attempting to get Public Key:\n", e.getMessage(), "FirebearCryptoHelper");
+   70: return null;
+
+== com/google/firebase/crashlytics/internal/common/CrashlyticsController.java:355
+   352: Logger logger = Logger.f40886b;
+   353: if (string != null) {
+   354: logger.a(3);
+>> 355: return Base64.encodeToString(string.getBytes(f40927t), 0);
+   356: }
+   357: ClassLoader classLoader = getClass().getClassLoader();
+   358: if (classLoader == null) {
+
+== com/google/firebase/crashlytics/internal/common/CrashlyticsController.java:381
+   378: if (read == -1) {
+   379: byte[] byteArray = byteArrayOutputStream.toByteArray();
+   380: byteArrayOutputStream.close();
+>> 381: String encodeToString = Base64.encodeToString(byteArray, 0);
+   382: resourceAsStream.close();
+   383: return encodeToString;
+   384: }
+
+== com/google/ads/interactivemedia/v3/internal/zzpp.java:90
+   87: ByteBuffer wrap = ByteBuffer.wrap(bArr);
+   88: wrap.putLong(fromString.getMostSignificantBits());
+   89: wrap.putLong(fromString.getLeastSignificantBits());
+>> 90: id2 = Base64.encodeToString(bArr, 11);
+   91: }
+   92: if (id2 != null) {
+   93: zza.zzs(id2);
+
+== com/google/ads/interactivemedia/v3/internal/zzpz.java:38
+   35: zzbo zza = zzbp.zza();
+   36: zza.zzc(5);
+   37: zza.zza(zzadr.zzs(bArr, 0, bArr.length));
+>> 38: return Base64.encodeToString(((zzbp) zza.zzak()).zzav(), 11);
+   39: }
+   40: 
+   41: @Nullable
+
+== com/google/ads/interactivemedia/v3/internal/zzia.java:8
+   5: /* loaded from: classes4.dex */
+   6: public final class zzia {
+   7: public static String zza(byte[] bArr, boolean z2) {
+>> 8: return Base64.encodeToString(bArr, true != z2 ? 2 : 11);
+   9: }
+   10: 
+   11: public static byte[] zzb(String str, boolean z2) throws IllegalArgumentException {
+
+== com/google/ads/interactivemedia/v3/internal/zzet.java:21
+   18: getSettings().setSupportMultipleWindows(true);
+   19: setWebChromeClient(new zzes(this, context, zzhyVar, list));
+   20: if (companionData.type() == com.google.ads.interactivemedia.v3.impl.data.zzav.Html) {
+>> 21: loadData(Base64.encodeToString(companionData.src().getBytes(), 1), "text/html", "base64");
+   22: } else {
+   23: if (companionData.type() != com.google.ads.interactivemedia.v3.impl.data.zzav.IFrame) {
+   24: throw new IllegalArgumentException(l0.l("Companion type ", String.valueOf(companionData.type()), " is not valid for a CompanionWebView"));
+
+== com/google/ads/interactivemedia/v3/internal/zzhz.java:33
+   30: ObjectOutputStream objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
+   31: objectOutputStream.writeObject(zzb());
+   32: objectOutputStream.close();
+>> 33: return Base64.encodeToString(byteArrayOutputStream.toByteArray(), 0);
+   34: } catch (IOException unused) {
+   35: return null;
+   36: }
+
+== com/ironsource/Z9.java:60
+   57: return "";
+   58: }
+   59: try {
+>> 60: return Base64.encodeToString(a(str.getBytes("UTF-8"), a(str2)), 0).replaceAll(System.getProperty("line.separator"), "");
+   61: } catch (Exception e) {
+   62: C4089k4.d().a(e);
+   63: IronLog.INTERNAL.error("exception on string encryption error: " + e.getMessage());
+
+== com/ironsource/AbstractC4053i3.java:353
+   350: }
+   351: if (this.n) {
+   352: try {
+>> 353: a12 = Base64.encodeToString(Q9.a(a12, this.f51097o), 0);
+   354: } catch (Exception e2) {
+   355: C4089k4.d().a(e2);
+   356: }
+
+== com/ironsource/C4236s8.java:15
+   12: @Override // com.ironsource.C7
+   13: public String a(Map<String, Object> map) {
+   14: try {
+>> 15: return "data=" + Base64.encodeToString(new JSONObject().put(C4359z5.R, C4359z5.S).put("data", new JSONObject(map)).toString().getBytes(), 2);
+   16: } catch (JSONException e) {
+   17: C4089k4.d().a(e);
+   18: IronLog.INTERNAL.error(e.toString());
+
+== com/ironsource/K6.java:19
+   16: }
+   17: 
+   18: public static String b(String str) {
+>> 19: return Base64.encodeToString(str.getBytes(), 10);
+   20: }
+   21: }
+
+== com/ironsource/I9.java:152
+   149: IvParameterSpec ivParameterSpec = new IvParameterSpec(bArr2);
+   150: Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+   151: cipher.init(1, d10, ivParameterSpec);
+>> 152: return Base64.encodeToString(cipher.doFinal(bArr), 0).replaceAll(System.getProperty("line.separator"), "");
+   153: } catch (Exception e) {
+   154: C4089k4.d().a(e);
+   155: IronLog.INTERNAL.error(e.toString());
+
+== com/fyber/inneractive/sdk/network/h0.java:26
+   23: if (a10 != 0) {
+   24: ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+   25: a10.compress(Bitmap.CompressFormat.PNG, 100, byteArrayOutputStream);
+>> 26: String encodeToString = Base64.encodeToString(byteArrayOutputStream.toByteArray(), 0);
+   27: b0Var.f25650a = a10;
+   28: b0Var.f25651b = encodeToString;
+   29: }
+
+== com/fyber/inneractive/sdk/network/m0.java:53
+   50: InputStream inputStream = jVar.f25699c;
+   51: List<String> list = map != null ? map.get("Content-Type") : null;
+   52: String str = list != null ? list.get(0) : null;
+>> 53: String encodeToString = Base64.encodeToString(com.fyber.inneractive.sdk.util.u.a(inputStream), 0);
+   54: if (str == null) {
+   55: str = "image/png";
+   56: }
+
+== com/fyber/inneractive/sdk/bidder/a.java:372
+   369: bVar20.c();
+   370: ((TokenParametersOuterClass$TokenParameters) bVar20.f27436b).setChildMode(a35);
+   371: }
+>> 372: this.e.set(Base64.encodeToString(((TokenParametersOuterClass$TokenParameters) this.f24968a.a()).toByteArray(), 2));
+   373: this.f.set(false);
+   374: }
+   375: }
+
+== com/fyber/inneractive/sdk/cache/b.java:27
+   24: if (bitmap2 != null) {
+   25: ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+   26: bitmap2.compress(Bitmap.CompressFormat.PNG, 100, byteArrayOutputStream);
+>> 27: p.f27810a.getSharedPreferences("IAConfigurationPreferences", 0).edit().putString("dt.dynamic.icon.data", Base64.encodeToString(byteArrayOutputStream.toByteArray(), 0)).apply();
+   28: }
+   29: }
+   30: 
+
+== com/adcolony/sdk/a.java:123
+   120: byte[] b10 = new a2("sa01", "", "{\"origin_store\":\"google\",\"app_id\":\",\"bundle_id\":\",\"os_name\":\"android\",\"zone_ids\":[\"],\"carrier_name\":\",\"screen_width\":,\"screen_height\":,\"device_type\":\"phonetablet\",\"locale_language_code\":\",\"ln\":\",\"locale_country_code\":\",\"locale\":
+   121: v1 v1Var2 = new v1();
+   122: v1Var2.e("a", "sa01");
+>> 123: v1Var2.e("b", Base64.encodeToString(b10, 0));
+   124: encodeToString = v1Var2.toString();
+   125: } catch (UnsupportedEncodingException | JSONException unused) {
+   126: encodeToString = Base64.encodeToString(bytes, 0);
+
+== com/adcolony/sdk/a.java:126
+   123: v1Var2.e("b", Base64.encodeToString(b10, 0));
+   124: encodeToString = v1Var2.toString();
+   125: } catch (UnsupportedEncodingException | JSONException unused) {
+>> 126: encodeToString = Base64.encodeToString(bytes, 0);
+   127: }
+   128: } else {
+   129: encodeToString = Base64.encodeToString(bytes, 0);
+
+== com/adcolony/sdk/a.java:129
+   126: encodeToString = Base64.encodeToString(bytes, 0);
+   127: }
+   128: } else {
+>> 129: encodeToString = Base64.encodeToString(bytes, 0);
+   130: }
+   131: z4.p(new RunnableC0066a(encodeToString));
+   132: }
+
+== com/unity3d/ads/core/extensions/ProtobufExtensionsKt.java:36
+   33: @NotNull
+   34: public static final String toBase64(@NotNull ByteString byteString, boolean z2) {
+   35: Intrinsics.checkNotNullParameter(byteString, "<this>");
+>> 36: String encodeToString = Base64.encodeToString(byteString.toByteArray(), z2 ? 10 : 2);
+   37: Intrinsics.checkNotNullExpressionValue(encodeToString, "encodeToString(this.toByteArray(), flag)");
+   38: return encodeToString;
+   39: }
+
+== com/unity3d/ads/core/domain/exposure/CommonAdViewerExposedFunctionsKt.java:219
+   216: @Nullable
+   217: /* renamed from: invoke, reason: avoid collision after fix types in other method */
+   218: public final Object invoke2(@NotNull Object[] objArr, @NotNull Continuation<Object> continuation) {
+>> 219: return Base64.encodeToString(DeviceInfoRepository.this.getAllowedPii().getValue().toByteArray(), 2);
+   220: }
+   221: };
+   222: }
+
+== com/unity3d/ads/adplayer/WebViewAdPlayer$onAllowedPiiChange$2.java:27
+   24: @Override // kotlin.jvm.functions.Function0
+   25: @NotNull
+   26: public final WebViewEvent invoke() {
+>> 27: String encodeToString = Base64.encodeToString(this.$value, 2);
+   28: Intrinsics.checkNotNullExpressionValue(encodeToString, "encodeToString(value, Base64.NO_WRAP)");
+   29: return new OnAllowedPiiChangeEvent(encodeToString);
+   30: }
+
+== com/unity3d/ads/adplayer/WebViewAdPlayer$sendPrivacyFsmChange$2.java:27
+   24: @Override // kotlin.jvm.functions.Function0
+   25: @NotNull
+   26: public final WebViewEvent invoke() {
+>> 27: String encodeToString = Base64.encodeToString(this.$value, 2);
+   28: Intrinsics.checkNotNullExpressionValue(encodeToString, "encodeToString(value, Base64.NO_WRAP)");
+   29: return new OnPrivacyFsmChangeEvent(encodeToString);
+   30: }
+
+== com/unity3d/ads/adplayer/WebViewAdPlayer$sendUserConsentChange$2.java:27
+   24: @Override // kotlin.jvm.functions.Function0
+   25: @NotNull
+   26: public final WebViewEvent invoke() {
+>> 27: String encodeToString = Base64.encodeToString(this.$value, 2);
+   28: Intrinsics.checkNotNullExpressionValue(encodeToString, "encodeToString(value, Base64.NO_WRAP)");
+   29: return new OnUserConsentChangeEvent(encodeToString);
+   30: }
+
+== com/unity3d/services/ads/token/NativeTokenGenerator.java:26
+   23: @Override // java.lang.Runnable
+   24: public void run() {
+   25: try {
+>> 26: String encodeToString = Base64.encodeToString(new DeviceInfoReaderCompressor(NativeTokenGenerator.this._deviceInfoReaderBuilder.build()).getDeviceData(), 2);
+   27: if (NativeTokenGenerator.this._prependStr == null || NativeTokenGenerator.this._prependStr.isEmpty()) {
+   28: iNativeTokenGeneratorListener.onReady(encodeToString);
+   29: } else {
+
+== com/unity3d/services/core/api/Cache.java:121
+   118: webViewCallback.error(CacheError.UNSUPPORTED_ENCODING, str, fileIdToFilename, str2);
+   119: return;
+   120: }
+>> 121: encodeToString = Base64.encodeToString(readFileBytes, 2);
+   122: }
+   123: webViewCallback.invoke(encodeToString);
+   124: } catch (IOException e) {
+
+== com/appodeal/consent/form/c.java:729
+   726: createBitmap.compress(Bitmap.CompressFormat.PNG, 50, byteArrayOutputStream);
+   727: byte[] byteArray = byteArrayOutputStream.toByteArray();
+   728: Intrinsics.checkNotNullExpressionValue(byteArray, "byteArrayOutputStream.toByteArray()");
+>> 729: String k = k0.k(m0.n("window.cmp.setApp('", obj, "', '", str, "', '"), "data:image/png;base64," + Base64.encodeToString(byteArray, 2), "')");
+   730: com.appodeal.consent.logger.a.a("[WebView] - setApp: " + k, null);
+   731: webView.evaluateJavascript(k, new h());
+   732: }
+
+== com/bytedance/sdk/component/a/z.java:82
+   79: public void a(String str, q qVar) {
+   80: if (qVar != null && !TextUtils.isEmpty(qVar.h)) {
+   81: String str2 = qVar.h;
+>> 82: a(str, k0.k(m0.n("javascript:(function(){   const iframe = document.querySelector(atob('", Base64.encodeToString(("iframe[src=\"" + str2 + "\"").getBytes(), 2), "'));   if (iframe && iframe.contentWindow) {        iframe.contentWindow.postMessage(", str, ", atob('"), Base64.encodeToString(str2.getBy
+   83: return;
+   84: }
+   85: super.a(str, qVar);
+
+== com/bytedance/sdk/component/e/a/a/a/f.java:9
+   6: /* loaded from: classes3.dex */
+   7: public class f {
+   8: public static String a(String str) {
+>> 9: return TextUtils.isEmpty(str) ? "" : Base64.encodeToString(str.getBytes(), 10);
+   10: }
+   11: 
+   12: public static String b(String str) {
+
+== com/bytedance/sdk/component/c/a.java:26
+   23: }
+   24: Cipher cipher = Cipher.getInstance(f19810a);
+   25: cipher.init(1, secretKeySpec);
+>> 26: return Base64.encodeToString(cipher.doFinal(str.getBytes(C4359z5.O)), 0);
+   27: } catch (Throwable th2) {
+   28: l.b(th2.getMessage());
+   29: return null;
+
+== com/bytedance/sdk/component/c/a.java:54
+   51: try {
+   52: Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+   53: cipher.init(1, secretKeySpec, new IvParameterSpec(str2.getBytes()));
+>> 54: return Base64.encodeToString(cipher.doFinal(str.getBytes(C4359z5.O)), 0);
+   55: } catch (Throwable th2) {
+   56: l.d(th2.getMessage());
+   57: return null;
+
+== com/facebook/FacebookSdk.java:301
+   298: if (signatureArr != null && signatureArr.length != 0) {
+   299: MessageDigest messageDigest = MessageDigest.getInstance(AndroidStaticDeviceInfoDataSource.ALGORITHM_SHA1);
+   300: messageDigest.update(packageInfo.signatures[0].toByteArray());
+>> 301: return Base64.encodeToString(messageDigest.digest(), 9);
+   302: }
+   303: } catch (PackageManager.NameNotFoundException | NoSuchAlgorithmException unused) {
+   304: }
+
+== com/facebook/AuthenticationTokenClaims.java:499
+   496: public final String toEnCodedString() {
+   497: byte[] bytes = toString().getBytes(Charsets.UTF_8);
+   498: Intrinsics.checkNotNullExpressionValue(bytes, "this as java.lang.String).getBytes(charset)");
+>> 499: String encodeToString = Base64.encodeToString(bytes, 8);
+   500: Intrinsics.checkNotNullExpressionValue(encodeToString, "encodeToString(claimsJso…Array(), Base64.URL_SAFE)");
+   501: return encodeToString;
+   502: }
+
+== com/facebook/AuthenticationTokenHeader.java:129
+   126: public final String toEnCodedString() {
+   127: byte[] bytes = toString().getBytes(Charsets.UTF_8);
+   128: Intrinsics.checkNotNullExpressionValue(bytes, "this as java.lang.String).getBytes(charset)");
+>> 129: String encodeToString = Base64.encodeToString(bytes, 0);
+   130: Intrinsics.checkNotNullExpressionValue(encodeToString, "encodeToString(claimsJso…eArray(), Base64.DEFAULT)");
+   131: return encodeToString;
+   132: }
+
+== com/facebook/appevents/codeless/ViewIndexer.java:165
+   162: view.draw(new Canvas(createBitmap));
+   163: ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+   164: createBitmap.compress(Bitmap.CompressFormat.JPEG, 10, byteArrayOutputStream);
+>> 165: String encodeToString = Base64.encodeToString(byteArrayOutputStream.toByteArray(), 2);
+   166: Intrinsics.checkNotNullExpressionValue(encodeToString, "encodeToString(outputStr…eArray(), Base64.NO_WRAP)");
+   167: return encodeToString;
+   168: }
+
+== com/facebook/appevents/codeless/internal/ViewHierarchy.java:623
+   620: }
+   621: ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+   622: bitmap.compress(Bitmap.CompressFormat.PNG, 100, byteArrayOutputStream);
+>> 623: json.put(ViewHierarchyConstants.ICON_BITMAP, Base64.encodeToString(byteArrayOutputStream.toByteArray(), 0));
+   624: }
+   625: } catch (JSONException e) {
+   626: Utility.logd(TAG, e);
+
+== com/facebook/login/PKCEUtil.java:64
+   61: Intrinsics.checkNotNullExpressionValue(bytes, "this as java.lang.String).getBytes(charset)");
+   62: MessageDigest messageDigest = MessageDigest.getInstance(Constants.SHA256);
+   63: messageDigest.update(bytes, 0, bytes.length);
+>> 64: String encodeToString = Base64.encodeToString(messageDigest.digest(), 11);
+   65: Intrinsics.checkNotNullExpressionValue(encodeToString, "{\n      // try to genera… or Base64.NO_WRAP)\n    }");
+   66: return encodeToString;
+   67: } catch (Exception e) {
+
+== com/facebook/gamingservices/model/CustomUpdateContent.java:139
+   136: }
+   137: ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+   138: bitmap.compress(Bitmap.CompressFormat.PNG, 100, byteArrayOutputStream);
+>> 139: return "data:image/png;base64," + Base64.encodeToString(byteArrayOutputStream.toByteArray(), 2);
+   140: }
+   141: 
+   142: @NotNull
+
+== com/facebook/ads/redexgen/core/C2665Pb.java:128
+   125: 
+   126: private void A0C() {
+   127: A0F(new PY(A0A(288, 22, 4), new String[]{this.A0I, A0A(1, 6, 67)}));
+>> 128: String replace = Base64.encodeToString(this.A0H.A04.toString().getBytes(), 0).replace(A0A(0, 1, Sdk.SDKError.Reason.JSON_ENCODE_ERROR_VALUE), A0A(0, 0, 35));
+   129: String assets = this.A0I;
+   130: A0F(new PY(A0A(310, 26, 76), new String[]{replace, assets}));
+   131: }
+
+== com/facebook/ads/redexgen/core/C2665Pb.java:283
+   280: }
+   281: 
+   282: public final void A0j(JSONObject jSONObject) {
+>> 283: A0F(new PY(A0A(336, 26, 54), new String[]{Base64.encodeToString(jSONObject.toString().getBytes(), 0).replace(A0A(0, 1, Sdk.SDKError.Reason.JSON_ENCODE_ERROR_VALUE), A0A(0, 0, 35)), this.A0I}));
+   284: }
+   285: 
+   286: public final boolean A0k() {
+
+== com/facebook/ads/redexgen/core/L2.java:127
+   124: }
+   125: 
+   126: private String A07(String str) {
+>> 127: return Base64.encodeToString(str.getBytes(), 0);
+   128: }
+   129: 
+   130: private void A09(C2938Zs c2938Zs, Uri uri) throws C2550Ko {
+
+== com/facebook/ads/redexgen/core/S7.java:70
+   67: public static String A01(byte[] bArr, String str) throws NoSuchAlgorithmException {
+   68: MessageDigest digest = MessageDigest.getInstance(str);
+   69: digest.reset();
+>> 70: return Base64.encodeToString(digest.digest(bArr), 0);
+   71: }
+   72: }
+
+== com/facebook/ads/redexgen/core/C3086cJ.java:87
+   84: view.draw(new Canvas(createBitmap));
+   85: ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+   86: createBitmap.compress(Bitmap.CompressFormat.JPEG, this.A0D.A0A(), byteArrayOutputStream);
+>> 87: return Base64.encodeToString(byteArrayOutputStream.toByteArray(), 0);
+   88: } catch (Exception unused) {
+   89: return A01;
+   90: }
+
+== com/facebook/ads/internal/util/common/FbValidationUtils.java:17
+   14: public static final String FB_PACKAGE = "com.facebook.katana";
+   15: 
+   16: private static String calculateSHA256Fingerprint(byte[] bArr) throws NoSuchAlgorithmException {
+>> 17: return Base64.encodeToString(MessageDigest.getInstance("SHA256").digest(bArr), 2);
+   18: }
+   19: 
+   20: public static String getSigningCertificate(@Nullable PackageInfo packageInfo) {
+
+== com/criteo/publisher/g0/b.java:335
+   332: return null;
+   333: }
+   334: try {
+>> 335: return b(b(Base64.encodeToString(str.getBytes(Charset.forName("UTF-8")), 2)));
+   336: } catch (UnsupportedEncodingException e) {
+   337: m.a((Throwable) e);
+   338: return null;
+
+== com/tapjoy/TapjoyConnectCore.java:690
+   687: if (!TextUtils.isEmpty(A)) {
+   688: TapjoyUtil.safePut(hashMap, TapjoyConstants.TJC_TOKEN_PARAM_USER_ID, A, true);
+   689: }
+>> 690: return Base64.encodeToString(TapjoyUtil.convertURLParams((Map<String, String>) hashMap, false).getBytes(), 2);
+   691: }
+   692: 
+   693: public static boolean h() {
+
+== com/tapjoy/internal/c7.java:165
+   162: }
+   163: 
+   164: public final void f() {
+>> 165: this.e.f60162g.a(Base64.encodeToString(g5.f60048d.a((b4<g5>) new g5(this.f59907c.f60119g, x8.e)), 2));
+   166: }
+   167: 
+   168: @Nullable
+
+== com/tapjoy/internal/c7.java:434
+   431: if (set != null) {
+   432: try {
+   433: if (!set.isEmpty()) {
+>> 434: this.e.f60177y.a(Base64.encodeToString(h5.f60071d.a((b4<h5>) new h5(new ArrayList(set), x8.e)), 2));
+   435: this.f59907c.A.clear();
+   436: this.f59907c.A.addAll(set);
+   437: }
+
+== com/inmobi/media/S3.java:125
+   122: 
+   123: public static final String a(js.e eVar) {
+   124: Intrinsics.checkNotNullParameter(eVar, "<this>");
+>> 125: String encodeToString = Base64.encodeToString(eVar.readByteArray(eVar.f68319c), 0);
+   126: Intrinsics.checkNotNullExpressionValue(encodeToString, "encodeToString(...)");
+   127: return encodeToString;
+   128: }
+
+== com/appsflyer/internal/AFe1sSDK.java:204
+   201: Intrinsics.checkNotNullExpressionValue(bytes, "");
+   202: byte[] digest = messageDigest.digest(bytes);
+   203: Intrinsics.checkNotNullExpressionValue(digest, "");
+>> 204: String encodeToString = Base64.encodeToString(digest, 2);
+   205: Intrinsics.checkNotNullExpressionValue(encodeToString, "");
+   206: String lowerCase = encodeToString.toLowerCase(Locale.ROOT);
+   207: Intrinsics.checkNotNullExpressionValue(lowerCase, "");
+
+== com/appsflyer/internal/AFf1uSDK.java:59
+   56: 
+   57: @Override // com.appsflyer.internal.AFe1dSDK
+   58: public final AFd1bSDK<String> AFInAppEventType(@NonNull String str) {
+>> 59: String encodeToString = Base64.encodeToString(this.afRDLog.valueOf(), 2);
+   60: AFLogger.afInfoLog("cached data: ".concat(String.valueOf(encodeToString)));
+   61: ((AFe1dSDK) this).AFLogger.values(this.afRDLog.afErrorLog, encodeToString);
+   62: return ((AFe1dSDK) this).afErrorLog.AFInAppEventType(this.afRDLog);
+
+== com/appsflyer/internal/AFd1mSDK.java:103
+   100: Charset charset = Charsets.UTF_8;
+   101: byte[] bytes = str4.getBytes(charset);
+   102: Intrinsics.checkNotNullExpressionValue(bytes, "");
+>> 103: sb4.append(Base64.encodeToString(bytes, 2));
+   104: sb4.append("\nhashName=");
+   105: String str5 = aFd1qSDK.values;
+   106: Intrinsics.checkNotNullParameter(str5, "");
+
+== com/appsflyer/internal/AFd1mSDK.java:109
+   106: Intrinsics.checkNotNullParameter(str5, "");
+   107: byte[] bytes2 = str5.getBytes(charset);
+   108: Intrinsics.checkNotNullExpressionValue(bytes2, "");
+>> 109: sb4.append(Base64.encodeToString(bytes2, 2));
+   110: sb4.append("\nstackTrace=");
+   111: String str6 = aFd1qSDK.valueOf;
+   112: Intrinsics.checkNotNullParameter(str6, "");
+
+== com/appsflyer/internal/AFd1mSDK.java:115
+   112: Intrinsics.checkNotNullParameter(str6, "");
+   113: byte[] bytes3 = str6.getBytes(charset);
+   114: Intrinsics.checkNotNullExpressionValue(bytes3, "");
+>> 115: sb4.append(Base64.encodeToString(bytes3, 2));
+   116: sb4.append("\nc=");
+   117: sb4.append(aFd1qSDK.AFInAppEventParameterName);
+   118: g.c(file2, sb4.toString(), charset);
+
+== com/vungle/ads/internal/util/q.java:21
+   18: Intrinsics.checkNotNullExpressionValue(bytes, "this as java.lang.String).getBytes(charset)");
+   19: gZIPOutputStream.write(bytes);
+   20: gZIPOutputStream.close();
+>> 21: String encodeToString = Base64.encodeToString(byteArrayOutputStream.toByteArray(), 2);
+   22: Intrinsics.checkNotNullExpressionValue(encodeToString, "encodeToString(compressed, Base64.NO_WRAP)");
+   23: bo.b.a(gZIPOutputStream, null);
+   24: bo.b.a(byteArrayOutputStream, null);
+
+== com/amazon/device/ads/DTBGDPREncoder.java:70
+   67: unsetBit(bArr, i2);
+   68: }
+   69: }
+>> 70: return Base64.encodeToString(bArr, 11).trim();
+   71: }
+   72: 
+   73: public static String getValidPaddedStringForInt(int i2, int i10) {
+
+== com/amazon/aps/shared/analytics/APSEvent.java:156
+   153: jSONObject.put("configVersion", this.configVersion);
+   154: jSONObject.put("otherDetails", l4);
+   155: jSONObject.put("exceptionDetails", this.exceptionLog);
+>> 156: str = Base64.encodeToString(jSONObject.toString().getBytes(), 0).replace("\n", "");
+   157: } catch (RuntimeException | JSONException e) {
+   158: Log.e("APSEvent", "Error in parsing the json .. ignoring : ", e);
+   159: }
+
+== io/bidmachine/p.java:365
+   362: return "";
+   363: }
+   364: try {
+>> 365: String encodeToString = Base64.encodeToString(createRequestTokenPayload.toByteArray(), 2);
+   366: sendSuccessEvent();
+   367: return encodeToString;
+   368: } catch (Exception e) {
+
+== io/bidmachine/o.java:56
+   53: public static void storeInitResponse(@NonNull Context context, @NonNull InitResponse initResponse) {
+   54: SharedPreferences sharedPreferences = getSharedPreferences(context);
+   55: try {
+>> 56: sharedPreferences.edit().putString(KEY_INIT_DATA, Base64.encodeToString(initResponse.toByteArray(), 0)).apply();
+   57: } catch (Exception unused) {
+   58: }
+   59: }
+
+== q1/b.java:222
+   219: }
+   220: byte[] byteArray = byteArrayOutputStream.toByteArray();
+   221: if (byteArray.length > 0) {
+>> 222: d.b(sVar, "fireReadFileSuccessEvent", str6, Base64.encodeToString(byteArray, 2));
+   223: } else {
+   224: d.a(sVar);
+   225: }
+
+== q1/b.java:269
+   266: if (d.c(sVar, string)) {
+   267: return;
+   268: }
+>> 269: d.b(sVar, "fireReadDefaultsSuccessEvent", str7, Base64.encodeToString(string.getBytes(), 2));
+   270: return;
+   271: } catch (Throwable th11) {
+   272: th11.printStackTrace();
+
+== androidx/credentials/webauthn/WebAuthnUtils.java:44
+   41: @NotNull
+   42: public final String b64Encode(@NotNull byte[] data) {
+   43: Intrinsics.checkNotNullParameter(data, "data");
+>> 44: String encodeToString = Base64.encodeToString(data, 11);
+   45: Intrinsics.checkNotNullExpressionValue(encodeToString, "encodeToString(data, Bas…_WRAP or Base64.URL_SAFE)");
+   46: return encodeToString;
+   47: }
+
+== androidx/credentials/playservices/controllers/CreatePublicKeyCredential/PublicKeyCredentialControllerUtility.java:226
+   223: @NotNull
+   224: public final String b64Encode(@NotNull byte[] data) {
+   225: Intrinsics.checkNotNullParameter(data, "data");
+>> 226: String encodeToString = Base64.encodeToString(data, 11);
+   227: Intrinsics.checkNotNullExpressionValue(encodeToString, "encodeToString(data, FLAGS)");
+   228: return encodeToString;
+   229: }
+
+== androidx/media3/exoplayer/analytics/DefaultPlaybackSessionManager.java:149
+   146: public static String generateDefaultSessionId() {
+   147: byte[] bArr = new byte[12];
+   148: RANDOM.nextBytes(bArr);
+>> 149: return Base64.encodeToString(bArr, 10);
+   150: }
+   151: 
+   152: /* JADX INFO: Access modifiers changed from: private */
+
+== androidx/core/provider/FontRequest.java:78
+   75: List<byte[]> list = this.mCertificates.get(i2);
+   76: for (int i10 = 0; i10 < list.size(); i10++) {
+   77: sb2.append(" \"");
+>> 78: sb2.append(Base64.encodeToString(list.get(i10), 0));
+   79: sb2.append("\"");
+   80: }
+   81: sb2.append(" ]");
+
+== va/c.java:507
+   504: java.lang.String r3 = "getBytes(...)"
+   505: kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r2, r3)     // Catch: java.io.UnsupportedEncodingException -> L2f
+   506: r3 = 2
+>> 507: java.lang.String r12 = android.util.Base64.encodeToString(r2, r3)     // Catch: java.io.UnsupportedEncodingException -> L2f
+   508: va.q r13 = new va.q     // Catch: java.io.UnsupportedEncodingException -> L2f
+   509: xa.b r6 = r1.f80006b     // Catch: java.io.UnsupportedEncodingException -> L2f
+   510: i9.f r7 = r1.f80005a     // Catch: java.io.UnsupportedEncodingException -> L2f

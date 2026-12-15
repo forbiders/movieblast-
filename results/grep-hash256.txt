@@ -1,0 +1,26 @@
+== q5/c.java:20
+   17: b10.a("packagename", "com.movieblast");
+   18: b10.d(Command.HTTP_HEADER_USER_AGENT, t8.c.f78943d);
+   19: b10.a(InAppPurchaseMetaData.KEY_SIGNATURE, EasyPlexApp.b());
+>> 20: b10.a("hash256", t8.a.a(EasyPlexApp.f57356g));
+   21: return chain.proceed(new Request(b10));
+   22: }
+   23: }
+
+== n5/b.java:612
+   609: private int f70539o0;
+   610: 
+   611: /* renamed from: o1, reason: collision with root package name */
+>> 612: @SerializedName("hash256")
+   613: @Expose
+   614: private int f70540o1;
+   615: 
+
+== n5/a.java:20
+   17: private boolean f70495b;
+   18: 
+   19: /* renamed from: c, reason: collision with root package name */
+>> 20: @SerializedName("hash256")
+   21: @Expose
+   22: private boolean f70496c;
+   23: 

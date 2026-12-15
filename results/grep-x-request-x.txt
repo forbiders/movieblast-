@@ -1,0 +1,8 @@
+== d8/a.java:42
+   39: try {
+   40: HashMap hashMap = new HashMap();
+   41: hashMap.put("Referer", c.f78949o);
+>> 42: hashMap.put("x-request-x", "com.movieblast");
+   43: CookieManager cookieManager = new CookieManager();
+   44: cookieManager.setCookiePolicy(CookiePolicy.ACCEPT_ORIGINAL_SERVER);
+   45: CookieHandler.setDefault(cookieManager);

@@ -1,0 +1,4 @@
+package=com.movieblast
+versionName=2.6
+versionCode=26
+appName=MovieBlast

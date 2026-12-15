@@ -1,0 +1,1090 @@
+xrefs=99
+
+== a6/e2.java:731
+   727: builder.show();
+   728: return;
+   729: }
+   730: if (aVar.q().get(0).y() != null && !aVar.q().get(0).y().isEmpty()) {
+>> 731: t8.c.f78949o = aVar.q().get(0).y();
+   732: }
+   733: if (aVar.q().get(0).G() != null && !aVar.q().get(0).G().isEmpty()) {
+   734: t8.c.f78950p = aVar.q().get(0).G();
+   735: }
+
+== a6/e2.java:734
+   730: if (aVar.q().get(0).y() != null && !aVar.q().get(0).y().isEmpty()) {
+   731: t8.c.f78949o = aVar.q().get(0).y();
+   732: }
+   733: if (aVar.q().get(0).G() != null && !aVar.q().get(0).G().isEmpty()) {
+>> 734: t8.c.f78950p = aVar.q().get(0).G();
+   735: }
+   736: if (aVar.q().get(0).u() == 1) {
+   737: Intent intent2 = new Intent(e2Var.A, (Class<?>) EmbedActivity.class);
+   738: intent2.putExtra("link", aVar.q().get(0).C());
+
+== a6/o2.java:50
+   46: e2.e eVar = (e2.e) this.f4170d;
+   47: eVar.getClass();
+   48: h5.a aVar = (h5.a) this.f;
+   49: if (aVar.q().get(i2).y() != null && !aVar.q().get(i2).y().isEmpty()) {
+>> 50: t8.c.f78949o = aVar.q().get(i2).y();
+   51: }
+   52: if (aVar.q().get(i2).G() != null && !aVar.q().get(i2).G().isEmpty()) {
+   53: t8.c.f78950p = aVar.q().get(i2).G();
+   54: }
+
+== a6/o2.java:53
+   49: if (aVar.q().get(i2).y() != null && !aVar.q().get(i2).y().isEmpty()) {
+   50: t8.c.f78949o = aVar.q().get(i2).y();
+   51: }
+   52: if (aVar.q().get(i2).G() != null && !aVar.q().get(i2).G().isEmpty()) {
+>> 53: t8.c.f78950p = aVar.q().get(i2).G();
+   54: }
+   55: int u2 = aVar.q().get(i2).u();
+   56: e2 e2Var = e2.this;
+   57: if (u2 != 1) {
+
+== c7/h.java:71
+   67: intent.setPackage("org.videolan.vlc");
+   68: intent.putExtra("title", t8.u.f78990j);
+   69: intent.putExtra("poster", ((Media) obj).q());
+   70: Bundle bundle = new Bundle();
+>> 71: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+   72: bundle.putString("Referer", t8.c.f78949o);
+   73: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   74: intent.putExtra("headers", bundle);
+   75: intent.putExtra("secure_uri", true);
+
+== c7/h.java:72
+   68: intent.putExtra("title", t8.u.f78990j);
+   69: intent.putExtra("poster", ((Media) obj).q());
+   70: Bundle bundle = new Bundle();
+   71: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+>> 72: bundle.putString("Referer", t8.c.f78949o);
+   73: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   74: intent.putExtra("headers", bundle);
+   75: intent.putExtra("secure_uri", true);
+   76: try {
+
+== c7/l1.java:57
+   53: final n2.a aVar = (n2.a) obj3;
+   54: aVar.getClass();
+   55: final Media media = (Media) obj2;
+   56: if (media.h0().get(0).a().get(0).q().get(i2).y() != null && !media.h0().get(0).a().get(0).q().get(i2).y().isEmpty()) {
+>> 57: t8.c.f78949o = media.h0().get(0).a().get(0).q().get(i2).y();
+   58: }
+   59: if (media.h0().get(0).a().get(0).q().get(i2).G() != null && !media.h0().get(0).a().get(0).q().get(i2).G().isEmpty()) {
+   60: t8.c.f78950p = media.h0().get(0).a().get(0).q().get(i2).G();
+   61: }
+
+== c7/l1.java:60
+   56: if (media.h0().get(0).a().get(0).q().get(i2).y() != null && !media.h0().get(0).a().get(0).q().get(i2).y().isEmpty()) {
+   57: t8.c.f78949o = media.h0().get(0).a().get(0).q().get(i2).y();
+   58: }
+   59: if (media.h0().get(0).a().get(0).q().get(i2).G() != null && !media.h0().get(0).a().get(0).q().get(i2).G().isEmpty()) {
+>> 60: t8.c.f78950p = media.h0().get(0).a().get(0).q().get(i2).G();
+   61: }
+   62: final String valueOf = String.valueOf(media.h0().get(0).b());
+   63: final Integer j10 = a6.i0.j(media.h0().get(0).a().get(0));
+   64: final String k = media.h0().get(0).a().get(0).k();
+
+== c7/l1.java:196
+   192: m.a.c cVar = (m.a.c) obj3;
+   193: cVar.getClass();
+   194: c5.b bVar2 = (c5.b) obj2;
+   195: if (bVar2.e().get(0).q().get(i2).y() != null && !bVar2.e().get(0).q().get(i2).y().isEmpty()) {
+>> 196: t8.c.f78949o = bVar2.e().get(0).q().get(i2).y();
+   197: }
+   198: if (bVar2.e().get(0).q().get(i2).G() != null && !bVar2.e().get(0).q().get(i2).G().isEmpty()) {
+   199: t8.c.f78950p = bVar2.e().get(0).q().get(i2).G();
+   200: }
+
+== c7/l1.java:199
+   195: if (bVar2.e().get(0).q().get(i2).y() != null && !bVar2.e().get(0).q().get(i2).y().isEmpty()) {
+   196: t8.c.f78949o = bVar2.e().get(0).q().get(i2).y();
+   197: }
+   198: if (bVar2.e().get(0).q().get(i2).G() != null && !bVar2.e().get(0).q().get(i2).G().isEmpty()) {
+>> 199: t8.c.f78950p = bVar2.e().get(0).q().get(i2).G();
+   200: }
+   201: int u2 = bVar2.e().get(0).q().get(i2).u();
+   202: m.a aVar2 = m.a.this;
+   203: if (u2 != 1) {
+
+== c7/n2.java:1465
+   1461: n2.a aVar = n2.a.this;
+   1462: aVar.getClass();
+   1463: Media media2 = media;
+   1464: if (media2.y0().get(i11).f() != null && !media2.y0().get(i11).f().isEmpty()) {
+>> 1465: t8.c.f78949o = media2.y0().get(i11).f();
+   1466: }
+   1467: if (media2.y0().get(i11).n() != null && !media2.y0().get(i11).n().isEmpty()) {
+   1468: t8.c.f78950p = media2.y0().get(i11).n();
+   1469: }
+
+== c7/n2.java:1468
+   1464: if (media2.y0().get(i11).f() != null && !media2.y0().get(i11).f().isEmpty()) {
+   1465: t8.c.f78949o = media2.y0().get(i11).f();
+   1466: }
+   1467: if (media2.y0().get(i11).n() != null && !media2.y0().get(i11).n().isEmpty()) {
+>> 1468: t8.c.f78950p = media2.y0().get(i11).n();
+   1469: }
+   1470: int d10 = media2.y0().get(i11).d();
+   1471: n2 n2Var2 = n2.this;
+   1472: if (d10 == 1) {
+
+== c7/n2.java:1539
+   1535: builder.show();
+   1536: return;
+   1537: }
+   1538: if (media.y0().get(0).f() != null && !media.y0().get(0).f().isEmpty()) {
+>> 1539: t8.c.f78949o = media.y0().get(0).f();
+   1540: }
+   1541: if (media.y0().get(0).n() != null && !media.y0().get(0).n().isEmpty()) {
+   1542: t8.c.f78950p = media.y0().get(0).n();
+   1543: }
+
+== c7/n2.java:1542
+   1538: if (media.y0().get(0).f() != null && !media.y0().get(0).f().isEmpty()) {
+   1539: t8.c.f78949o = media.y0().get(0).f();
+   1540: }
+   1541: if (media.y0().get(0).n() != null && !media.y0().get(0).n().isEmpty()) {
+>> 1542: t8.c.f78950p = media.y0().get(0).n();
+   1543: }
+   1544: if (media.y0().get(0).d() == 1) {
+   1545: Intent intent = new Intent(n2Var.f6910w, (Class<?>) EmbedActivity.class);
+   1546: intent.putExtra("link", media.y0().get(0).i());
+
+== c7/n2.java:1704
+   1700: builder.show();
+   1701: return;
+   1702: }
+   1703: if (media.h0().get(0).a().get(0).q().get(0).y() != null && !media.h0().get(0).a().get(0).q().get(0).y().isEmpty()) {
+>> 1704: t8.c.f78949o = media.h0().get(0).a().get(0).q().get(0).y();
+   1705: }
+   1706: if (media.h0().get(0).a().get(0).q().get(0).G() != null && !media.h0().get(0).a().get(0).q().get(0).G().isEmpty()) {
+   1707: t8.c.f78950p = media.h0().get(0).a().get(0).q().get(0).G();
+   1708: }
+
+== c7/n2.java:1707
+   1703: if (media.h0().get(0).a().get(0).q().get(0).y() != null && !media.h0().get(0).a().get(0).q().get(0).y().isEmpty()) {
+   1704: t8.c.f78949o = media.h0().get(0).a().get(0).q().get(0).y();
+   1705: }
+   1706: if (media.h0().get(0).a().get(0).q().get(0).G() != null && !media.h0().get(0).a().get(0).q().get(0).G().isEmpty()) {
+>> 1707: t8.c.f78950p = media.h0().get(0).a().get(0).q().get(0).G();
+   1708: }
+   1709: final String valueOf = String.valueOf(media.h0().get(0).b());
+   1710: final Integer j10 = a6.i0.j(media.h0().get(0).a().get(0));
+   1711: final String k = media.h0().get(0).a().get(0).k();
+
+== c7/n2.java:1871
+   1867: builder.show();
+   1868: return;
+   1869: }
+   1870: if (media.y0().get(0).f() != null && !media.y0().get(0).f().isEmpty()) {
+>> 1871: t8.c.f78949o = media.y0().get(0).f();
+   1872: }
+   1873: if (media.y0().get(0).n() != null && !media.y0().get(0).n().isEmpty()) {
+   1874: t8.c.f78950p = media.y0().get(0).n();
+   1875: }
+
+== c7/n2.java:1874
+   1870: if (media.y0().get(0).f() != null && !media.y0().get(0).f().isEmpty()) {
+   1871: t8.c.f78949o = media.y0().get(0).f();
+   1872: }
+   1873: if (media.y0().get(0).n() != null && !media.y0().get(0).n().isEmpty()) {
+>> 1874: t8.c.f78950p = media.y0().get(0).n();
+   1875: }
+   1876: if (media.y0().get(0).d() == 1) {
+   1877: r(media.y0().get(0).i());
+   1878: return;
+
+== c7/o.java:60
+   56: s sVar = (s) this.f6972c;
+   57: sVar.getClass();
+   58: c5.b bVar = (c5.b) this.f6973d;
+   59: if (bVar.e().get(0).q().get(i2).y() != null && !bVar.e().get(0).q().get(i2).y().isEmpty()) {
+>> 60: t8.c.f78949o = bVar.e().get(0).q().get(i2).y();
+   61: }
+   62: if (bVar.e().get(0).q().get(i2).G() != null && !bVar.e().get(0).q().get(i2).G().isEmpty()) {
+   63: t8.c.f78950p = bVar.e().get(0).q().get(i2).G();
+   64: }
+
+== c7/o.java:63
+   59: if (bVar.e().get(0).q().get(i2).y() != null && !bVar.e().get(0).q().get(i2).y().isEmpty()) {
+   60: t8.c.f78949o = bVar.e().get(0).q().get(i2).y();
+   61: }
+   62: if (bVar.e().get(0).q().get(i2).G() != null && !bVar.e().get(0).q().get(i2).G().isEmpty()) {
+>> 63: t8.c.f78950p = bVar.e().get(0).q().get(i2).G();
+   64: }
+   65: d.a aVar = sVar.f7080c;
+   66: d dVar = d.this;
+   67: LatestEpisodes latestEpisodes = (LatestEpisodes) this.f;
+
+== c7/p1.java:40
+   36: n2.a aVar = (n2.a) this.f7024c;
+   37: aVar.getClass();
+   38: Media media = (Media) this.f7025d;
+   39: if (media.y0().get(i2).f() != null && !media.y0().get(i2).f().isEmpty()) {
+>> 40: t8.c.f78949o = media.y0().get(i2).f();
+   41: }
+   42: if (media.y0().get(i2).n() != null && !media.y0().get(i2).n().isEmpty()) {
+   43: t8.c.f78950p = media.y0().get(i2).n();
+   44: }
+
+== c7/p1.java:43
+   39: if (media.y0().get(i2).f() != null && !media.y0().get(i2).f().isEmpty()) {
+   40: t8.c.f78949o = media.y0().get(i2).f();
+   41: }
+   42: if (media.y0().get(i2).n() != null && !media.y0().get(i2).n().isEmpty()) {
+>> 43: t8.c.f78950p = media.y0().get(i2).n();
+   44: }
+   45: if (media.y0().get(i2).d() != 1) {
+   46: CastSession castSession = (CastSession) this.f;
+   47: if (castSession != null && castSession.c()) {
+
+== c7/s.java:65
+   61: builder.show();
+   62: return;
+   63: }
+   64: if (latestEpisodes.F() != null && !latestEpisodes.F().isEmpty()) {
+>> 65: t8.c.f78949o = latestEpisodes.F();
+   66: }
+   67: if (latestEpisodes.V() != null && !latestEpisodes.V().isEmpty()) {
+   68: t8.c.f78950p = latestEpisodes.V();
+   69: }
+
+== c7/s.java:68
+   64: if (latestEpisodes.F() != null && !latestEpisodes.F().isEmpty()) {
+   65: t8.c.f78949o = latestEpisodes.F();
+   66: }
+   67: if (latestEpisodes.V() != null && !latestEpisodes.V().isEmpty()) {
+>> 68: t8.c.f78950p = latestEpisodes.V();
+   69: }
+   70: String J = latestEpisodes.J();
+   71: dVar.f6597w = latestEpisodes.D();
+   72: if (latestEpisodes.x().equals("1")) {
+
+== c7/t4.java:82
+   78: t4 t4Var = t4.this;
+   79: t4Var.getClass();
+   80: c5.b bVar3 = bVar2;
+   81: if (bVar3.e().get(0).q().get(i11).y() != null && !bVar3.e().get(0).q().get(i11).y().isEmpty()) {
+>> 82: t8.c.f78949o = bVar3.e().get(0).q().get(i11).y();
+   83: }
+   84: if (bVar3.e().get(0).q().get(i11).G() != null && !bVar3.e().get(0).q().get(i11).G().isEmpty()) {
+   85: t8.c.f78950p = bVar3.e().get(0).q().get(i11).G();
+   86: }
+
+== c7/t4.java:85
+   81: if (bVar3.e().get(0).q().get(i11).y() != null && !bVar3.e().get(0).q().get(i11).y().isEmpty()) {
+   82: t8.c.f78949o = bVar3.e().get(0).q().get(i11).y();
+   83: }
+   84: if (bVar3.e().get(0).q().get(i11).G() != null && !bVar3.e().get(0).q().get(i11).G().isEmpty()) {
+>> 85: t8.c.f78950p = bVar3.e().get(0).q().get(i11).G();
+   86: }
+   87: w4.a aVar2 = t4Var.f7124d;
+   88: w4 w4Var2 = w4.this;
+   89: LatestEpisodes latestEpisodes2 = latestEpisodes;
+
+== c7/t4.java:129
+   125: builder.show();
+   126: return;
+   127: }
+   128: if (latestEpisodes.F() != null && !latestEpisodes.F().isEmpty()) {
+>> 129: t8.c.f78949o = latestEpisodes.F();
+   130: }
+   131: if (latestEpisodes.V() != null && !latestEpisodes.V().isEmpty()) {
+   132: t8.c.f78950p = latestEpisodes.V();
+   133: }
+
+== c7/t4.java:132
+   128: if (latestEpisodes.F() != null && !latestEpisodes.F().isEmpty()) {
+   129: t8.c.f78949o = latestEpisodes.F();
+   130: }
+   131: if (latestEpisodes.V() != null && !latestEpisodes.V().isEmpty()) {
+>> 132: t8.c.f78950p = latestEpisodes.V();
+   133: }
+   134: w4Var.f7192v = latestEpisodes.D();
+   135: if (latestEpisodes.x().equals("1")) {
+   136: String J = latestEpisodes.J();
+
+== com/applovin/impl/qv.java:47
+   43: p7.c1 c1Var = (p7.c1) this.f12594c;
+   44: c1Var.getClass();
+   45: Media media = (Media) this.f12595d;
+   46: if (media.y0().get(i2).f() != null && !media.y0().get(i2).f().isEmpty()) {
+>> 47: t8.c.f78949o = media.y0().get(i2).f();
+   48: }
+   49: if (media.y0().get(i2).n() != null && !media.y0().get(i2).n().isEmpty()) {
+   50: t8.c.f78950p = media.y0().get(i2).n();
+   51: }
+
+== com/applovin/impl/qv.java:50
+   46: if (media.y0().get(i2).f() != null && !media.y0().get(i2).f().isEmpty()) {
+   47: t8.c.f78949o = media.y0().get(i2).f();
+   48: }
+   49: if (media.y0().get(i2).n() != null && !media.y0().get(i2).n().isEmpty()) {
+>> 50: t8.c.f78950p = media.y0().get(i2).n();
+   51: }
+   52: Iterator<Genre> it = media.G().iterator();
+   53: while (it.hasNext()) {
+   54: c1Var.f72848p = it.next().getName();
+
+== com/movieblast/ui/moviedetails/MovieDetailsActivity.java:793
+   789: MovieDetailsActivity movieDetailsActivity = MovieDetailsActivity.this;
+   790: movieDetailsActivity.getClass();
+   791: Media media2 = media;
+   792: if (media2.y0().get(i10).f() != null && !media2.y0().get(i10).f().isEmpty()) {
+>> 793: t8.c.f78949o = media2.y0().get(i10).f();
+   794: }
+   795: if (media2.y0().get(i10).n() != null && !media2.y0().get(i10).n().isEmpty()) {
+   796: t8.c.f78950p = media2.y0().get(i10).n();
+   797: }
+
+== com/movieblast/ui/moviedetails/MovieDetailsActivity.java:796
+   792: if (media2.y0().get(i10).f() != null && !media2.y0().get(i10).f().isEmpty()) {
+   793: t8.c.f78949o = media2.y0().get(i10).f();
+   794: }
+   795: if (media2.y0().get(i10).n() != null && !media2.y0().get(i10).n().isEmpty()) {
+>> 796: t8.c.f78950p = media2.y0().get(i10).n();
+   797: }
+   798: if (media2.y0().get(i10).d() == 1) {
+   799: String i12 = media2.y0().get(i10).i();
+   800: Intent intent2 = new Intent(movieDetailsActivity, (Class<?>) EmbedActivity.class);
+
+== com/movieblast/ui/moviedetails/MovieDetailsActivity.java:849
+   845: builder.show();
+   846: return;
+   847: }
+   848: if (media.y0().get(0).f() != null && !media.y0().get(0).f().isEmpty()) {
+>> 849: t8.c.f78949o = media.y0().get(0).f();
+   850: }
+   851: if (media.y0().get(0).n() != null && !media.y0().get(0).n().isEmpty()) {
+   852: t8.c.f78950p = media.y0().get(0).n();
+   853: }
+
+== com/movieblast/ui/moviedetails/MovieDetailsActivity.java:852
+   848: if (media.y0().get(0).f() != null && !media.y0().get(0).f().isEmpty()) {
+   849: t8.c.f78949o = media.y0().get(0).f();
+   850: }
+   851: if (media.y0().get(0).n() != null && !media.y0().get(0).n().isEmpty()) {
+>> 852: t8.c.f78950p = media.y0().get(0).n();
+   853: }
+   854: if (media.y0().get(0).d() == 1) {
+   855: String i10 = media.y0().get(0).i();
+   856: Intent intent2 = new Intent(this, (Class<?>) EmbedActivity.class);
+
+== com/movieblast/ui/streaming/StreamingetailsActivity.java:378
+   374: builder.show();
+   375: return;
+   376: }
+   377: if (media.y0().get(0).f() != null && !media.y0().get(0).f().isEmpty()) {
+>> 378: t8.c.f78949o = media.y0().get(0).f();
+   379: }
+   380: if (media.y0().get(0).n() != null && !media.y0().get(0).n().isEmpty()) {
+   381: t8.c.f78950p = media.y0().get(0).n();
+   382: }
+
+== com/movieblast/ui/streaming/StreamingetailsActivity.java:381
+   377: if (media.y0().get(0).f() != null && !media.y0().get(0).f().isEmpty()) {
+   378: t8.c.f78949o = media.y0().get(0).f();
+   379: }
+   380: if (media.y0().get(0).n() != null && !media.y0().get(0).n().isEmpty()) {
+>> 381: t8.c.f78950p = media.y0().get(0).n();
+   382: }
+   383: if (media.y0().get(0).d() == 1) {
+   384: String i10 = media.y0().get(0).i();
+   385: Intent intent = new Intent(this, (Class<?>) EmbedActivity.class);
+
+== com/movieblast/ui/streaming/m.java:51
+   47: StreamingetailsActivity streamingetailsActivity = (StreamingetailsActivity) obj2;
+   48: streamingetailsActivity.getClass();
+   49: Media media = (Media) obj;
+   50: if (media.y0().get(i2).f() != null && !media.y0().get(i2).f().isEmpty()) {
+>> 51: t8.c.f78949o = media.y0().get(i2).f();
+   52: }
+   53: if (media.y0().get(i2).n() != null && !media.y0().get(i2).n().isEmpty()) {
+   54: t8.c.f78950p = media.y0().get(i2).n();
+   55: }
+
+== com/movieblast/ui/streaming/m.java:54
+   50: if (media.y0().get(i2).f() != null && !media.y0().get(i2).f().isEmpty()) {
+   51: t8.c.f78949o = media.y0().get(i2).f();
+   52: }
+   53: if (media.y0().get(i2).n() != null && !media.y0().get(i2).n().isEmpty()) {
+>> 54: t8.c.f78950p = media.y0().get(i2).n();
+   55: }
+   56: if (media.y0().get(i2).d() != 1) {
+   57: CastSession castSession = streamingetailsActivity.B;
+   58: if (castSession != null && castSession.c()) {
+
+== d8/a.java:41
+   37: OkHttpDataSource.Factory factory;
+   38: synchronized (a.class) {
+   39: try {
+   40: HashMap hashMap = new HashMap();
+>> 41: hashMap.put("Referer", c.f78949o);
+   42: hashMap.put("x-request-x", "com.movieblast");
+   43: CookieManager cookieManager = new CookieManager();
+   44: cookieManager.setCookiePolicy(CookiePolicy.ACCEPT_ORIGINAL_SERVER);
+   45: CookieHandler.setDefault(cookieManager);
+
+== d8/a.java:64
+   60: builder.d(x5.c.a());
+   61: f63975c = new OkHttpClient(builder);
+   62: }
+   63: factory = new OkHttpDataSource.Factory(f63975c);
+>> 64: factory.f29816c = c.f78943d;
+   65: factory.a(hashMap);
+   66: } catch (Throwable th2) {
+   67: throw th2;
+   68: }
+
+== j7/h.java:126
+   122: if (addInitParams.f57707b == null) {
+   123: addInitParams.f57707b = str;
+   124: }
+   125: if (aVar.n() == null || aVar.n().isEmpty()) {
+>> 126: addInitParams.f = t8.c.f78943d;
+   127: } else if (addInitParams.f == null) {
+   128: addInitParams.f = aVar.n();
+   129: }
+   130: if (aVar.f() != null && !aVar.f().isEmpty() && addInitParams.f57710g == null) {
+
+== l8/a.java:124
+   120: m.a.d dVar = (m.a.d) this.f69203c;
+   121: dVar.getClass();
+   122: c5.b bVar5 = (c5.b) this.f69204d;
+   123: if (bVar5.e().get(0).q().get(i2).y() != null && !bVar5.e().get(0).q().get(i2).y().isEmpty()) {
+>> 124: t8.c.f78949o = bVar5.e().get(0).q().get(i2).y();
+   125: }
+   126: if (bVar5.e().get(0).q().get(i2).G() != null && !bVar5.e().get(0).q().get(i2).G().isEmpty()) {
+   127: t8.c.f78950p = bVar5.e().get(0).q().get(i2).G();
+   128: }
+
+== l8/a.java:127
+   123: if (bVar5.e().get(0).q().get(i2).y() != null && !bVar5.e().get(0).q().get(i2).y().isEmpty()) {
+   124: t8.c.f78949o = bVar5.e().get(0).q().get(i2).y();
+   125: }
+   126: if (bVar5.e().get(0).q().get(i2).G() != null && !bVar5.e().get(0).q().get(i2).G().isEmpty()) {
+>> 127: t8.c.f78950p = bVar5.e().get(0).q().get(i2).G();
+   128: }
+   129: int u3 = bVar5.e().get(0).q().get(i2).u();
+   130: m.a aVar2 = m.a.this;
+   131: if (u3 != 1) {
+
+== l8/k.java:285
+   281: if (addInitParams.f57711i == null) {
+   282: addInitParams.f57711i = "1";
+   283: }
+   284: if (bVar.G() == null || bVar.G().isEmpty()) {
+>> 285: addInitParams.f = t8.c.f78943d;
+   286: } else if (addInitParams.f == null) {
+   287: addInitParams.f = bVar.G();
+   288: }
+   289: if (bVar.y() != null && !bVar.y().isEmpty() && addInitParams.f57710g == null) {
+
+== l8/k.java:1199
+   1195: builder.show();
+   1196: return;
+   1197: }
+   1198: if (aVar.q().get(0).y() != null && !aVar.q().get(0).y().isEmpty()) {
+>> 1199: t8.c.f78949o = aVar.q().get(0).y();
+   1200: }
+   1201: if (aVar.q().get(0).G() != null && !aVar.q().get(0).G().isEmpty()) {
+   1202: t8.c.f78950p = aVar.q().get(0).G();
+   1203: }
+
+== l8/k.java:1202
+   1198: if (aVar.q().get(0).y() != null && !aVar.q().get(0).y().isEmpty()) {
+   1199: t8.c.f78949o = aVar.q().get(0).y();
+   1200: }
+   1201: if (aVar.q().get(0).G() != null && !aVar.q().get(0).G().isEmpty()) {
+>> 1202: t8.c.f78950p = aVar.q().get(0).G();
+   1203: }
+   1204: if (aVar.q().get(0).u() == 1) {
+   1205: Intent intent2 = new Intent(kVar.B, (Class<?>) EmbedActivity.class);
+   1206: intent2.putExtra("link", aVar.q().get(0).C());
+
+== l8/m.java:54
+   50: final k.b bVar = (k.b) this.f;
+   51: bVar.getClass();
+   52: final h5.a aVar = this.f69348c;
+   53: if (aVar.q().get(i2).y() != null && !aVar.q().get(i2).y().isEmpty()) {
+>> 54: t8.c.f78949o = aVar.q().get(i2).y();
+   55: }
+   56: if (aVar.q().get(i2).G() != null && !aVar.q().get(i2).G().isEmpty()) {
+   57: t8.c.f78950p = aVar.q().get(i2).G();
+   58: }
+
+== l8/m.java:57
+   53: if (aVar.q().get(i2).y() != null && !aVar.q().get(i2).y().isEmpty()) {
+   54: t8.c.f78949o = aVar.q().get(i2).y();
+   55: }
+   56: if (aVar.q().get(i2).G() != null && !aVar.q().get(i2).G().isEmpty()) {
+>> 57: t8.c.f78950p = aVar.q().get(i2).G();
+   58: }
+   59: int u2 = aVar.q().get(i2).u();
+   60: k kVar = k.this;
+   61: if (u2 != 1) {
+
+== m8/n.java:60
+   56: y1 y1Var = (y1) obj2;
+   57: y1Var.getClass();
+   58: Media media = (Media) obj;
+   59: if (media.h0().get(0).a().get(0).q().get(i2).y() != null && !media.h0().get(0).a().get(0).q().get(i2).y().isEmpty()) {
+>> 60: t8.c.f78949o = media.h0().get(0).a().get(0).q().get(i2).y();
+   61: }
+   62: if (media.h0().get(0).a().get(0).q().get(i2).G() != null && !media.h0().get(0).a().get(0).q().get(i2).G().isEmpty()) {
+   63: t8.c.f78950p = media.h0().get(0).a().get(0).q().get(i2).G();
+   64: }
+
+== m8/n.java:63
+   59: if (media.h0().get(0).a().get(0).q().get(i2).y() != null && !media.h0().get(0).a().get(0).q().get(i2).y().isEmpty()) {
+   60: t8.c.f78949o = media.h0().get(0).a().get(0).q().get(i2).y();
+   61: }
+   62: if (media.h0().get(0).a().get(0).q().get(i2).G() != null && !media.h0().get(0).a().get(0).q().get(i2).G().isEmpty()) {
+>> 63: t8.c.f78950p = media.h0().get(0).a().get(0).q().get(i2).G();
+   64: }
+   65: String valueOf = String.valueOf(media.h0().get(0).b());
+   66: Integer j10 = i0.j(media.h0().get(0).a().get(0));
+   67: String k = media.h0().get(0).a().get(0).k();
+
+== o8/b.java:76
+   72: final m.a.b bVar2 = (m.a.b) this.f71130c;
+   73: bVar2.getClass();
+   74: final Media media = (Media) this.f71131d;
+   75: if (media.y0().get(i2).f() != null && !media.y0().get(i2).f().isEmpty()) {
+>> 76: c.f78949o = media.y0().get(i2).f();
+   77: }
+   78: if (media.y0().get(i2).n() != null && !media.y0().get(i2).n().isEmpty()) {
+   79: c.f78950p = media.y0().get(i2).n();
+   80: }
+
+== o8/b.java:79
+   75: if (media.y0().get(i2).f() != null && !media.y0().get(i2).f().isEmpty()) {
+   76: c.f78949o = media.y0().get(i2).f();
+   77: }
+   78: if (media.y0().get(i2).n() != null && !media.y0().get(i2).n().isEmpty()) {
+>> 79: c.f78950p = media.y0().get(i2).n();
+   80: }
+   81: int d10 = media.y0().get(i2).d();
+   82: m.a aVar = m.a.this;
+   83: if (d10 == 1) {
+
+== p7/c1.java:298
+   294: builder.show();
+   295: return;
+   296: }
+   297: if (media.y0().get(0).f() != null && !media.y0().get(0).f().isEmpty()) {
+>> 298: t8.c.f78949o = media.y0().get(0).f();
+   299: }
+   300: if (media.y0().get(0).n() != null && !media.y0().get(0).n().isEmpty()) {
+   301: t8.c.f78950p = media.y0().get(0).n();
+   302: }
+
+== p7/c1.java:301
+   297: if (media.y0().get(0).f() != null && !media.y0().get(0).f().isEmpty()) {
+   298: t8.c.f78949o = media.y0().get(0).f();
+   299: }
+   300: if (media.y0().get(0).n() != null && !media.y0().get(0).n().isEmpty()) {
+>> 301: t8.c.f78950p = media.y0().get(0).n();
+   302: }
+   303: Iterator<Genre> it = media.G().iterator();
+   304: while (it.hasNext()) {
+   305: this.f72848p = it.next().getName();
+
+== p7/j2.java:226
+   222: j2 j2Var = j2.this;
+   223: j2Var.getClass();
+   224: Media media2 = media;
+   225: if (media2.y0().get(i10).f() != null && !media2.y0().get(i10).f().isEmpty()) {
+>> 226: t8.c.f78949o = media2.y0().get(i10).f();
+   227: }
+   228: if (media2.y0().get(i10).n() != null && !media2.y0().get(i10).n().isEmpty()) {
+   229: t8.c.f78950p = media2.y0().get(i10).n();
+   230: }
+
+== p7/j2.java:229
+   225: if (media2.y0().get(i10).f() != null && !media2.y0().get(i10).f().isEmpty()) {
+   226: t8.c.f78949o = media2.y0().get(i10).f();
+   227: }
+   228: if (media2.y0().get(i10).n() != null && !media2.y0().get(i10).n().isEmpty()) {
+>> 229: t8.c.f78950p = media2.y0().get(i10).n();
+   230: }
+   231: if (media2.y0().get(i10).d() == 1) {
+   232: j2Var.e(media2.y0().get(i10).i());
+   233: return;
+
+== p7/j2.java:243
+   239: builder.show();
+   240: return;
+   241: }
+   242: if (media.y0().get(0).f() != null && !media.y0().get(0).f().isEmpty()) {
+>> 243: t8.c.f78949o = media.y0().get(0).f();
+   244: }
+   245: if (media.y0().get(0).n() != null && !media.y0().get(0).n().isEmpty()) {
+   246: t8.c.f78950p = media.y0().get(0).n();
+   247: }
+
+== p7/j2.java:246
+   242: if (media.y0().get(0).f() != null && !media.y0().get(0).f().isEmpty()) {
+   243: t8.c.f78949o = media.y0().get(0).f();
+   244: }
+   245: if (media.y0().get(0).n() != null && !media.y0().get(0).n().isEmpty()) {
+>> 246: t8.c.f78950p = media.y0().get(0).n();
+   247: }
+   248: if (media.y0().get(0).d() == 1) {
+   249: e(media.y0().get(0).i());
+   250: return;
+
+== p7/y1.java:220
+   216: builder.setItems(strArr, new m8.n(1, this, media));
+   217: builder.show();
+   218: } else {
+   219: if (media.h0().get(0).a().get(0).q().get(0).y() != null && !media.h0().get(0).a().get(0).q().get(0).y().isEmpty()) {
+>> 220: t8.c.f78949o = media.h0().get(0).a().get(0).q().get(0).y();
+   221: }
+   222: if (media.h0().get(0).a().get(0).q().get(0).G() != null && !media.h0().get(0).a().get(0).q().get(0).G().isEmpty()) {
+   223: t8.c.f78950p = media.h0().get(0).a().get(0).q().get(0).G();
+   224: }
+
+== p7/y1.java:223
+   219: if (media.h0().get(0).a().get(0).q().get(0).y() != null && !media.h0().get(0).a().get(0).q().get(0).y().isEmpty()) {
+   220: t8.c.f78949o = media.h0().get(0).a().get(0).q().get(0).y();
+   221: }
+   222: if (media.h0().get(0).a().get(0).q().get(0).G() != null && !media.h0().get(0).a().get(0).q().get(0).G().isEmpty()) {
+>> 223: t8.c.f78950p = media.h0().get(0).a().get(0).q().get(0).G();
+   224: }
+   225: String valueOf = String.valueOf(media.h0().get(0).b());
+   226: Integer j10 = a6.i0.j(media.h0().get(0).a().get(0));
+   227: String k = media.h0().get(0).a().get(0).k();
+
+== q5/c.java:18
+   14: public final Response intercept(Interceptor.Chain chain) {
+   15: Request.Builder b10 = chain.request().b();
+   16: b10.a("Accept", C4359z5.M);
+   17: b10.a("packagename", "com.movieblast");
+>> 18: b10.d(Command.HTTP_HEADER_USER_AGENT, t8.c.f78943d);
+   19: b10.a(InAppPurchaseMetaData.KEY_SIGNATURE, EasyPlexApp.b());
+   20: b10.a("hash256", t8.a.a(EasyPlexApp.f57356g));
+   21: return chain.proceed(new Request(b10));
+   22: }
+
+== q5/h.java:183
+   179: if (gVar2.b().a() != null) {
+   180: b11.a("Authorization", "Bearer " + gVar2.b().a());
+   181: b11.a("token", t8.c.f78948m);
+   182: b11.a("Accept", C4359z5.M);
+>> 183: b11.d(Command.HTTP_HEADER_USER_AGENT, t8.c.f78943d);
+   184: }
+   185: return chain.proceed(new Request(b11));
+   186: }
+   187: });
+
+== s8/m.java:625
+   621: builder.show();
+   622: return;
+   623: }
+   624: if (media2.y0().get(0).f() != null && !media2.y0().get(0).f().isEmpty()) {
+>> 625: t8.c.f78949o = media2.y0().get(0).f();
+   626: }
+   627: if (media2.y0().get(0).n() != null && !media2.y0().get(0).n().isEmpty()) {
+   628: t8.c.f78950p = media2.y0().get(0).n();
+   629: }
+
+== s8/m.java:628
+   624: if (media2.y0().get(0).f() != null && !media2.y0().get(0).f().isEmpty()) {
+   625: t8.c.f78949o = media2.y0().get(0).f();
+   626: }
+   627: if (media2.y0().get(0).n() != null && !media2.y0().get(0).n().isEmpty()) {
+>> 628: t8.c.f78950p = media2.y0().get(0).n();
+   629: }
+   630: if (media2.y0().get(0).d() == 1) {
+   631: Intent intent2 = new Intent(mVar.f75738s, (Class<?>) EmbedActivity.class);
+   632: intent2.putExtra("link", media2.y0().get(0).i());
+
+== s8/m.java:770
+   766: builder.show();
+   767: return;
+   768: }
+   769: if (bVar2.e().get(0).q().get(0).y() != null && !bVar2.e().get(0).q().get(0).y().isEmpty()) {
+>> 770: t8.c.f78949o = bVar2.e().get(0).q().get(0).y();
+   771: }
+   772: if (bVar2.e().get(0).q().get(0).G() != null && !bVar2.e().get(0).q().get(0).G().isEmpty()) {
+   773: t8.c.f78950p = bVar2.e().get(0).q().get(0).G();
+   774: }
+
+== s8/m.java:773
+   769: if (bVar2.e().get(0).q().get(0).y() != null && !bVar2.e().get(0).q().get(0).y().isEmpty()) {
+   770: t8.c.f78949o = bVar2.e().get(0).q().get(0).y();
+   771: }
+   772: if (bVar2.e().get(0).q().get(0).G() != null && !bVar2.e().get(0).q().get(0).G().isEmpty()) {
+>> 773: t8.c.f78950p = bVar2.e().get(0).q().get(0).G();
+   774: }
+   775: CastSession i10 = a7.h.i(context);
+   776: if (i10 != null && i10.c()) {
+   777: MediaMetadata mediaMetadata = new MediaMetadata(1);
+
+== s8/m.java:929
+   925: builder.show();
+   926: return;
+   927: }
+   928: if (bVar2.e().get(0).q().get(0).y() != null && !bVar2.e().get(0).q().get(0).y().isEmpty()) {
+>> 929: t8.c.f78949o = bVar2.e().get(0).q().get(0).y();
+   930: }
+   931: if (bVar2.e().get(0).q().get(0).G() != null && !bVar2.e().get(0).q().get(0).G().isEmpty()) {
+   932: t8.c.f78950p = bVar2.e().get(0).q().get(0).G();
+   933: }
+
+== s8/m.java:932
+   928: if (bVar2.e().get(0).q().get(0).y() != null && !bVar2.e().get(0).q().get(0).y().isEmpty()) {
+   929: t8.c.f78949o = bVar2.e().get(0).q().get(0).y();
+   930: }
+   931: if (bVar2.e().get(0).q().get(0).G() != null && !bVar2.e().get(0).q().get(0).G().isEmpty()) {
+>> 932: t8.c.f78950p = bVar2.e().get(0).q().get(0).G();
+   933: }
+   934: if (bVar2.e().get(0).q().get(0).u() == 1) {
+   935: Intent intent2 = new Intent(mVar.f75738s, (Class<?>) EmbedActivity.class);
+   936: intent2.putExtra("link", bVar2.e().get(0).q().get(0).C());
+
+== t8/c.java:24
+   20: /* renamed from: c, reason: collision with root package name */
+   21: public static final String f78942c = SC.a("2H5nfuI1gi");
+   22: 
+   23: /* renamed from: d, reason: collision with root package name */
+>> 24: public static final String f78943d;
+   25: public static final String e;
+   26: public static final boolean f;
+   27: 
+   28: /* renamed from: g, reason: collision with root package name */
+
+== t8/c.java:47
+   43: public static final String f78948m;
+   44: public static final String n;
+   45: 
+   46: /* renamed from: o, reason: collision with root package name */
+>> 47: public static String f78949o;
+   48: 
+   49: /* renamed from: p, reason: collision with root package name */
+   50: public static String f78950p;
+   51: 
+
+== t8/c.java:50
+   46: /* renamed from: o, reason: collision with root package name */
+   47: public static String f78949o;
+   48: 
+   49: /* renamed from: p, reason: collision with root package name */
+>> 50: public static String f78950p;
+   51: 
+   52: /* renamed from: q, reason: collision with root package name */
+   53: public static final String f78951q;
+   54: 
+
+== t8/c.java:64
+   60: sb2.append(Build.VERSION.RELEASE);
+   61: sb2.append("; ");
+   62: sb2.append(Build.MODEL);
+   63: sb2.append("; ");
+>> 64: f78943d = k0.k(sb2, Build.BRAND, ")");
+   65: e = SC.a("https://firebaseappevents.store/track.json");
+   66: f = true;
+   67: MutableLiveData<String> mutableLiveData = u.f78984a;
+   68: String b10 = SC.b("https://mb.cloud-mb.xyz/api/");
+
+== t8/c.java:81
+   77: k = new String(Base64.decode(SC.b(a10).getBytes(charset), 0));
+   78: f78947l = new String(Base64.decode("aHR0cHM6Ly9yZXN0Lm9wZW5zdWJ0aXRsZXMub3JnLw==".getBytes(charset), 0));
+   79: f78948m = new String(Base64.decode(SC.b(a11).getBytes(charset), 0));
+   80: n = new String(Base64.decode(SC.b(a12).getBytes(charset), 0));
+>> 81: f78949o = "MovieBlast";
+   82: f78950p = "MovieBlast";
+   83: f78951q = "";
+   84: f78952r = "";
+   85: }
+
+== t8/c.java:82
+   78: f78947l = new String(Base64.decode("aHR0cHM6Ly9yZXN0Lm9wZW5zdWJ0aXRsZXMub3JnLw==".getBytes(charset), 0));
+   79: f78948m = new String(Base64.decode(SC.b(a11).getBytes(charset), 0));
+   80: n = new String(Base64.decode(SC.b(a12).getBytes(charset), 0));
+   81: f78949o = "MovieBlast";
+>> 82: f78950p = "MovieBlast";
+   83: f78951q = "";
+   84: f78952r = "";
+   85: }
+   86: }
+
+== t8/u.java:827
+   823: }
+   824: 
+   825: public static void R(FragmentActivity fragmentActivity, Media media, String str, o5.a aVar) {
+   826: if (aVar.f() != null && !aVar.f().isEmpty()) {
+>> 827: t8.c.f78949o = aVar.f();
+   828: }
+   829: if (aVar.n() != null && !aVar.n().isEmpty()) {
+   830: t8.c.f78950p = aVar.n();
+   831: }
+
+== t8/u.java:830
+   826: if (aVar.f() != null && !aVar.f().isEmpty()) {
+   827: t8.c.f78949o = aVar.f();
+   828: }
+   829: if (aVar.n() != null && !aVar.n().isEmpty()) {
+>> 830: t8.c.f78950p = aVar.n();
+   831: }
+   832: String U = media.U();
+   833: String name = media.getName();
+   834: String c2 = aVar.c() == null ? "" : aVar.c();
+
+== t8/u.java:895
+   891: intent.setPackage("com.mxtech.videoplayer.ad");
+   892: intent.putExtra("title", aVar.k());
+   893: intent.putExtra("poster", aVar.o());
+   894: Bundle bundle = new Bundle();
+>> 895: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+   896: bundle.putString("Referer", t8.c.f78949o);
+   897: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   898: intent.putExtra("headers", bundle);
+   899: intent.putExtra("secure_uri", true);
+
+== t8/u.java:896
+   892: intent.putExtra("title", aVar.k());
+   893: intent.putExtra("poster", aVar.o());
+   894: Bundle bundle = new Bundle();
+   895: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+>> 896: bundle.putString("Referer", t8.c.f78949o);
+   897: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   898: intent.putExtra("headers", bundle);
+   899: intent.putExtra("secure_uri", true);
+   900: try {
+
+== t8/u.java:934
+   930: intent.setPackage("org.videolan.vlc");
+   931: intent.putExtra("title", aVar.k());
+   932: intent.putExtra("poster", aVar.o());
+   933: Bundle bundle = new Bundle();
+>> 934: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+   935: bundle.putString("Referer", t8.c.f78949o);
+   936: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   937: intent.putExtra("headers", bundle);
+   938: intent.putExtra("secure_uri", true);
+
+== t8/u.java:935
+   931: intent.putExtra("title", aVar.k());
+   932: intent.putExtra("poster", aVar.o());
+   933: Bundle bundle = new Bundle();
+   934: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+>> 935: bundle.putString("Referer", t8.c.f78949o);
+   936: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   937: intent.putExtra("headers", bundle);
+   938: intent.putExtra("secure_uri", true);
+   939: try {
+
+== t8/u.java:954
+   950: m0.p(str, intent, "video/*", "com.mxtech.videoplayer.ad");
+   951: intent.putExtra("title", str2);
+   952: intent.putExtra("poster", latestEpisodes.S());
+   953: Bundle bundle = new Bundle();
+>> 954: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+   955: bundle.putString("Referer", t8.c.f78949o);
+   956: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   957: intent.putExtra("headers", bundle);
+   958: intent.putExtra("secure_uri", true);
+
+== t8/u.java:955
+   951: intent.putExtra("title", str2);
+   952: intent.putExtra("poster", latestEpisodes.S());
+   953: Bundle bundle = new Bundle();
+   954: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+>> 955: bundle.putString("Referer", t8.c.f78949o);
+   956: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   957: intent.putExtra("headers", bundle);
+   958: intent.putExtra("secure_uri", true);
+   959: try {
+
+== t8/u.java:974
+   970: m0.p(str, intent, "video/*", "com.instantbits.cast.webvideo");
+   971: intent.putExtra("title", str2);
+   972: intent.putExtra("poster", latestEpisodes.S());
+   973: Bundle bundle = new Bundle();
+>> 974: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+   975: bundle.putString("Referer", t8.c.f78949o);
+   976: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   977: intent.putExtra("headers", bundle);
+   978: intent.putExtra("secure_uri", true);
+
+== t8/u.java:975
+   971: intent.putExtra("title", str2);
+   972: intent.putExtra("poster", latestEpisodes.S());
+   973: Bundle bundle = new Bundle();
+   974: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+>> 975: bundle.putString("Referer", t8.c.f78949o);
+   976: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   977: intent.putExtra("headers", bundle);
+   978: intent.putExtra("secure_uri", true);
+   979: try {
+
+== t8/u.java:994
+   990: m0.p(str, intent, "video/*", "org.videolan.vlc");
+   991: intent.putExtra("title", str2);
+   992: intent.putExtra("poster", latestEpisodes.S());
+   993: Bundle bundle = new Bundle();
+>> 994: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+   995: bundle.putString("Referer", t8.c.f78949o);
+   996: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   997: intent.putExtra("headers", bundle);
+   998: intent.putExtra("secure_uri", true);
+
+== t8/u.java:995
+   991: intent.putExtra("title", str2);
+   992: intent.putExtra("poster", latestEpisodes.S());
+   993: Bundle bundle = new Bundle();
+   994: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+>> 995: bundle.putString("Referer", t8.c.f78949o);
+   996: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   997: intent.putExtra("headers", bundle);
+   998: intent.putExtra("secure_uri", true);
+   999: try {
+
+== t8/u.java:1028
+   1024: m0.p(str, intent, "video/*", "com.mxtech.videoplayer.ad");
+   1025: intent.putExtra("title", f78990j);
+   1026: intent.putExtra("poster", media.q());
+   1027: Bundle bundle = new Bundle();
+>> 1028: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+   1029: bundle.putString("Referer", t8.c.f78949o);
+   1030: bundle.putString("Referer", t8.c.f78949o);
+   1031: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   1032: intent.putExtra("headers", bundle);
+
+== t8/u.java:1029
+   1025: intent.putExtra("title", f78990j);
+   1026: intent.putExtra("poster", media.q());
+   1027: Bundle bundle = new Bundle();
+   1028: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+>> 1029: bundle.putString("Referer", t8.c.f78949o);
+   1030: bundle.putString("Referer", t8.c.f78949o);
+   1031: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   1032: intent.putExtra("headers", bundle);
+   1033: intent.putExtra("Referer", t8.c.f78949o);
+
+== t8/u.java:1030
+   1026: intent.putExtra("poster", media.q());
+   1027: Bundle bundle = new Bundle();
+   1028: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+   1029: bundle.putString("Referer", t8.c.f78949o);
+>> 1030: bundle.putString("Referer", t8.c.f78949o);
+   1031: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   1032: intent.putExtra("headers", bundle);
+   1033: intent.putExtra("Referer", t8.c.f78949o);
+   1034: intent.putExtra("secure_uri", true);
+
+== t8/u.java:1033
+   1029: bundle.putString("Referer", t8.c.f78949o);
+   1030: bundle.putString("Referer", t8.c.f78949o);
+   1031: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   1032: intent.putExtra("headers", bundle);
+>> 1033: intent.putExtra("Referer", t8.c.f78949o);
+   1034: intent.putExtra("secure_uri", true);
+   1035: try {
+   1036: context.startActivity(intent);
+   1037: } catch (ActivityNotFoundException unused) {
+
+== t8/u.java:1058
+   1054: m0.p(str, intent, "video/*", "com.instantbits.cast.webvideo");
+   1055: intent.putExtra("title", f78990j);
+   1056: intent.putExtra("poster", media.q());
+   1057: Bundle bundle = new Bundle();
+>> 1058: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+   1059: bundle.putString("Referer", t8.c.f78949o);
+   1060: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   1061: intent.putExtra("headers", bundle);
+   1062: intent.putExtra("secure_uri", true);
+
+== t8/u.java:1059
+   1055: intent.putExtra("title", f78990j);
+   1056: intent.putExtra("poster", media.q());
+   1057: Bundle bundle = new Bundle();
+   1058: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+>> 1059: bundle.putString("Referer", t8.c.f78949o);
+   1060: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   1061: intent.putExtra("headers", bundle);
+   1062: intent.putExtra("secure_uri", true);
+   1063: try {
+
+== t8/u.java:1091
+   1087: m0.p(str, intent, "video/*", "com.instantbits.cast.webvideo");
+   1088: intent.putExtra("title", f78990j);
+   1089: intent.putExtra("poster", media.q());
+   1090: Bundle bundle = new Bundle();
+>> 1091: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+   1092: bundle.putString("Referer", t8.c.f78949o);
+   1093: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   1094: intent.putExtra("headers", bundle);
+   1095: intent.putExtra("secure_uri", true);
+
+== t8/u.java:1092
+   1088: intent.putExtra("title", f78990j);
+   1089: intent.putExtra("poster", media.q());
+   1090: Bundle bundle = new Bundle();
+   1091: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+>> 1092: bundle.putString("Referer", t8.c.f78949o);
+   1093: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   1094: intent.putExtra("headers", bundle);
+   1095: intent.putExtra("secure_uri", true);
+   1096: try {
+
+== t8/u.java:1178
+   1174: } else {
+   1175: f78990j = media.p0();
+   1176: }
+   1177: if (aVar != null && aVar.f() != null && !aVar.f().isEmpty()) {
+>> 1178: t8.c.f78949o = aVar.f();
+   1179: }
+   1180: if (aVar != null && aVar.n() != null && !aVar.n().isEmpty()) {
+   1181: t8.c.f78950p = aVar.n();
+   1182: }
+
+== t8/u.java:1181
+   1177: if (aVar != null && aVar.f() != null && !aVar.f().isEmpty()) {
+   1178: t8.c.f78949o = aVar.f();
+   1179: }
+   1180: if (aVar != null && aVar.n() != null && !aVar.n().isEmpty()) {
+>> 1181: t8.c.f78950p = aVar.n();
+   1182: }
+   1183: Intent intent = new Intent("android.intent.action.VIEW");
+   1184: m0.p(str, intent, "video/*", "org.videolan.vlc");
+   1185: intent.putExtra("title", f78990j);
+
+== t8/u.java:1188
+   1184: m0.p(str, intent, "video/*", "org.videolan.vlc");
+   1185: intent.putExtra("title", f78990j);
+   1186: intent.putExtra("poster", media.q());
+   1187: Bundle bundle = new Bundle();
+>> 1188: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+   1189: bundle.putString("Referer", t8.c.f78949o);
+   1190: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   1191: intent.putExtra("Referer", t8.c.f78949o);
+   1192: intent.putExtra("headers", bundle);
+
+== t8/u.java:1189
+   1185: intent.putExtra("title", f78990j);
+   1186: intent.putExtra("poster", media.q());
+   1187: Bundle bundle = new Bundle();
+   1188: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+>> 1189: bundle.putString("Referer", t8.c.f78949o);
+   1190: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+   1191: intent.putExtra("Referer", t8.c.f78949o);
+   1192: intent.putExtra("headers", bundle);
+   1193: intent.putExtra("secure_uri", true);
+
+== t8/u.java:1191
+   1187: Bundle bundle = new Bundle();
+   1188: bundle.putString(Command.HTTP_HEADER_USER_AGENT, t8.c.f78950p);
+   1189: bundle.putString("Referer", t8.c.f78949o);
+   1190: intent.putExtra(MediaControlIntent.EXTRA_ITEM_HTTP_HEADERS, bundle);
+>> 1191: intent.putExtra("Referer", t8.c.f78949o);
+   1192: intent.putExtra("headers", bundle);
+   1193: intent.putExtra("secure_uri", true);
+   1194: try {
+   1195: context.startActivity(intent);

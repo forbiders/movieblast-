@@ -1,0 +1,17 @@
+== q5/a.java:122
+   119: @ut.f("series/episodeshow/{episode_tmdb}/{code}")
+   120: rm.f<c5.b> M(@s("episode_tmdb") String str, @s("code") String str2);
+   121: 
+>> 122: @ut.f("media/detail/{tmdb}/{code}")
+   123: rm.f<Media> M0(@s("tmdb") String str, @s("code") String str2);
+   124: 
+   125: @ut.f("genres/{type}/all/{code}")
+
+== q5/a.java:270
+   267: @ut.b("media/delete/comments/{movie_id}")
+   268: rm.f<k5.b> g0(@s("movie_id") String str);
+   269: 
+>> 270: @ut.f("media/detail/comments/{id}/{code}")
+   271: rm.f<c5.b> g1(@s("id") int i2, @s("code") String str);
+   272: 
+   273: @ut.f("params")

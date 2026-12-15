@@ -1,0 +1,35 @@
+== q5/a.java:107
+   104: @o("suggest/{code}")
+   105: rm.f<Suggest> J0(@s("code") String str, @ut.c("title") String str2, @ut.c("message") String str3);
+   106: 
+>> 107: @ut.f("series/show/{tmdb}/{code}")
+   108: rm.f<Media> K(@s("tmdb") String str, @s("code") String str2);
+   109: 
+   110: @ut.f("genres/series/all/{code}")
+
+== q5/a.java:134
+   131: @ut.f("networks/media/show/{id}/{code}")
+   132: st.b<i5.a> O(@s("id") String str, @s("code") String str2, @t("page") Integer num);
+   133: 
+>> 134: @ut.f("series/showEpisodeNotif/{id}/{code}")
+   135: rm.f<c5.b> O0(@s("id") String str, @s("code") String str2);
+   136: 
+   137: @ut.f("categories/streaming/show/{id}/{code}")
+
+== q5/a.java:333
+   330: @o("coupons/apply")
+   331: rm.f<UserAuthInfo> m(@ut.c("coupon_code") String str, @ut.c("user_id") String str2);
+   332: 
+>> 333: @ut.f("genres/series/showPlayer/{id}/{code}")
+   334: rm.f<i5.a> m0(@s("id") Integer num, @s("code") String str, @t("page") int i2);
+   335: 
+   336: @ut.b("streaming/removefromfav/{movieid}")
+
+== q5/a.java:396
+   393: @ut.f("series/byrating/{code}")
+   394: st.b<i5.a> s0(@s("code") String str, @t("page") int i2);
+   395: 
+>> 396: @ut.f("genres/series/show/{id}/{code}")
+   397: st.b<i5.a> s1(@s("id") String str, @s("code") String str2, @t("page") Integer num);
+   398: 
+   399: @o("email/resend")
