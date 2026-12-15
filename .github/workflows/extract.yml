@@ -188,6 +188,64 @@ jobs:
                       pass
           write("copied-files.txt", "\n".join(copied) or "(none)\n")
           print("copied key files:", copied)
+
+          # --- App playback construction (official player path) ---
+          app_files = [fp for fp in java_files if "/com/movieblast/" in fp.replace(chr(92), "/")]
+          cross_hits = []
+          for path in java_files:
+              try:
+                  lines = open(path, encoding="utf-8", errors="ignore").read().splitlines()
+              except Exception:
+                  continue
+              for i, line in enumerate(lines, 1):
+                  if "x5.d" in line or "x5/d" in line:
+                      cross_hits.append((path, i, lines))
+          app_pats = ["x5.d", "HttpDataSource", "DataSource.Factory", "setDefaultRequestProperties", "setUserAgent", "f78949o", "f78950p", "f78943d", "verify", "spacemb", "setUri", "MediaItem"]
+          app_out = [f"app_files={len(app_files)} cross_x5d_hits={len(cross_hits)}", ""]
+          seen_copy = set()
+          for path, ln, lines in cross_hits:
+              rel = os.path.relpath(path, SRC)
+              app_out.append(f"== [x5.d caller] {rel}:{ln}")
+              for j in range(max(0, ln - 4), min(len(lines), ln + 3)):
+                  mark = ">>" if j == ln - 1 else "  "
+                  app_out.append(f"{mark} {j+1}: {lines[j].strip()[:300]}")
+              app_out.append("")
+              if path not in seen_copy and len(seen_copy) < 30:
+                  seen_copy.add(path)
+                  try:
+                      txt = open(path, encoding="utf-8", errors="ignore").read()
+                      write(f"files/app-{rel.replace('/', '__')}", txt[:300000])
+                  except Exception:
+                      pass
+          for path in app_files:
+              try:
+                  lines = open(path, encoding="utf-8", errors="ignore").read().splitlines()
+              except Exception:
+                  continue
+              hit_lines = [i for i, line in enumerate(lines, 1) if any(cp in line for cp in app_pats)]
+              if not hit_lines:
+                  continue
+              rel = os.path.relpath(path, SRC)
+              app_out.append(f"== {rel}")
+              shown = set()
+              for ln in hit_lines:
+                  if any(abs(ln - x) <= 4 for x in shown):
+                      continue
+                  shown.add(ln)
+                  app_out.append(f"-- :{ln}")
+                  for j in range(max(0, ln - 4), min(len(lines), ln + 3)):
+                      mark = ">>" if j == ln - 1 else "  "
+                      app_out.append(f"{mark} {j+1}: {lines[j].strip()[:300]}")
+              app_out.append("")
+              if path not in seen_copy and len(seen_copy) < 30:
+                  seen_copy.add(path)
+                  try:
+                      txt = open(path, encoding="utf-8", errors="ignore").read()
+                      write(f"files/app-{rel.replace('/', '__')}", txt[:300000])
+                  except Exception:
+                      pass
+          write("app-playback.txt", "\n".join(app_out) or "(none)\n")
+          print("app-playback done, copied:", len(seen_copy))
           print("extract done: java=", len(java_files), "sign_cands=", len(secret_cands), "tokens=", len(token_cands), "dex_hits=", len(dex_hits))
           PYEOF
       - name: Decompile with jadx
