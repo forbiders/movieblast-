@@ -170,6 +170,24 @@ jobs:
           except Exception as e:
               dex_hits.append(f"dex-error: {e}")
           write("dex-strings.txt", "\n".join(dex_hits[:400]) or "(none)\n")
+
+          # Copy exact key-owning files verbatim for manual analysis
+          TARGETS = ["x5/d.java", "t8/c.java", "t8/a.java", "q5/c.java", "EasyPlexApp.java", "SC.java"]
+          os.makedirs(os.path.join(OUT, "files"), exist_ok=True)
+          copied = []
+          for path in java_files:
+              base = os.path.basename(path)
+              rel_to_src = os.path.relpath(path, SRC)
+              if any(rel_to_src.endswith("/" + t) or rel_to_src == t for t in TARGETS):
+                  try:
+                      txt = open(path, encoding="utf-8", errors="ignore").read()
+                      dest = rel_to_src.replace("/", "__")
+                      write(f"files/{dest}", txt[:300000])
+                      copied.append(dest)
+                  except Exception:
+                      pass
+          write("copied-files.txt", "\n".join(copied) or "(none)\n")
+          print("copied key files:", copied)
           print("extract done: java=", len(java_files), "sign_cands=", len(secret_cands), "tokens=", len(token_cands), "dex_hits=", len(dex_hits))
           PYEOF
       - name: Decompile with jadx
