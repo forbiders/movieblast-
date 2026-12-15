@@ -172,7 +172,7 @@ jobs:
           write("dex-strings.txt", "\n".join(dex_hits[:400]) or "(none)\n")
 
           # Copy exact key-owning files verbatim for manual analysis
-          TARGETS = ["x5/d.java", "t8/c.java", "t8/a.java", "q5/c.java", "EasyPlexApp.java", "SC.java"]
+          TARGETS = ["x5/d.java", "t8/c.java", "t8/a.java", "q5/c.java", "EasyPlexApp.java", "SC.java", "EasyPlexPlayerActivity.java"]
           os.makedirs(os.path.join(OUT, "files"), exist_ok=True)
           copied = []
           for path in java_files:
@@ -246,6 +246,35 @@ jobs:
                       pass
           write("app-playback.txt", "\n".join(app_out) or "(none)\n")
           print("app-playback done, copied:", len(seen_copy))
+
+          # --- Player datasource / UA-constant usages across ALL packages ---
+          xrefs = []
+          for path in java_files:
+              try:
+                  lines = open(path, encoding="utf-8", errors="ignore").read().splitlines()
+              except Exception:
+                  continue
+              for i, line in enumerate(lines, 1):
+                  if "f78949o" in line or "f78950p" in line or "f78943d" in line:
+                      xrefs.append((path, i, lines))
+          out2 = [f"xrefs={len(xrefs)}", ""]
+          seen2 = set()
+          for path, ln, lines in sorted(xrefs)[:120]:
+              rel = os.path.relpath(path, SRC)
+              out2.append(f"== {rel}:{ln}")
+              for j in range(max(0, ln - 5), min(len(lines), ln + 4)):
+                  mark = ">>" if j == ln - 1 else "  "
+                  out2.append(f"{mark} {j+1}: {lines[j].strip()[:300]}")
+              out2.append("")
+              if path not in seen2 and len(seen2) < 30:
+                  seen2.add(path)
+                  try:
+                      txt = open(path, encoding="utf-8", errors="ignore").read()
+                      write(f"files/xref-{rel.replace('/', '__')}", txt[:300000])
+                  except Exception:
+                      pass
+          write("app-playback2.txt", "\n".join(out2) or "(none)\n")
+          print("xrefs done:", len(xrefs), "copied:", len(seen2))
           print("extract done: java=", len(java_files), "sign_cands=", len(secret_cands), "tokens=", len(token_cands), "dex_hits=", len(dex_hits))
           PYEOF
       - name: Decompile with jadx
