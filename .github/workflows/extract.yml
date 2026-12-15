@@ -172,7 +172,7 @@ jobs:
           write("dex-strings.txt", "\n".join(dex_hits[:400]) or "(none)\n")
 
           # Copy exact key-owning files verbatim for manual analysis
-          TARGETS = ["x5/d.java", "t8/c.java", "t8/a.java", "q5/c.java", "EasyPlexApp.java", "SC.java", "EasyPlexPlayerActivity.java"]
+          TARGETS = ["x5/d.java", "t8/c.java", "t8/a.java", "q5/c.java", "EasyPlexApp.java", "SC.java", "EasyPlexPlayerActivity.java", "x5/c.java"]
           os.makedirs(os.path.join(OUT, "files"), exist_ok=True)
           copied = []
           for path in java_files:
