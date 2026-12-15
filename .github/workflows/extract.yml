@@ -46,131 +46,131 @@ jobs:
         run: |
           python3 - <<'PYEOF'
 
-try:
-    from androguard.core.apk import APK
-    a = APK("work/app.apk")
-    txt = f"package={a.get_package()}\nversionName={a.get_androidversion_name()}\nversionCode={a.get_androidversion_code()}\nappName={a.get_app_name()}\n"
-except Exception as e:
-    txt = f"androguard failed: {e}\n"
-open("results/apk-meta.txt", "w").write(txt)
-print(txt)
+          try:
+              from androguard.core.apk import APK
+              a = APK("work/app.apk")
+              txt = f"package={a.get_package()}\nversionName={a.get_androidversion_name()}\nversionCode={a.get_androidversion_code()}\nappName={a.get_app_name()}\n"
+          except Exception as e:
+              txt = f"androguard failed: {e}\n"
+          open("results/apk-meta.txt", "w").write(txt)
+          print(txt)
           PYEOF
       - name: Write extract script
         run: |
           cat > work/extract.py <<'PYEOF'
 
-import os, re, zipfile, io
+          import os, re, zipfile, io
 
-OUT = "results"
-os.makedirs(OUT, exist_ok=True)
-SRC = "work/jadx-out/sources"
+          OUT = "results"
+          os.makedirs(OUT, exist_ok=True)
+          SRC = "work/jadx-out/sources"
 
-def write(name, text):
-    with open(os.path.join(OUT, name), "w", encoding="utf-8", errors="ignore") as f:
-        f.write(text)
+          def write(name, text):
+              with open(os.path.join(OUT, name), "w", encoding="utf-8", errors="ignore") as f:
+                  f.write(text)
 
-patterns = ["verify=", "HmacSHA256", "SecretKeySpec", "hash256", "cloud-mb", "spacemb", "x-request-x",
-            "api/search", "media/detail", "series/show", "Mac.getInstance", "Base64.encodeToString"]
-slug = lambda s: re.sub(r'[^A-Za-z0-9]+', '-', s).strip('-').lower()
+          patterns = ["verify=", "HmacSHA256", "SecretKeySpec", "hash256", "cloud-mb", "spacemb", "x-request-x",
+                      "api/search", "media/detail", "series/show", "Mac.getInstance", "Base64.encodeToString"]
+          slug = lambda s: re.sub(r'[^A-Za-z0-9]+', '-', s).strip('-').lower()
 
-java_files = []
-for root, _, files in os.walk(SRC):
-    for fn in files:
-        if fn.endswith(".java"):
-            java_files.append(os.path.join(root, fn))
-write("jadx-file-count.txt", f"java_files={len(java_files)}\n")
+          java_files = []
+          for root, _, files in os.walk(SRC):
+              for fn in files:
+                  if fn.endswith(".java"):
+                      java_files.append(os.path.join(root, fn))
+          write("jadx-file-count.txt", f"java_files={len(java_files)}\n")
 
-all_lines = {}
-hits = {p: [] for p in patterns}
-for path in java_files:
-    try:
-        lines = open(path, encoding="utf-8", errors="ignore").read().splitlines()
-    except Exception:
-        continue
-    all_lines[path] = lines
-    for i, line in enumerate(lines, 1):
-        for p in patterns:
-            if p in line:
-                hits[p].append((path, i))
+          all_lines = {}
+          hits = {p: [] for p in patterns}
+          for path in java_files:
+              try:
+                  lines = open(path, encoding="utf-8", errors="ignore").read().splitlines()
+              except Exception:
+                  continue
+              all_lines[path] = lines
+              for i, line in enumerate(lines, 1):
+                  for p in patterns:
+                      if p in line:
+                          hits[p].append((path, i))
 
-combined = []
-for p in patterns:
-    out = []
-    for path, ln in hits[p]:
-        lines = all_lines.get(path, [])
-        rel = os.path.relpath(path, SRC)
-        out.append(f"== {rel}:{ln}")
-        for j in range(max(0, ln - 4), min(len(lines), ln + 3)):
-            mark = ">>" if j == ln - 1 else "  "
-            out.append(f"{mark} {j+1}: {lines[j].strip()[:300]}")
-        out.append("")
-    text = "\n".join(out)
-    write(f"grep-{slug(p)}.txt", text or "(no hits)\n")
-    combined.append(f"##### PATTERN {p} ({len(hits[p])} hits)\n" + text)
-write("grep-contexts.txt", "\n".join(combined))
+          combined = []
+          for p in patterns:
+              out = []
+              for path, ln in hits[p]:
+                  lines = all_lines.get(path, [])
+                  rel = os.path.relpath(path, SRC)
+                  out.append(f"== {rel}:{ln}")
+                  for j in range(max(0, ln - 4), min(len(lines), ln + 3)):
+                      mark = ">>" if j == ln - 1 else "  "
+                      out.append(f"{mark} {j+1}: {lines[j].strip()[:300]}")
+                  out.append("")
+              text = "\n".join(out)
+              write(f"grep-{slug(p)}.txt", text or "(no hits)\n")
+              combined.append(f"##### PATTERN {p} ({len(hits[p])} hits)\n" + text)
+          write("grep-contexts.txt", "\n".join(combined))
 
-# Candidate secrets: string literals in files touching signing / api urls
-def literals(lines):
-    vals = []
-    for line in lines:
-        for m in re.finditer(r'"([^"\\]{6,})"', line):
-            vals.append(m.group(1))
-    return vals
+          # Candidate secrets: string literals in files touching signing / api urls
+          def literals(lines):
+              vals = []
+              for line in lines:
+                  for m in re.finditer(r'"([^"\\]{6,})"', line):
+                      vals.append(m.group(1))
+              return vals
 
-sign_files = set()
-for p in ("verify=", "HmacSHA256", "SecretKeySpec", "Mac.getInstance"):
-    for path, _ in hits[p]:
-        sign_files.add(path)
-secret_cands = []
-for path in sorted(sign_files):
-    for v in literals(all_lines.get(path, [])):
-        if v not in secret_cands:
-            secret_cands.append((path, v))
-write("sign-secret-candidates.txt", "\n".join(f"{os.path.relpath(p_, SRC)} :: {v}" for p_, v in secret_cands) or "(none)\n")
-alnum = [(p_, v) for p_, v in secret_cands if re.fullmatch(r'[A-Za-z0-9+/=_-]{16,}', v or "")]
-write("sign-secret-top.txt", "\n".join(f"{os.path.relpath(p_, SRC)} :: {v}" for p_, v in alnum) or "(none)\n")
+          sign_files = set()
+          for p in ("verify=", "HmacSHA256", "SecretKeySpec", "Mac.getInstance"):
+              for path, _ in hits[p]:
+                  sign_files.add(path)
+          secret_cands = []
+          for path in sorted(sign_files):
+              for v in literals(all_lines.get(path, [])):
+                  if v not in secret_cands:
+                      secret_cands.append((path, v))
+          write("sign-secret-candidates.txt", "\n".join(f"{os.path.relpath(p_, SRC)} :: {v}" for p_, v in secret_cands) or "(none)\n")
+          alnum = [(p_, v) for p_, v in secret_cands if re.fullmatch(r'[A-Za-z0-9+/=_-]{16,}', v or "")]
+          write("sign-secret-top.txt", "\n".join(f"{os.path.relpath(p_, SRC)} :: {v}" for p_, v in alnum) or "(none)\n")
 
-api_files = set()
-for p in ("cloud-mb", "api/search", "media/detail", "series/show", "hash256"):
-    for path, _ in hits[p]:
-        api_files.add(path)
-token_cands = []
-for path in sorted(api_files):
-    for v in literals(all_lines.get(path, [])):
-        if re.fullmatch(r'[a-z0-9]{28,44}', v or "") and (path, v) not in token_cands:
-            token_cands.append((path, v))
-write("token-candidates.txt", "\n".join(f"{os.path.relpath(p_, SRC)} :: {v}" for p_, v in token_cands) or "(none)\n")
+          api_files = set()
+          for p in ("cloud-mb", "api/search", "media/detail", "series/show", "hash256"):
+              for path, _ in hits[p]:
+                  api_files.add(path)
+          token_cands = []
+          for path in sorted(api_files):
+              for v in literals(all_lines.get(path, [])):
+                  if re.fullmatch(r'[a-z0-9]{28,44}', v or "") and (path, v) not in token_cands:
+                      token_cands.append((path, v))
+          write("token-candidates.txt", "\n".join(f"{os.path.relpath(p_, SRC)} :: {v}" for p_, v in token_cands) or "(none)\n")
 
-hash_lines = []
-for path in sorted(api_files):
-    for i, line in enumerate(all_lines.get(path, []), 1):
-        if "hash256" in line.lower():
-            hash_lines.append(f"{os.path.relpath(path, SRC)}:{i}: {line.strip()}")
-write("hash256-lines.txt", "\n".join(hash_lines) or "(none)\n")
+          hash_lines = []
+          for path in sorted(api_files):
+              for i, line in enumerate(all_lines.get(path, []), 1):
+                  if "hash256" in line.lower():
+                      hash_lines.append(f"{os.path.relpath(path, SRC)}:{i}: {line.strip()}")
+          write("hash256-lines.txt", "\n".join(hash_lines) or "(none)\n")
 
-hosts = set()
-for path, lines in all_lines.items():
-    for line in lines:
-        for m in re.finditer(r'https?://[A-Za-z0-9._-]*(?:cloud-mb|spacemb)[A-Za-z0-9._/-]*', line):
-            hosts.add(m.group(0))
-write("base-urls.txt", "\n".join(sorted(hosts)) or "(none)\n")
+          hosts = set()
+          for path, lines in all_lines.items():
+              for line in lines:
+                  for m in re.finditer(r'https?://[A-Za-z0-9._-]*(?:cloud-mb|spacemb)[A-Za-z0-9._/-]*', line):
+                      hosts.add(m.group(0))
+          write("base-urls.txt", "\n".join(sorted(hosts)) or "(none)\n")
 
-# Dex strings fallback (always run; helps when jadx output is obfuscated)
-dex_hits = []
-try:
-    zf = zipfile.ZipFile("work/app.apk")
-    for name in zf.namelist():
-        if name.endswith(".dex"):
-            data = zf.read(name)
-            strs = re.findall(rb'[\x20-\x7e]{6,}', data)
-            for s in strs:
-                t = s.decode("ascii", "ignore")
-                if any(p in t for p in patterns):
-                    dex_hits.append(f"{name} :: {t[:300]}")
-except Exception as e:
-    dex_hits.append(f"dex-error: {e}")
-write("dex-strings.txt", "\n".join(dex_hits[:400]) or "(none)\n")
-print("extract done: java=", len(java_files), "sign_cands=", len(secret_cands), "tokens=", len(token_cands), "dex_hits=", len(dex_hits))
+          # Dex strings fallback (always run; helps when jadx output is obfuscated)
+          dex_hits = []
+          try:
+              zf = zipfile.ZipFile("work/app.apk")
+              for name in zf.namelist():
+                  if name.endswith(".dex"):
+                      data = zf.read(name)
+                      strs = re.findall(rb'[\x20-\x7e]{6,}', data)
+                      for s in strs:
+                          t = s.decode("ascii", "ignore")
+                          if any(p in t for p in patterns):
+                              dex_hits.append(f"{name} :: {t[:300]}")
+          except Exception as e:
+              dex_hits.append(f"dex-error: {e}")
+          write("dex-strings.txt", "\n".join(dex_hits[:400]) or "(none)\n")
+          print("extract done: java=", len(java_files), "sign_cands=", len(secret_cands), "tokens=", len(token_cands), "dex_hits=", len(dex_hits))
           PYEOF
       - name: Decompile with jadx
         continue-on-error: true
